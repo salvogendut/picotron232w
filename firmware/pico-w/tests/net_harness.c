@@ -104,7 +104,7 @@ u16_t pbuf_copy_partial(const struct pbuf *p,void *data,u16_t n,u16_t offset) {
 void test_boot(void) {
     pn_net_reset();wifi_diag_disconnect();memset(&bridge,0,sizeof bridge);
     if(!flash_initialized) {memset(flash,255,sizeof flash);flash_initialized=true;}
-    program_limit=256;pn_store_init();pn_init(&bridge);tcp_credited=tcp_written=udp_written=0;
+    program_limit=256;pn_store_init(false);pn_init(&bridge);tcp_credited=tcp_written=udp_written=0;
 }
 void test_mode(int wifi) {
     uint32_t gen=(bridge.request>>1)+1;bridge_store(&bridge.request,(gen<<1)|(wifi?1:0));pn_poll();

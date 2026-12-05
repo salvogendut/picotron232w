@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-enum { MENU,SSID,PASSWORD,PORT,BAUD,QUIT,FORGET,OPEN_NETWORK,STATUS };
+enum { MENU,SSID,PASSWORD,PORT,BAUD,QUIT,FORGET,OPEN_NETWORK,STATUS,FACTORY_RESET };
 static const uint32_t rates[]={300,2400,9600,19200,31250,38400,57600,115200};
 static void wipe(void *data,size_t size) {
     volatile unsigned char *p=data;
@@ -31,6 +31,7 @@ static void safe_name(char out[33],const char in[33]) {
 }
 static void status(sysinst *ui) {
     sysinst_status s;ui->ops->status(&s);char text[96];
+    if(s.reset_notice)line(ui,15,s.reset_notice);
     snprintf(text,sizeof text,"Wi-Fi: %s  IP: %u.%u.%u.%u  link=%d",wifi_state(&s),
              s.ip[0],s.ip[1],s.ip[2],s.ip[3],s.link);line(ui,16,text);
     snprintf(text,sizeof text,"CPC bus: %s  request=%u  fault=%lu  stream=%s",s.armed?"armed":"disarmed",
@@ -60,7 +61,7 @@ static void menu(sysinst *ui,const char *notice) {
     line(ui,19,ui->dirty?"UNSAVED CHANGES":"Saved settings (or factory defaults if never saved)");
     line(ui,20,notice);
     line(ui,21,"V Status: current configuration, connected AP and IP");
-    line(ui,22,"S Save to Pico   J Join saved Wi-Fi   R Reload saved   Q Quit");
+    line(ui,22,"S Save   J Join saved Wi-Fi   R Reload saved   D Factory defaults   Q Quit");
     line(ui,23,"Choice: ");
 }
 void sysinst_show_status(sysinst *ui) {
@@ -72,6 +73,7 @@ void sysinst_show_status(sysinst *ui) {
     write_ui(ui,"\033[0m\033[2J\033[H");
     line(ui,1,"PICOTRON/232/W " REV_D_VERSION " " REV_D_IMAGE "  |  Status (live, read-only)");
     line(ui,2,"Refreshes every second. Live operation and saved startup settings are separate.");
+    if(s.reset_notice)line(ui,3,s.reset_notice);
     snprintf(text,sizeof text,"Current mode : %s",mode_name(s.bridge.enabled?START_BRIDGE:s.wifi));line(ui,4,text);
     snprintf(text,sizeof text,"RS232 baud : %lu  actual=%lu  pending=%lu  8N1, no flow control",
              (unsigned long)s.baud,(unsigned long)s.actual_baud,(unsigned long)s.pending_baud);line(ui,5,text);
@@ -195,6 +197,15 @@ void sysinst_input(sysinst *ui,int c) {
         return;
     }
     if(c>='a' && c<='z')c-='a'-'A';
+    if(ui->field==FACTORY_RESET) {
+        if(c=='Y') {
+            void (*reset)(void)=ui->ops->factory_reset;
+            write_ui(ui,"\r\nRestarting the Pico to restore factory defaults.\r\n");
+            wipe(ui,sizeof *ui);
+            reset();
+        }else if(c=='N' || c=='\r' || c=='\n')menu(ui,"Factory reset cancelled; draft retained.");
+        return;
+    }
     if(c=='\r' || c=='\n')return;
     if(ui->field==STATUS) {
         if(c=='B')menu(ui,"");
@@ -238,6 +249,7 @@ void sysinst_input(sysinst *ui,int c) {
     }
     case 'O':prompt(ui,OPEN_NETWORK,"Clear password for an OPEN network? Y/N: ");break;
     case 'F':prompt(ui,FORGET,"Forget saved Wi-Fi credentials on next Save? Y/N: ");break;
+    case 'D':prompt(ui,FACTORY_RESET,"Clear Wi-Fi credentials, reset all settings, discard edits and reboot? Y/N [N]: ");break;
     case 'R':ui->ops->load(&ui->draft);ui->dirty=false;menu(ui,"Reloaded saved settings; discarded draft edits.");break;
     case 'S': {
         if(!ui->dirty) {menu(ui,"No changes to save.");break;}

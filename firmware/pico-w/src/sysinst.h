@@ -15,6 +15,7 @@ typedef struct {
     uint32_t baud,actual_baud,pending_baud,fault;
     tcp_serial_status bridge;
     uint32_t rx_dropped,uart_errors;
+    const char *reset_notice; /* factory reset result for this boot */
 } sysinst_status;
 typedef struct {
     void (*write)(const char *text);
@@ -23,6 +24,7 @@ typedef struct {
     uint8_t (*join)(const pn_settings *settings);
     void (*status)(sysinst_status *status);
     bool (*set_bridge)(bool enable);
+    void (*factory_reset)(void);
 } sysinst_ops;
 typedef struct {
     const sysinst_ops *ops;

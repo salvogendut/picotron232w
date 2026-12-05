@@ -32,6 +32,9 @@ static volatile bool wanted, armed, worker_ready;
 static volatile uint32_t fault, heartbeat;
 static uint32_t cycles[2], aborted, resets;
 static bool led_ok, watchdog_boot;
+/* Scratch 0 survives a watchdog reboot. The RP2040 SDK uses scratch 4-7. */
+#define FACTORY_RESET_MAGIC 0x50444652u
+static const char *factory_reset_notice;
 static uint32_t initial_actual_baud,initial_baud;
 static bool initial_wifi;
 static bool bridge_retry_paused;
@@ -457,8 +460,18 @@ static bool setup_bridge(bool enable) {
     } else tcp_serial_disable();
     return true;
 }
+static void setup_factory_reset(void) {
+    uint32_t saved=spin_lock_blocking(safety_lock);
+    wanted=false;
+    force_safe();
+    spin_unlock(safety_lock,saved);
+    watchdog_hw->scratch[0]=FACTORY_RESET_MAGIC;
+    watchdog_reboot(0,0,0);
+    for(;;)tight_loop_contents();
+}
 static void setup_status(sysinst_status *s) {
     memset(s,0,sizeof *s);
+    s->reset_notice=factory_reset_notice;
     uint8_t net[28];pn_net_status(net);
     s->radio=wifi_diag_radio();s->connected=net[1]!=0;s->link=wifi_diag_link();
     memcpy(s->ssid,wifi_diag_ssid(),strlen(wifi_diag_ssid())+1);
@@ -473,11 +486,14 @@ static void setup_status(sysinst_status *s) {
     s->rx_dropped=bridge_load(&bridge_uart.rx_dropped);
     s->uart_errors=bridge_load(&bridge_uart.uart_errors);
 }
-static const sysinst_ops setup_ops={setup_write,setup_load,setup_save,setup_join,setup_status,setup_bridge};
+static const sysinst_ops setup_ops={setup_write,setup_load,setup_save,setup_join,setup_status,setup_bridge,setup_factory_reset};
 int main(void) {
     safe_pins();
     if (clock_get_hz(clk_sys) != 125000000u) panic("PICOTRON/232/W requires 125 MHz sysclk");
     watchdog_boot = watchdog_caused_reboot();
+    bool factory_reset=(watchdog_hw->reason & WATCHDOG_REASON_FORCE_BITS) &&
+                       watchdog_hw->scratch[0]==FACTORY_RESET_MAGIC;
+    watchdog_hw->scratch[0]=0;
     safety_lock = spin_lock_instance((uint)spin_lock_claim_unused(true));
     pio_claim_sm_mask(pio0, 15); /* CYW43 startup must use PIO1 */
     pio_add_program_at_offset(pio0, &cpc_bus_program, 0);
@@ -489,7 +505,9 @@ int main(void) {
     pio_gpio_init(pio0, PIN_DISABLE); pio_gpio_init(pio0, PIN_WAIT);
     stdio_init_all();
     watchdog_enable(8000, false); /* also bound a stuck wireless/LED initialization */
-    pn_store_init(); /* sector erase before bus/core 1/radio start */
+    bool store_ok=pn_store_init(factory_reset);
+    if(factory_reset)factory_reset_notice=store_ok?"Factory defaults restored at startup.":
+        "Factory reset incomplete. Check saved settings and retry D in setup.";
     setup_load(&pn_config);
     initial_baud=pn_config.serial_baud;initial_wifi=pn_config.startup_mode==START_PERRYNET;
     if (pn_config.startup_mode==START_BRIDGE) tcp_serial_enable(pn_config.bridge_port, initial_baud);

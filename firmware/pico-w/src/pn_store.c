@@ -25,19 +25,35 @@ static bool record(const uint8_t *p,pn_settings *out,uint32_t *seq) {
     *seq=pn_u32(p+4);out->baud=pn_u32(p+8);
     memcpy(out->ssid,p+12,33);memcpy(out->password,p+45,65);return true;
 }
-void pn_store_init(void) {
+static bool prepare_sector(unsigned offset) {
+    cursor=offset;limit=offset+PN_STORE_SECTOR;
+    available=pn_store_erase(offset);
+    if(!available)return false;
+    const uint8_t *sector=pn_store_flash()+offset;
+    for(unsigned i=0;i<PN_STORE_SECTOR;++i) {
+        if(sector[i]!=0xff) {available=false;return false;}
+    }
+    return true;
+}
+bool pn_store_init(bool factory_reset) {
     const uint8_t *flash=pn_store_flash();
     valid=available=false;sequence=0;unsigned latest=0;
-    if(!flash)return;
+    if(!flash)return false;
     for(unsigned offset=0;offset<2*PN_STORE_SECTOR;offset+=PN_STORE_PAGE) {
         pn_settings candidate;uint32_t seq;
         if(record(flash+offset,&candidate,&seq) && (!valid || (int32_t)(seq-sequence)>0)) {
             saved=candidate;sequence=seq;latest=offset;valid=true;
         }
     }
-    cursor=valid && latest<PN_STORE_SECTOR ? PN_STORE_SECTOR : 0;
-    limit=cursor+PN_STORE_SECTOR;
-    available=pn_store_erase(cursor);
+    unsigned spare=valid && latest<PN_STORE_SECTOR ? PN_STORE_SECTOR : 0;
+    if(!prepare_sector(spare))return false;
+    if(!factory_reset)return true;
+    /* Commit and verify defaults before erasing the sector with the latest
+       settings. A power cut always leaves a complete record to boot from. */
+    pn_settings defaults;
+    pn_settings_defaults(&defaults);
+    if(pn_settings_save(&defaults)!=PN_OK)return false;
+    return prepare_sector(PN_STORE_SECTOR-spare);
 }
 bool pn_settings_load(pn_settings *out) { if(valid)*out=saved;return valid; }
 uint8_t pn_settings_save(const pn_settings *settings) {

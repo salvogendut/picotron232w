@@ -66,6 +66,7 @@ field, and an empty entry retains its previous value. Ctrl+L redraws the menu.
 | **J** | Join the saved Wi-Fi network now; closes existing network sessions |
 | **V** | Open the live Status view |
 | **R** | Reload saved settings and discard draft edits |
+| **D** (bridge development build) | Restore factory defaults and restart the Pico. Confirm with **Y**, or cancel with **N**, Enter or Ctrl+C. |
 | **Q** | Exit to the USB console; asks before discarding unsaved changes |
 
 For a new Wi-Fi configuration: **1**, enter SSID; **2**, enter password;
@@ -79,6 +80,19 @@ connection, change the live serial baud or select a different CPC stream.
 Power-on settings apply at the next Pico restart. To use newly saved Wi-Fi
 credentials immediately, select J. Leaving setup or disconnecting USB wipes
 unsaved input; saved settings remain on the Pico.
+
+### Restore factory defaults
+
+In the bridge development build, press **D** in the main setup menu, then **Y**.
+The Pico restarts, drops active sessions and clears the saved Wi-Fi credentials
+and draft edits. The DB9 returns to **RS232 at 115200 baud, 8N1**, the bridge
+is off, its port returns to **2323**, and PerryNet's virtual UART returns to
+**9600 baud**. Wi-Fi auto-connect returns to ON with an empty SSID.
+
+Reconnect Minicom after USB reappears and open `sysinst` to see the reset
+result. The CPC bus starts disarmed after this software reboot. The reset
+works even when the save area is full. At startup the firmware writes and
+verifies a defaults record before erasing the sector holding the old settings.
 
 ## Status view
 
@@ -106,7 +120,7 @@ not echo ordinary command input; setup handles its own echo.
 
 For a first bench test, flash the [bridge bench UF2](dist/bridge-dev/picotron232w_bench.uf2).
 The [bridge CPC UF2](dist/bridge-dev/picotron232w_cpc.uf2) also supports CPC
-auto-arming outside bridge mode. Both report `1.0.0-bridge-dev` and keep the
+auto-arming outside bridge mode. Both report `1.0.0-bridge-dev.2` and keep the
 CPC bus disarmed while the bridge owns the DB9.
 
 To rebuild these images, set the SDK and toolchain paths from the

@@ -9,6 +9,9 @@
 static uint8_t flash[8192];
 static unsigned programs,erases,joins,status_calls,program_limit=256;
 static bool program_bad_readback;
+static int failed_erase_offset=-1;
+static unsigned reset_requests;
+static bool reset_ok;
 static char output[32768];
 static size_t output_size;
 static sysinst ui;
@@ -67,9 +70,14 @@ static void status(sysinst_status *s) {
     s->baud=57600;s->actual_baud=57601;
     s->bridge.enabled=s->bridge.listening=bridge_on;s->bridge.port=65535;
 }
-static const sysinst_ops ops={emit,load,pn_settings_save,join,status,set_bridge};
+static void reset_board(void) {++reset_requests;reset_ok=pn_store_init(true);}
+static const sysinst_ops ops={emit,load,pn_settings_save,join,status,set_bridge,reset_board};
 const uint8_t *pn_store_flash(void) {return flash;}
-bool pn_store_erase(unsigned at) {assert(at==0 || at==4096);++erases;memset(flash+at,255,4096);return true;}
+bool pn_store_erase(unsigned at) {
+    assert(at==0 || at==4096);++erases;
+    if((int)at!=failed_erase_offset)memset(flash+at,255,4096);
+    return true; /* also model a silent erase failure caught by readback */
+}
 bool pn_store_program(unsigned at,const uint8_t *page) {
     assert(at%256==0 && at+256<=sizeof flash);++programs;
     for(unsigned i=0;i<program_limit;++i) {assert(flash[at+i]==255);flash[at+i]&=page[i];}
@@ -85,11 +93,52 @@ uint32_t pn_millis(void) {return 0;}
 static void input(const char *text) {while(*text)sysinst_input(&ui,(unsigned char)*text++);}
 static void open_ui(void) {clear_output();sysinst_open(&ui,&ops);}
 static void key(int c) {clear_output();sysinst_input(&ui,c);}
-static void empty_store(void) {memset(flash,255,sizeof flash);program_limit=256;pn_store_init();}
+static void empty_store(void) {memset(flash,255,sizeof flash);program_limit=256;pn_store_init(false);}
 static void legacy_record(void) {
     memset(flash,255,sizeof flash);memcpy(flash,"PND4",4);pn_put32(flash+4,42);pn_put32(flash+8,57600);
     memset(flash+12,0,98);strcpy((char *)flash+12,"Old AP");strcpy((char *)flash+45,"legacy-secret");
-    pn_put16(flash+126,pn_crc(flash,126));pn_store_init();
+    pn_put16(flash+126,pn_crc(flash,126));pn_store_init(false);
+}
+static void check_defaults(const pn_settings *s) {
+    assert(!s->ssid[0] && !s->password[0] && s->auto_join);
+    assert(s->startup_mode==START_RS232 && s->serial_baud==115200 && s->baud==9600);
+    assert(s->bridge_port==DEFAULT_BRIDGE_PORT);
+}
+static void test_factory_reset(void) {
+    pn_settings saved;
+    legacy_record();load(&saved);
+    saved.startup_mode=START_BRIDGE;saved.serial_baud=300;saved.bridge_port=65535;saved.auto_join=false;
+    for(unsigned i=0;i<16;++i)assert(pn_settings_save(&saved)==PN_OK);
+    assert(pn_settings_save(&saved)==PN_BUSY);
+
+    open_ui();assert(strstr(output,"D Factory defaults"));
+    input("61\r");assert(ui.dirty && ui.draft.bridge_port==1);
+    unsigned n=programs,e=erases;
+    input("dn");input("d\r\n");input("d\003");
+    assert(!reset_requests && ui.dirty && ui.draft.bridge_port==1);
+    key('D');sysinst_close(&ui);assert(!reset_requests);
+    open_ui();input("VDY"); /* Status is read-only. */
+    assert(!reset_requests && programs==n && erases==e);
+    input("B61\rd");assert(ui.dirty && strstr(output,"reboot?"));
+    key('y');assert(reset_requests==1 && reset_ok && !ui.active);
+    for(size_t i=0;i<sizeof ui;++i)assert(((uint8_t *)&ui)[i]==0);
+    load(&saved);check_defaults(&saved);
+    /* Only the first new defaults record remains. Both old credentials and
+       the full journal disappeared, and all 16 normal saves are available. */
+    assert(!memcmp(flash,"PND4",4));
+    for(unsigned i=12;i<110;++i)assert(flash[i]==0);
+    for(unsigned i=PN_STORE_PAGE;i<sizeof flash;++i)assert(flash[i]==0xff);
+    for(unsigned i=0;i<16;++i)assert(pn_settings_save(&saved)==PN_OK);
+    assert(pn_store_init(false));load(&saved);check_defaults(&saved);
+
+    /* Before the new record commits, a failed write preserves the old one.
+       Once committed, a failed erase cannot bring the old settings back. */
+    legacy_record();program_limit=24;assert(!pn_store_init(true));
+    program_limit=256;assert(pn_store_init(false));load(&saved);
+    assert(!strcmp(saved.password,"legacy-secret"));
+    failed_erase_offset=0;assert(!pn_store_init(true));
+    failed_erase_offset=-1;assert(pn_store_init(false));load(&saved);check_defaults(&saved);
+    for(unsigned i=0;i<PN_STORE_SECTOR;++i)assert(flash[i]==0xff);
 }
 int main(void) {
     pn_settings saved;
@@ -125,7 +174,7 @@ int main(void) {
     key('B');assert(ui.active && !ui.dirty);connected=true;
     key('Q');assert(!ui.active);
     for(size_t i=0;i<sizeof ui;++i)assert(((uint8_t *)&ui)[i]==0);
-    pn_store_init();open_ui();assert(ui.draft.serial_baud==9600 && !strcmp(ui.draft.ssid,"New AP"));
+    pn_store_init(false);open_ui();assert(ui.draft.serial_baud==9600 && !strcmp(ui.draft.ssid,"New AP"));
     /* No writes or menu actions from cursor/function keys. */
     n=programs;input("\033OS\033[3~");assert(programs==n && !ui.dirty);
     key('2');input("secret-draft");sysinst_input(&ui,3);
@@ -153,9 +202,9 @@ int main(void) {
     for(size_t i=0;i<sizeof ui;++i)assert(((uint8_t *)&ui)[i]==0);
     open_ui();sysinst_poll(&ui,UINT32_MAX-10);n=status_calls;sysinst_poll(&ui,1010);assert(status_calls==n+1);
     /* Exhaustion and failed readback must never report success. */
-    pn_store_init();for(unsigned i=0;i<16;++i)assert(pn_settings_save(&saved)==PN_OK);
+    pn_store_init(false);for(unsigned i=0;i<16;++i)assert(pn_settings_save(&saved)==PN_OK);
     key('3');key('S');assert(ui.dirty && strstr(output,"Save area full"));
-    pn_store_init();program_bad_readback=true;key('S');assert(ui.dirty && strstr(output,"Save failed"));
+    pn_store_init(false);program_bad_readback=true;key('S');assert(ui.dirty && strstr(output,"Save failed"));
     program_bad_readback=false;key('S');assert(!ui.dirty && strstr(output,"Saved and verified"));
     /* Read old records, retain credential bytes, and persist the extension. */
     legacy_record();load(&saved);
@@ -164,19 +213,19 @@ int main(void) {
     saved.serial_baud=31250;saved.startup_mode=1;saved.auto_join=false;
     assert(pn_settings_save(&saved)==PN_OK);
     assert(!memcmp(flash+4096+110,"S1",2) && pn_crc(flash+4096,126)==pn_u16(flash+4096+126));
-    pn_store_init();load(&saved);assert(saved.serial_baud==31250 && saved.startup_mode==1 && !saved.auto_join);
+    pn_store_init(false);load(&saved);assert(saved.serial_baud==31250 && saved.startup_mode==1 && !saved.auto_join);
     /* A valid CRC cannot make an invalid extension override the prior record. */
     for(unsigned field=0;field<4;++field) {
         legacy_record();assert(pn_settings_save(&saved)==PN_OK);
         uint8_t *p=flash+4096;p[(unsigned[]){110,112,116,117}[field]]=0x7f;pn_put16(p+126,pn_crc(p,126));
-        pn_store_init();pn_settings checked;load(&checked);
+        pn_store_init(false);pn_settings checked;load(&checked);
         assert(checked.serial_baud==115200 && checked.auto_join && checked.startup_mode==0);
     }
     /* NOR power loss at every byte boundary retains the old record or a
        complete CRC-checked new one; boot always erases the other sector. */
     for(unsigned cut=0;cut<256;++cut) {
         legacy_record();program_limit=cut;assert(pn_settings_save(&saved)==PN_IO_ERROR);
-        program_limit=256;pn_store_init();pn_settings recovered;load(&recovered);
+        program_limit=256;pn_store_init(false);pn_settings recovered;load(&recovered);
         assert(!strcmp(recovered.ssid,"Old AP") && !strcmp(recovered.password,"legacy-secret"));
         assert(recovered.serial_baud==115200 || recovered.serial_baud==31250);
         assert(pn_settings_save(&saved)==PN_OK);
@@ -195,11 +244,13 @@ int main(void) {
     n=programs;key('B');assert(bridge_on && strstr(output,"Disable TCP"));
     key('V');assert(strstr(output,"192.0.2.42:65535") && strstr(output,"Peer: none"));
     key('B');input("612345\r");key('B');assert(!bridge_on && programs==n);
-    key('Q');key('Y');pn_store_init();load(&saved);
+    key('Q');key('Y');pn_store_init(false);load(&saved);
     assert(saved.startup_mode==START_BRIDGE && saved.bridge_port==65535);
     /* A pre-bridge S1 page has no port extension. */
     uint8_t *old=flash;
     memset(old+118,255,8);old[116]=START_PERRYNET;pn_put16(old+126,pn_crc(old,126));
-    pn_store_init();load(&saved);assert(saved.bridge_port==2323 && saved.startup_mode==START_PERRYNET);
+    pn_store_init(false);load(&saved);assert(saved.bridge_port==2323 && saved.startup_mode==START_PERRYNET);
+    test_factory_reset();
+    puts("Factory reset: PASS (confirmation, cancellation, full journal, credential erasure, flash failures, reboot)");
     puts("sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)");
 }

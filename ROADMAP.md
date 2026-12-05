@@ -82,3 +82,42 @@ start a server or expose the CPC's BASIC prompt.
 
 The unresolved edge-connector boot fault and existing electrical/timing
 qualification work remain tracked in the hardware validation documentation.
+
+## Separate Pico and Pico W firmware builds — decision 2026-12-05
+
+Provide two module-specific firmware builds from a shared codebase:
+
+| Module | Planned functionality |
+| --- | --- |
+| RP2040 Pico / Pico H | CPC RS232 interface and USB setup/status; no Wi-Fi features |
+| RP2040 Pico W / Pico WH | CPC RS232 and Wi-Fi functionality, plus the network services planned above |
+
+Use explicit build targets and clearly named UF2 files. Automatic module
+recognition in a universal UF2 is not part of this plan. This module choice
+is separate from the existing CPC auto-arm versus disarmed bench profiles;
+retain those safety distinctions. Pico 2 / RP2350 support is outside this scope.
+
+This is planned work: the current Pico W image initializes the wireless chip
+for its startup LED sequence, and failure prevents automatic CPC bus arming.
+It is not currently a supported RS232-only image for a plain Pico.
+
+- [ ] Add a plain-Pico target that omits the wireless driver/network stack
+  while sharing the CPC bus, UART, settings, and USB console implementation.
+- [ ] Blink the plain Pico's GP25 LED three times at startup; retain the
+  wireless-chip LED implementation for Pico W. Preserve bus safety checks
+  without requiring radio initialization on the plain Pico.
+- [ ] Keep the existing CPC ports (`&FBD0` data, `&FBD1` control/status),
+  serial commands, and supported baud rates consistent across both builds.
+- [ ] Show the module/build and RS232-only capability in `sysinst` and Status.
+  Disable unavailable network choices and return clear unsupported responses
+  for network operations; retain local identity/capability discovery.
+- [ ] Use RS232 startup mode on a plain Pico and ignore saved Wi-Fi startup
+  preferences without erasing credentials needed if a Pico W is fitted later.
+- [ ] Check that BASIC diagnostics and PICO4EWEN's RS232 terminal work with
+  the plain-Pico build, including terminal startup when Wi-Fi is unavailable.
+- [ ] Validate both module builds on real hardware: startup flashes, USB
+  setup/save/reload, CPC detection, DB9 loopback, and an external serial peer.
+  No carrier changes are expected, but plain-Pico operation remains unqualified
+  until tested.
+- [ ] Document module selection, matching downloads, flashing, and supported
+  features so users can choose the correct firmware before installation.

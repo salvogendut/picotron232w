@@ -1,0 +1,66 @@
++ /var/home/salvogendut/.local/lib/python3.14/site-packages/cmake/data/bin/cmake -S /tmp/picotron232w-stage/firmware/pico-w -B /tmp/picotron-fw-build -G Unix Makefiles -DCMAKE_BUILD_TYPE=Release -Dpioasm_DIR=/tmp/usi4-pico-tools/pioasm -Dpicotool_DIR=/tmp/usi4-pico-tools/picotool
+PICO_SDK_PATH is /tmp/usi4-pico-sdk
+Target board (PICO_BOARD) is 'pico_w'.
+Using board configuration from /tmp/usi4-pico-sdk/src/boards/include/boards/pico_w.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at /tmp/usi4-pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+CMake Warning at /tmp/usi4-pico-sdk/src/rp2_common/pico_btstack/CMakeLists.txt:11 (message):
+  btstack submodule has not been initialized; Pico W BLE support will be
+  unavailable.
+
+              hint: try 'git submodule update --init' from your SDK directory (/tmp/usi4-pico-sdk).
+
+
+cyw43-driver available at /tmp/usi4-pico-sdk/lib/cyw43-driver
+lwIP available at /tmp/usi4-pico-sdk/lib/lwip
+Pico W Wi-Fi build support available.
+Using picotool from /tmp/usi4-pico-tools/picotool/picotool
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/picotron-fw-build
++ /var/home/salvogendut/.local/lib/python3.14/site-packages/cmake/data/bin/cmake --build /tmp/picotron-fw-build -j 8
+[  2%] Built target picotron232w_bench_cpc_bus_pio_h
+[  2%] Built target cyw43_driver_picow_cyw43_bus_pio_spi_pio_h
+[  2%] Built target picotron232w_cpc_cpc_bus_pio_h
+[  2%] Built target bs2_default
+[  3%] Built target bs2_default_library
+[  3%] Building C object CMakeFiles/picotron232w_cpc.dir/src/main.c.o
+[  3%] Building C object CMakeFiles/picotron232w_bench.dir/src/main.c.o
+[  3%] Linking CXX executable picotron232w_bench.elf
+[  3%] Linking CXX executable picotron232w_cpc.elf
+[ 51%] Built target picotron232w_cpc
+[100%] Built target picotron232w_bench
++ cc -std=c11 -Wall -Wextra -Werror -I/tmp/picotron232w-stage/firmware/pico-w/src /tmp/picotron232w-stage/firmware/pico-w/src/protocol.c /tmp/picotron232w-stage/firmware/pico-w/tests/test_protocol.c -o /tmp/picotron-fw-build/test_protocol
++ /tmp/picotron-fw-build/test_protocol
+protocol: PASS (binary queues, full/empty/wrap, overflow, commands, staged baud, reset)
++ cc -std=c11 -Wall -Wextra -Werror -DREV_D_AUTOSTART=1 -I/tmp/picotron232w-stage/firmware/pico-w/src /tmp/picotron232w-stage/firmware/pico-w/src/protocol.c /tmp/picotron232w-stage/firmware/pico-w/tests/test_protocol.c -o /tmp/picotron-fw-build/test_protocol
++ /tmp/picotron-fw-build/test_protocol
+protocol: PASS (binary queues, full/empty/wrap, overflow, commands, staged baud, reset)
++ cc -std=c11 -Wall -Wextra -Werror -I/tmp/picotron232w-stage/firmware/pico-w/src /tmp/picotron232w-stage/firmware/pico-w/tests/test_safety.c -o /tmp/picotron-fw-build/test_safety
++ /tmp/picotron-fw-build/test_safety
+safety: PASS (WAIT/cycle/service thresholds, disarm, timer wrap, separate cycles)
++ cc -std=c11 -Wall -Wextra -Werror -I/tmp/picotron232w-stage/firmware/pico-w/tests/wifi_stubs -I/tmp/picotron232w-stage/firmware/pico-w/src /tmp/picotron232w-stage/firmware/pico-w/src/wifi_diag.c /tmp/picotron232w-stage/firmware/pico-w/tests/test_wifi_diag.c -o /tmp/picotron-fw-build/test_wifi_diag
++ /usr/bin/python3 /tmp/picotron232w-stage/firmware/pico-w/tests/check_wifi_diag.py /tmp/picotron-fw-build/test_wifi_diag
+Wi-Fi diagnostic: PASS (dedup/capacity, hostile SSID bytes, init/start/interface failure, timeout, cleanup, timer wrap)
+Wi-Fi join: PASS (strict credentials, no secret output, WPA2/open, DHCP, cancellation/rejoin, driver failures, loss and timeout/wrap)
+Wi-Fi setup: PASS (quiet asynchronous connect, loss and timeout preserve UI)
++ cc -std=c11 -Wall -Wextra -Werror -fPIC -shared -I/tmp/picotron232w-stage/firmware/pico-w/tests/net_stubs -I/tmp/picotron232w-stage/firmware/pico-w/src -I/tmp/usi4-pico-sdk/lib/lwip/src/include /tmp/picotron232w-stage/firmware/pico-w/src/perrynet.c /tmp/picotron232w-stage/firmware/pico-w/src/pn_net.c /tmp/picotron232w-stage/firmware/pico-w/src/pn_store.c /tmp/picotron232w-stage/firmware/pico-w/tests/net_harness.c -o /tmp/picotron-fw-build/test_net.so
++ /usr/bin/python3 /tmp/picotron232w-stage/firmware/pico-w/tests/test_perrynet.py /tmp/picotron-fw-build/test_net.so
+PerryNet: PASS (186 command assertions; reference framing, routes, persistence, DNS/TCP/UDP callbacks, backpressure)
+USB helper: PASS (text command adapter, unsolicited Wi-Fi lines, fragmented binary frames, ACK/CRC, selection)
++ cc -std=c11 -Wall -Wextra -Werror -I/tmp/picotron232w-stage/firmware/pico-w/src /tmp/picotron232w-stage/firmware/pico-w/src/sysinst.c /tmp/picotron232w-stage/firmware/pico-w/src/pn_store.c /tmp/picotron232w-stage/firmware/pico-w/src/perrynet.c /tmp/picotron232w-stage/firmware/pico-w/src/protocol.c /tmp/picotron232w-stage/firmware/pico-w/tests/test_sysinst.c -o /tmp/picotron-fw-build/test_sysinst
++ /tmp/picotron-fw-build/test_sysinst
+sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)
++ cc -std=c11 -O2 -Wall -Wextra -Werror -pthread -I/tmp/picotron232w-stage/firmware/pico-w/src /tmp/picotron232w-stage/firmware/pico-w/tests/test_bridge.c -o /tmp/picotron-fw-build/test_bridge
++ /tmp/picotron-fw-build/test_bridge
+bridge: PASS (2,000,000 bytes, concurrent producer/consumer, batch publication and counter wrap)
++ /usr/bin/python3 /tmp/picotron232w-stage/firmware/pico-w/tests/test_pio.py /tmp/picotron-fw-build/cpc_bus.pio.h
+PIO: PASS; 29 instructions, exhaustive decode, 1024 transactions, 660 abort cases
+Model bounds incl. 2-cycle sync: assert=9, normal release=11, abort settlement=24 clocks (8 ns/clock at 125 MHz); excludes external propagation
+Clock monitor: PASS (32 phases, CPU aliasing, stopped clock); PIO0 total=32 instructions
++ /usr/bin/python3 /tmp/picotron232w-stage/firmware/pico-w/tests/check_artifacts.py /tmp/picotron-fw-build /tmp/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-nm
+picotron232w_bench: RP2040 UF2 PASS (1488 blocks); bus/protocol/safety code in SRAM; SRAM end=0x20038394
+picotron232w_cpc: RP2040 UF2 PASS (1488 blocks); bus/protocol/safety code in SRAM; SRAM end=0x20038394
+PICOTRON/232/W GPIO constants match documented physical pins and exported schematic netlist
+Published checked UF2s and source/artifact SHA256SUMS

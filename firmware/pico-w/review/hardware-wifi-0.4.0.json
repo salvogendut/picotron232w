@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-29",
+  "firmware_reported": "rev-D 0.4.0 cpc",
+  "installed_flash_checksum_read": false,
+  "scope": "USB console inspection; network was already connected before the first command. No AP credentials changed, no join/reset/save requested.",
+  "privacy": "SSID, password, MAC, USB serial and LAN addresses omitted.",
+  "initial_bus": {
+    "ready": true,
+    "armed": false,
+    "requested": true,
+    "fault": 0,
+    "watchdog_boot": false,
+    "mode": "rs232",
+    "reads": 0,
+    "writes": 0,
+    "drops": 0,
+    "uart_errors": 0
+  },
+  "wifi": {
+    "ssid_present": true,
+    "password_present": true,
+    "connected": true,
+    "dhcp_ipv4_assigned": true,
+    "rssi_dbm": -38,
+    "attempts": 1,
+    "successful_ip_events": 1,
+    "disconnects": 0,
+    "attempt_to_ip_up_ms": 12169,
+    "attempt_at_uptime_ms_approx": 1799,
+    "ntp_reported_valid": true
+  },
+  "perrynet_binary_ping": "PASS",
+  "restored_mode": "rs232",
+  "later_owner_cpc_observation": {
+    "power": "CPC only",
+    "waited_more_than_seconds": 60,
+    "connected": 0,
+    "ipv4": "0.0.0.0",
+    "perrynet_wifi_state": 4,
+    "D1_and_JP3_confirmed_fitted": true,
+    "CPC_location_far_from_USB_test_PC": true,
+    "exact_driver_error_unavailable": true
+  },
+  "subsequent_owner_cpc_success": {
+    "source": "Owner report following the NETTEST diagnostic update",
+    "reported_result": "now it correctly showed connection and IP at first try",
+    "setup": "Ongoing CPC-only setup",
+    "connection_shown": true,
+    "ip_address_shown": true,
+    "firmware_change_supplied": false,
+    "details_not_reported": [
+      "Explicit retry",
+      "Raw connection counters",
+      "Exact IP address",
+      "Boot trace",
+      "Network payload transfer"
+    ]
+  },
+  "interpretation": "The USB-connected session succeeded. An initial CPC-only session failed, followed by an owner-reported connection and IP on the first diagnostic try in that setup. No firmware change was supplied between the CPC observations. Connection on CPC power is possible; the earlier failure remains unexplained and startup reliability is not established.",
+  "not_tested": [
+    "Supply voltages/current/ripple",
+    "Real TCP transfer/listener",
+    "General UDP data transfer",
+    "Simultaneous CPC bus and Wi-Fi data transfer",
+    "Controlled same-location source comparison",
+    "Exact retained CYW43 error on the failed CPC run",
+    "Repeated cold-start connection success rate"
+  ]
+}

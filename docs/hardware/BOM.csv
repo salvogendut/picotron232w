@@ -1,0 +1,42 @@
+Reference,Quantity,Value,Suggested part,Footprint,Assembly / constraints
+J1,1,CPC EDGE,EDAC 395-050-520-201,PICOTRON:EDAC_395-050-520-201_CPC,"BACK side, opposite components; fit J1 OR J4; straight 50-way edge socket; 5.08mm solder-row spacing."
+J4,1,MX4 / FIT ONE HOST,,PICOTRON:IDC-Header_2x25_P2.54mm_Horizontal,FRONT side; fit J1 OR J4; keyed 2x25 right-angle IDC male; 2.54mm row/pin pitch; check key and cable mapping.
+A1,1,Raspberry Pi Pico W / WH,Raspberry Pi Pico WH / RP2040,PICOTRON:Pico_W_Socketed,"Module with male headers; 2 x 1x20 female sockets, 2.54mm pitch; 17.78mm row spacing; USB faces left/inward; antenna faces the right-edge cutout. Pico W with fitted male headers is equivalent."
+U1,1,SN74LVC245AN,SN74LVC245AN,PICOTRON:DIP-20_W7.62mm,"DIP socket optional; use specified 3.3V LVC/MAX3232 part, not HC/HCT or MAX232."
+RN1,1,8x33R / 4116R-1-330LF,Bourns 4116R-1-330LF,PICOTRON:Bourns_4116R_1_DIP16,"8 isolated 33-ohm resistors, +/-1 ohm; DIP16 7.62mm; pairs 1-16 through 8-9; NOT bussed. Generic DIP16 model."
+U2,1,SN74LVC244AN,SN74LVC244AN,PICOTRON:DIP-20_W7.62mm,"DIP socket optional; use specified 3.3V LVC/MAX3232 part, not HC/HCT or MAX232."
+U3,1,SN74LVC244AN,SN74LVC244AN,PICOTRON:DIP-20_W7.62mm,"DIP socket optional; use specified 3.3V LVC/MAX3232 part, not HC/HCT or MAX232."
+R3,1,10k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+R4,1,10k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+R5,1,100k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+R6,1,10k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+R7,1,100k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+JP3,1,CPC 5V / HOST POWER,,PICOTRON:PinHeader_1x02_P2.54mm_Vertical,1x2 header plus optional shunt; fitted enables CPC power; remove for external-only operation.
+J5,1,PJ-002A / 5V CENTER +,Same Sky / CUI PJ-002A,PICOTRON:BarrelJack_CUI_PJ-002A_Horizontal,"Horizontal through-hole jack with plated slots: pin1 3.5x1mm; pins2/3 3x1mm. Mating plug 5.5mm OD / 2.1mm ID, center positive; REGULATED 5V ONLY. Pad1 center, pad2 sleeve/GND, pad3 sleeve switch unused. Older round-hole boards do not fit PJ-002A."
+D1,1,1N5819,Vishay 1N5819,PICOTRON:D_DO-41_SOD81_P10.16mm_Horizontal,Axial DO-41; 1A 40V Schottky; 10.16mm lead pitch; band marks cathode/pad1.
+D2,1,1N5819,Vishay 1N5819,PICOTRON:D_DO-41_SOD81_P10.16mm_Horizontal,Axial DO-41; 1A 40V Schottky; 10.16mm lead pitch; band marks cathode/pad1.
+C1,1,100uF / 10V low ESR,Panasonic EEUFR1A101,PICOTRON:CP_Radial_D5.0mm_P2.00mm,Low ESR: 100uF 10V; D5 x H11mm; lead pitch 2mm; impedance 0.300 ohm at 100kHz. Bulk bypass; Pico W provides regulation.
+C2,1,100uF / 10V low ESR,Panasonic EEUFR1A101,PICOTRON:CP_Radial_D5.0mm_P2.00mm,Low ESR: 100uF 10V; D5 x H11mm; lead pitch 2mm; impedance 0.300 ohm at 100kHz. Bulk bypass; Pico W provides regulation.
+SW3,1,PICO RESET,,PICOTRON:SW_PUSH_6mm,Through-hole 6mm tactile switch; compare 6.5 x 4.5mm pin spacing.
+R17,1,10k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+U4,1,MAX3232EPE+,MAX3232EPE+,PICOTRON:DIP-16_W7.62mm,"DIP socket optional; use specified 3.3V LVC/MAX3232 part, not HC/HCT or MAX232."
+C4,1,220nF / 25V X7R,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+C5,1,220nF / 25V X7R,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+C6,1,220nF / 25V X7R,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+C7,1,220nF / 25V X7R,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+J2,1,DB9 MALE / DCE,,PICOTRON:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm,"Male DB9 horizontal, legacy footprint; inspect drawing/part before ordering. DCE: 2 TX OUT, 3 RX IN, 5 GND."
+C8,1,100nF / U1,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+C9,1,100nF / U2,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+C10,1,100nF / U3,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+C11,1,100nF / U4,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,Radial X7R ceramic; lead pitch 5mm; body fits D5 x W2.5mm; 25V minimum for 220nF; 50V for 100nF.
+R18,1,2.2k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+D5,1,3V3 POWER,,PICOTRON:LED_D3.0mm,"High-efficiency 3mm through-hole red/green LED, suitable for about 0.5-0.7mA with 2.2k; cathode pad1; anode pad2. 3.3V rail power indicator."
+R27,1,2.2k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+D6,1,TX ACTIVITY,,PICOTRON:LED_D3.0mm,"High-efficiency 3mm through-hole red/green LED, suitable for about 0.5-0.7mA with 2.2k; cathode pad1; anode pad2. UART low-bit indicator driven by U3; no pulse stretching."
+R28,1,2.2k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Axial 0.25W; 5% or better; 6.3 x 2.5mm body; 7.62mm lead pitch.
+D7,1,RX ACTIVITY,,PICOTRON:LED_D3.0mm,"High-efficiency 3mm through-hole red/green LED, suitable for about 0.5-0.7mA with 2.2k; cathode pad1; anode pad2. UART low-bit indicator driven by U3; no pulse stretching."
+J6,1,GND / GP26 / GP27 / GP28,,PICOTRON:PinHeader_1x04_P2.54mm_Vertical,2.54mm vertical header; see numbered assembly drawing.
+TP1,1,GND,,PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm,Bare plated test pad; no component required.
+TP2,1,BUS_DISABLE,,PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm,Bare plated test pad; no component required.
+TP3,1,WAIT_EN_n,,PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm,Bare plated test pad; no component required.
+TP4,1,READY,,PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm,Bare plated test pad; no component required.

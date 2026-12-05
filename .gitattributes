@@ -1,0 +1,17 @@
+
+# Preserve CPC ASCII line endings and the trailing CP/M EOF byte on checkout.
+software/diagnostics/DIAG.BAS -text whitespace=cr-at-eol
+software/diagnostics/DIAG.DSK -text
+software/nettest/NETTEST.BAS -text whitespace=cr-at-eol
+software/nettest/NETTEST.DSK -text
+firmware/pico-w/dist/*.uf2 -text
+# Keep the captured PerryNet reference/specification identical to upstream.
+firmware/pico-w/compat/perrynet/reference.py -text whitespace=-blank-at-eof
+firmware/pico-w/compat/perrynet/protocol-v1.md -text
+# Retain upstream third-party notices byte-for-byte, including their formatting.
+firmware/pico-w/licenses/*.txt -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol
+
+
+software/pico4ewenterm/dist/*.BAS -text whitespace=cr-at-eol
+software/pico4ewenterm/dist/*.BIN -text
+software/pico4ewenterm/dist/*.DSK -text

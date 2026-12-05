@@ -1,0 +1,5 @@
+PASS: 364 round PTH holes match native diameters/coordinates within 1 um export quantization.
+PASS: 3 PTH slots match native tool diameters, centreline endpoints and orientations.
+PASS: 0 round NPTH holes match native diameters/coordinates within 1 um export quantization.
+PASS: 0 NPTH slots match native tool diameters, centreline endpoints and orientations.
+PASS: Gerber outline is closed, 110 x 100 mm with 14 mm antenna recess; same absolute origin and no mirroring for all exported layers.

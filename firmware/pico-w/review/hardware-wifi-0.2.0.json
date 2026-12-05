@@ -1,0 +1,182 @@
+{
+  "started_utc": "2026-11-26T16:59:47.736240+00:00",
+  "firmware": "rev-D 0.2.0 bench",
+  "result": "PASS",
+  "setup": "USB power only; CPC disconnected; D1/D2 absent",
+  "network_names": "omitted; BSSIDs not exposed by console",
+  "tests": [
+    {
+      "scan": 1,
+      "scans": 1,
+      "last": "complete",
+      "aps": 14,
+      "omitted": 0,
+      "error": 0,
+      "elapsed_ms": 2234,
+      "channels": [
+        3,
+        7,
+        11
+      ],
+      "rssi_dbm": [
+        -69,
+        -70,
+        -70,
+        -75,
+        -79,
+        -79,
+        -80,
+        -81,
+        -82,
+        -83,
+        -84,
+        -86,
+        -86,
+        -87
+      ]
+    },
+    {
+      "scan": 2,
+      "scans": 2,
+      "last": "complete",
+      "aps": 14,
+      "omitted": 0,
+      "error": 0,
+      "elapsed_ms": 2233,
+      "channels": [
+        3,
+        7,
+        11
+      ],
+      "rssi_dbm": [
+        -69,
+        -69,
+        -69,
+        -78,
+        -80,
+        -80,
+        -81,
+        -82,
+        -83,
+        -87,
+        -87,
+        -87,
+        -88,
+        -90
+      ]
+    },
+    {
+      "scan": 3,
+      "scans": 3,
+      "last": "complete",
+      "aps": 15,
+      "omitted": 0,
+      "error": 0,
+      "elapsed_ms": 2237,
+      "channels": [
+        3,
+        6,
+        7,
+        11
+      ],
+      "rssi_dbm": [
+        -75,
+        -75,
+        -76,
+        -76,
+        -77,
+        -78,
+        -79,
+        -79,
+        -79,
+        -83,
+        -83,
+        -87,
+        -88,
+        -91,
+        -97
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "command": "status",
+      "reply": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=02600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+    },
+    {
+      "command": "wifi status",
+      "reply": "WIFI scans=0 last=not-run aps=0 omitted=0 error=0 elapsed_ms=0 radio=off"
+    },
+    {
+      "command": "wifi scan",
+      "reply": "WIFI scan starting: passive 2.4GHz; CPC bus disabled; allow up to 15 seconds\r\nAP 1 channel=3 rssi=-69 ssid=\"<omitted>\"\r\nAP 2 channel=3 rssi=-70 ssid=\"<omitted>\"\r\nAP 3 channel=3 rssi=-70 ssid=\"<omitted>\"\r\nAP 4 channel=3 rssi=-75 ssid=\"<omitted>\"\r\nAP 5 channel=3 rssi=-79 ssid=\"<omitted>\"\r\nAP 6 channel=7 rssi=-79 ssid=\"<omitted>\"\r\nAP 7 channel=3 rssi=-80 ssid=\"<omitted>\"\r\nAP 8 channel=3 rssi=-81 ssid=\"<omitted>\"\r\nAP 9 channel=3 rssi=-82 ssid=\"<omitted>\"\r\nAP 10 channel=11 rssi=-83 ssid=\"<omitted>\"\r\nAP 11 channel=3 rssi=-84 ssid=\"<omitted>\"\r\nAP 12 channel=3 rssi=-86 ssid=\"<omitted>\"\r\nAP 13 channel=3 rssi=-86 ssid=\"<omitted>\"\r\nAP 14 channel=3 rssi=-87 ssid=\"<omitted>\"\r\nWIFI scan complete: aps=14 omitted=0 error=0 elapsed_ms=2234 radio=off"
+    },
+    {
+      "command": "wifi status",
+      "reply": "WIFI scans=1 last=complete aps=14 omitted=0 error=0 elapsed_ms=2234 radio=off"
+    },
+    {
+      "command": "status",
+      "reply": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=03600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+    },
+    {
+      "command": "wifi scan",
+      "reply": "WIFI scan starting: passive 2.4GHz; CPC bus disabled; allow up to 15 seconds\r\nAP 1 channel=3 rssi=-69 ssid=\"<omitted>\"\r\nAP 2 channel=3 rssi=-69 ssid=\"<omitted>\"\r\nAP 3 channel=3 rssi=-69 ssid=\"<omitted>\"\r\nAP 4 channel=3 rssi=-78 ssid=\"<omitted>\"\r\nAP 5 channel=3 rssi=-80 ssid=\"<omitted>\"\r\nAP 6 channel=11 rssi=-80 ssid=\"<omitted>\"\r\nAP 7 channel=3 rssi=-81 ssid=\"<omitted>\"\r\nAP 8 channel=7 rssi=-82 ssid=\"<omitted>\"\r\nAP 9 channel=3 rssi=-83 ssid=\"<omitted>\"\r\nAP 10 channel=3 rssi=-87 ssid=\"<omitted>\"\r\nAP 11 channel=3 rssi=-87 ssid=\"<omitted>\"\r\nAP 12 channel=3 rssi=-87 ssid=\"<omitted>\"\r\nAP 13 channel=3 rssi=-88 ssid=\"<omitted>\"\r\nAP 14 channel=3 rssi=-90 ssid=\"<omitted>\"\r\nWIFI scan complete: aps=14 omitted=0 error=0 elapsed_ms=2233 radio=off"
+    },
+    {
+      "command": "wifi status",
+      "reply": "WIFI scans=2 last=complete aps=14 omitted=0 error=0 elapsed_ms=2233 radio=off"
+    },
+    {
+      "command": "status",
+      "reply": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=03600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+    },
+    {
+      "command": "wifi scan",
+      "reply": "WIFI scan starting: passive 2.4GHz; CPC bus disabled; allow up to 15 seconds\r\nAP 1 channel=3 rssi=-75 ssid=\"<omitted>\"\r\nAP 2 channel=3 rssi=-75 ssid=\"<omitted>\"\r\nAP 3 channel=3 rssi=-76 ssid=\"<omitted>\"\r\nAP 4 channel=3 rssi=-76 ssid=\"<omitted>\"\r\nAP 5 channel=3 rssi=-77 ssid=\"<omitted>\"\r\nAP 6 channel=3 rssi=-78 ssid=\"<omitted>\"\r\nAP 7 channel=3 rssi=-79 ssid=\"<omitted>\"\r\nAP 8 channel=7 rssi=-79 ssid=\"<omitted>\"\r\nAP 9 channel=11 rssi=-79 ssid=\"<omitted>\"\r\nAP 10 channel=3 rssi=-83 ssid=\"<omitted>\"\r\nAP 11 channel=3 rssi=-83 ssid=\"<omitted>\"\r\nAP 12 channel=3 rssi=-87 ssid=\"<omitted>\"\r\nAP 13 channel=3 rssi=-88 ssid=\"<omitted>\"\r\nAP 14 channel=3 rssi=-91 ssid=\"<omitted>\"\r\nAP 15 channel=6 rssi=-97 ssid=\"<omitted>\"\r\nWIFI scan complete: aps=15 omitted=0 error=0 elapsed_ms=2237 radio=off"
+    },
+    {
+      "command": "wifi status",
+      "reply": "WIFI scans=3 last=complete aps=15 omitted=0 error=0 elapsed_ms=2237 radio=off"
+    },
+    {
+      "command": "status",
+      "reply": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=03600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+    },
+    {
+      "command": "status",
+      "reply": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=03600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+    }
+  ],
+  "initial_status": {
+    "baud": 115200,
+    "actual": 115207,
+    "pending": 0,
+    "rx": 0,
+    "tx": 0,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=02600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+  },
+  "final_status": {
+    "baud": 115200,
+    "actual": 115207,
+    "pending": 0,
+    "rx": 0,
+    "tx": 0,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw": "rev-D 0.2.0 bench; ready=1 armed=0 requested=0 fault=0 wd_boot=0 led=1\r\nbaud=115200 actual=115207 pending=0 RX=0 TX=0 reads=0 writes=0 aborts=0 resets=0\r\ndropped RX=0 TX=0 replies=0 UART_errors=0 unsupported=0\r\nGPIO=03600803 (/RESET=0 /IORQ=0 READY=1 /WAIT_EN=1 /OE=1)"
+  },
+  "finished_utc": "2026-11-26T16:59:54.760365+00:00"
+}

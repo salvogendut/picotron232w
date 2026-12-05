@@ -1,0 +1,14 @@
+{
+  "project": "M4EWENTERM",
+  "commit": "f79bd55a7d10d5ea415765e9e9b08f61d3cc80ba",
+  "license": "GPL-3.0",
+  "source_files": {
+    "termM4.s": "26793236e5ed3459d9d3d67d65fe2df6b3143aa0e2dd3eaf1c88157bd4b51d80",
+    "main.s": "a710e64d93e5032d94b22655cd1a548de55017d4dff0dd918c75e692e1c50c59",
+    "ansiterm.s": "aac28c11ff5b39b2ea2924e329ebe98f0080f60fe9d2c57d6a734e53ae5fadc3",
+    "screen.s": "c5effbb17562c889ca732ebd4c596acfa074ada9b498dbd980f10bd43315bde3",
+    "data.s": "d945c0c55c036343f46da8f1f4b689bdbb690250d1d56ba202e1e6287f536e41",
+    "charset.s": "53299af995de409699d58fdc5d60e884f2c3fa7031dd4fd54eb5cc80349bce25"
+  },
+  "changes": "Retain ANSI renderer/font; new PerryNet, menu and streaming Telnet drivers; bound ANSI parameter buffer."
+}

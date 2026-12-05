@@ -1,0 +1,7 @@
+{
+  "project": "usi4ewenterm 0.1.1",
+  "repository": "https://github.com/salvogendut/enhanced-rs232-4-CPC",
+  "commit": "603ed0e5614a19a72f68f22547745bae548a3ceb",
+  "license": "GPL-3.0; see ../../LICENSE",
+  "purpose": "Historical benchmark fixture only; not a downloadable current application."
+}

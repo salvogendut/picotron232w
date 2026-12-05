@@ -1,0 +1,66 @@
++ /var/home/salvogendut/.local/lib/python3.14/site-packages/cmake/data/bin/cmake -S /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup -B /tmp/usi4-rev-d-build-050 -G Unix Makefiles -DCMAKE_BUILD_TYPE=Release -Dpioasm_DIR=/tmp/usi4-pico-tools/pioasm -Dpicotool_DIR=/tmp/usi4-pico-tools/picotool
+PICO_SDK_PATH is /tmp/usi4-pico-sdk
+Target board (PICO_BOARD) is 'pico_w'.
+Using board configuration from /tmp/usi4-pico-sdk/src/boards/include/boards/pico_w.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at /tmp/usi4-pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+CMake Warning at /tmp/usi4-pico-sdk/src/rp2_common/pico_btstack/CMakeLists.txt:11 (message):
+  btstack submodule has not been initialized; Pico W BLE support will be
+  unavailable.
+
+              hint: try 'git submodule update --init' from your SDK directory (/tmp/usi4-pico-sdk).
+
+
+cyw43-driver available at /tmp/usi4-pico-sdk/lib/cyw43-driver
+lwIP available at /tmp/usi4-pico-sdk/lib/lwip
+Pico W Wi-Fi build support available.
+Using picotool from /tmp/usi4-pico-tools/picotool/picotool
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/usi4-rev-d-build-050
++ /var/home/salvogendut/.local/lib/python3.14/site-packages/cmake/data/bin/cmake --build /tmp/usi4-rev-d-build-050 -j 8
+[  0%] Built target cyw43_driver_picow_cyw43_bus_pio_spi_pio_h
+[  1%] Built target rev_d_cpc_cpc_bus_pio_h
+[  2%] Built target rev_d_bench_cpc_bus_pio_h
+[  2%] Built target bs2_default
+[  3%] Built target bs2_default_library
+[  5%] Building C object CMakeFiles/rev_d_bench.dir/src/sysinst.c.o
+[  5%] Building C object CMakeFiles/rev_d_cpc.dir/src/sysinst.c.o
+[  5%] Linking CXX executable rev_d_bench.elf
+[  5%] Linking CXX executable rev_d_cpc.elf
+[ 52%] Built target rev_d_cpc
+[100%] Built target rev_d_bench
++ cc -std=c11 -Wall -Wextra -Werror -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/protocol.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_protocol.c -o /tmp/usi4-rev-d-build-050/test_protocol
++ /tmp/usi4-rev-d-build-050/test_protocol
+protocol: PASS (binary queues, full/empty/wrap, overflow, commands, staged baud, reset)
++ cc -std=c11 -Wall -Wextra -Werror -DREV_D_AUTOSTART=1 -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/protocol.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_protocol.c -o /tmp/usi4-rev-d-build-050/test_protocol
++ /tmp/usi4-rev-d-build-050/test_protocol
+protocol: PASS (binary queues, full/empty/wrap, overflow, commands, staged baud, reset)
++ cc -std=c11 -Wall -Wextra -Werror -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_safety.c -o /tmp/usi4-rev-d-build-050/test_safety
++ /tmp/usi4-rev-d-build-050/test_safety
+safety: PASS (WAIT/cycle/service thresholds, disarm, timer wrap, separate cycles)
++ cc -std=c11 -Wall -Wextra -Werror -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/wifi_stubs -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/wifi_diag.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_wifi_diag.c -o /tmp/usi4-rev-d-build-050/test_wifi_diag
++ /usr/bin/python3 /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/check_wifi_diag.py /tmp/usi4-rev-d-build-050/test_wifi_diag
+Wi-Fi diagnostic: PASS (dedup/capacity, hostile SSID bytes, init/start/interface failure, timeout, cleanup, timer wrap)
+Wi-Fi join: PASS (strict credentials, no secret output, WPA2/open, DHCP, cancellation/rejoin, driver failures, loss and timeout/wrap)
+Wi-Fi setup: PASS (quiet asynchronous connect, loss and timeout preserve UI)
++ cc -std=c11 -Wall -Wextra -Werror -fPIC -shared -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/net_stubs -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src -I/tmp/usi4-pico-sdk/lib/lwip/src/include /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_net.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_store.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/net_harness.c -o /tmp/usi4-rev-d-build-050/test_net.so
++ /usr/bin/python3 /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_perrynet.py /tmp/usi4-rev-d-build-050/test_net.so
+PerryNet: PASS (186 command assertions; reference framing, routes, persistence, DNS/TCP/UDP callbacks, backpressure)
+USB helper: PASS (text command adapter, unsolicited Wi-Fi lines, fragmented binary frames, ACK/CRC, selection)
++ cc -std=c11 -Wall -Wextra -Werror -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/sysinst.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_store.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/protocol.c /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_sysinst.c -o /tmp/usi4-rev-d-build-050/test_sysinst
++ /tmp/usi4-rev-d-build-050/test_sysinst
+sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)
++ cc -std=c11 -O2 -Wall -Wextra -Werror -pthread -I/var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_bridge.c -o /tmp/usi4-rev-d-build-050/test_bridge
++ /tmp/usi4-rev-d-build-050/test_bridge
+bridge: PASS (2,000,000 bytes, concurrent producer/consumer, batch publication and counter wrap)
++ /usr/bin/python3 /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/test_pio.py /tmp/usi4-rev-d-build-050/cpc_bus.pio.h
+PIO: PASS; 29 instructions, exhaustive decode, 1024 transactions, 660 abort cases
+Model bounds incl. 2-cycle sync: assert=9, normal release=11, abort settlement=24 clocks (8 ns/clock at 125 MHz); excludes external propagation
+Clock monitor: PASS (32 phases, CPU aliasing, stopped clock); PIO0 total=32 instructions
++ /usr/bin/python3 /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/tests/check_artifacts.py /tmp/usi4-rev-d-build-050 /tmp/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin/arm-none-eabi-nm
+rev_d_bench: RP2040 UF2 PASS (1488 blocks); bus/protocol/safety code in SRAM; SRAM end=0x20038384
+rev_d_cpc: RP2040 UF2 PASS (1488 blocks); bus/protocol/safety code in SRAM; SRAM end=0x20038394
+Revision D GPIO constants match documented physical pins and exported schematic netlist
+Published checked UF2s and source/artifact SHA256SUMS

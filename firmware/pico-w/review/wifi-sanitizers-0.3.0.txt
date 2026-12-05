@@ -1,0 +1,11 @@
+Wi-Fi diagnostic / connection code 0.3.0, 2026-11-28
+Freedesktop SDK 26.08 (user installation), native GCC, -std=c11 -Wall -Wextra -Werror
+-fsanitize=address,undefined -g; ASAN_OPTIONS=detect_leaks=0
+Host compiler could not link missing sanitizer runtimes; tests ran in the installed SDK.
+
+Wi-Fi diagnostic: PASS (dedup/capacity, hostile SSID bytes, init/start/interface failure, timeout, cleanup, timer wrap)
+Wi-Fi join: PASS (strict credentials, no secret output, WPA2/open, DHCP, cancellation/rejoin, driver failures, loss and timeout/wrap)
+
+Real src/wifi_diag.c with tests/wifi_stubs and tests/test_wifi_diag.c;
+tests/check_wifi_diag.py checks all 12 modes. This is not an RF/association/DHCP server test.
+USB scan harness also passed 0.2.0 single-line and 0.3.0 split-response status parsing with a fake serial port.

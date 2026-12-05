@@ -1,0 +1,12 @@
+{
+  "base_commit": "34621682887c3cc08b527f756176d5fbb5d18346",
+  "captured": "2026-11-29",
+  "working_tree_modified": true,
+  "files": {
+    "src/main.cpp": "9a472a25bc02c7a67199dd459f594cfec1cfe872d42e4b8f9882e8ff9e34bd03",
+    "docs/protocol.md": "eab0bc904e515568c2efc61360b28dd5ba3a20c3f49fdb01492048066552dc3c",
+    "tools/perrynet.py": "d5a0edb202b87d652e359fb4ea9ec754943d021ba8b6f9b318dbcc2c83efd9fd",
+    "LICENSE": "a53883cd7cc5b05f0e23c76ce44a9ace81921fe62fa4b740722bbdf7207a35ef"
+  },
+  "note": "Compatibility target includes the owner's local uncommitted UART recovery changes. Upstream working tree not modified."
+}

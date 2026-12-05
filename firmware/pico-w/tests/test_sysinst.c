@@ -1,0 +1,188 @@
+/* Exercise real menu + journal, including interrupted writes and legacy data. */
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "sysinst.h"
+#include "pn_store.h"
+#include "protocol.h"
+
+static uint8_t flash[8192];
+static unsigned programs,erases,joins,status_calls,program_limit=256;
+static bool program_bad_readback;
+static char output[32768];
+static size_t output_size;
+static sysinst ui;
+static uint8_t join_result;
+static bool connected=true;
+/* Minimal 80x24 VT display for visible field-editing behavior. Deferred wrap
+   and backspace at column 1 follow a real terminal, not the UI implementation. */
+static char screen[24][80],csi[24];
+static unsigned screen_row,screen_col,csi_used,escape_state;
+static void terminal(unsigned char c) {
+    if(escape_state==1) {escape_state=c=='['?2:0;csi_used=0;return;}
+    if(escape_state==2) {
+        if(c>=0x40 && c<=0x7e) {
+            csi[csi_used]=0;
+            if(c=='H') {
+                unsigned row=1,col=1;(void)sscanf(csi,"%u;%u",&row,&col);
+                assert(row>=1 && row<=24 && col>=1 && col<=80);
+                screen_row=row-1;screen_col=col-1;
+            }else if(c=='J' && !strcmp(csi,"2"))memset(screen,' ',sizeof screen);
+            else if(c=='K' && !strcmp(csi,"2"))memset(screen[screen_row],' ',80);
+            escape_state=0;
+        }else {assert(csi_used+1<sizeof csi);csi[csi_used++]=(char)c;}
+        return;
+    }
+    if(c==27) {escape_state=1;return;}
+    if(c=='\b') {if(screen_col)--screen_col;return;}
+    if(c=='\r') {screen_col=0;return;}
+    if(c=='\n') {++screen_row;}
+    else if(c>=32) {
+        if(screen_col==80) {screen_col=0;++screen_row;}
+        if(screen_row==24) {memmove(screen,screen+1,23*80);memset(screen[23],' ',80);screen_row=23;}
+        screen[screen_row][screen_col++]=(char)c;
+    }
+    if(screen_row==24) {memmove(screen,screen+1,23*80);memset(screen[23],' ',80);screen_row=23;}
+}
+static unsigned visible_masks(void) {
+    unsigned n=0;for(unsigned r=0;r<24;++r)for(unsigned c=0;c<80;++c)n+=screen[r][c]=='*';return n;
+}
+static void emit(const char *text) {
+    size_t n=strlen(text);assert(output_size+n<sizeof output);
+    memcpy(output+output_size,text,n+1);output_size+=n;
+    while(*text)terminal((unsigned char)*text++);
+}
+static void clear_output(void) {output_size=0;output[0]=0;}
+static void load(pn_settings *s) {pn_settings_defaults(s);(void)pn_settings_load(s);}
+static uint8_t join(const pn_settings *s) {++joins;return s->ssid[0]?join_result:PN_BAD_ARGUMENT;}
+static void status(sysinst_status *s) {
+    ++status_calls;memset(s,0,sizeof *s);
+    s->connected=s->radio=connected;s->link=connected?3:0;
+    if(connected) {
+        strcpy(s->ssid,"Live AP\033[31m");s->ip[0]=192;s->ip[2]=2;s->ip[3]=42;
+        s->rssi=-42;s->bssid_valid=true;memset(s->bssid,0x55,6);
+    }
+    s->baud=57600;s->actual_baud=57601;
+}
+static const sysinst_ops ops={emit,load,pn_settings_save,join,status};
+const uint8_t *pn_store_flash(void) {return flash;}
+bool pn_store_erase(unsigned at) {assert(at==0 || at==4096);++erases;memset(flash+at,255,4096);return true;}
+bool pn_store_program(unsigned at,const uint8_t *page) {
+    assert(at%256==0 && at+256<=sizeof flash);++programs;
+    for(unsigned i=0;i<program_limit;++i) {assert(flash[at+i]==255);flash[at+i]&=page[i];}
+    if(program_bad_readback)flash[at+200]=0; /* outside CRC; full-page verify must catch this */
+    return program_limit==256;
+}
+/* No networking is involved in these UI/store tests. */
+void pn_net_init(void) { }
+void pn_net_reset(void) { }
+void pn_net_poll(bool active) {(void)active;}
+void pn_net_command(const pn_frame *f) {(void)f;}
+uint32_t pn_millis(void) {return 0;}
+static void input(const char *text) {while(*text)sysinst_input(&ui,(unsigned char)*text++);}
+static void open_ui(void) {clear_output();sysinst_open(&ui,&ops);}
+static void key(int c) {clear_output();sysinst_input(&ui,c);}
+static void empty_store(void) {memset(flash,255,sizeof flash);program_limit=256;pn_store_init();}
+static void legacy_record(void) {
+    memset(flash,255,sizeof flash);memcpy(flash,"PND4",4);pn_put32(flash+4,42);pn_put32(flash+8,57600);
+    memset(flash+12,0,98);strcpy((char *)flash+12,"Old AP");strcpy((char *)flash+45,"legacy-secret");
+    pn_put16(flash+126,pn_crc(flash,126));pn_store_init();
+}
+int main(void) {
+    pn_settings saved;
+    empty_store();open_ui();
+    assert(ui.active && !ui.dirty && ui.draft.auto_join && ui.draft.serial_baud==115200 && !ui.draft.startup_mode);
+    assert(strstr(output,"&FBD0") && strstr(output,"&FBD1") && strstr(output,"LOCAL ECHO OFF"));
+    key('J');assert(strstr(output,"No saved SSID"));
+    unsigned n=programs;key('S');assert(programs==n && strstr(output,"No changes"));
+    input("1New AP\r\n");assert(ui.dirty && !strcmp(ui.draft.ssid,"New AP"));
+    assert(!pn_settings_load(&saved));
+    key('2');
+    for(unsigned i=0;i<63;++i)sysinst_input(&ui,'x');
+    assert(visible_masks()==63);
+    for(unsigned i=0;i<63;++i)sysinst_input(&ui,127);
+    assert(visible_masks()==0 && ui.used==0);
+    input("Never-show-me!\177?\r\n");
+    assert(!strcmp(ui.draft.password,"Never-show-me?"));
+    assert(!strstr(output,"Never-show") && strstr(output,"********"));
+    key('J');assert(strstr(output,"Save or reload"));
+    key('3');key('4');input("53");
+    assert(!ui.draft.auto_join && ui.draft.startup_mode==1 && ui.draft.serial_baud==9600);
+    n=erases;key('S');assert(!ui.dirty && erases==n && strstr(output,"Saved and verified"));
+    assert(pn_settings_load(&saved) && saved.serial_baud==9600 && saved.startup_mode==1 && !saved.auto_join);
+    assert(!strcmp(saved.password,"Never-show-me?"));
+    n=joins;key('J');assert(joins==n+1 && strstr(output,"Joining saved"));
+    join_result=PN_CONNECT_FAILED;key('J');assert(strstr(output,"join failed"));join_result=PN_OK;
+    key('V');assert(strstr(output,"Status (live, read-only)") && strstr(output,"Connected AP (SSID) : Live AP?[31m"));
+    assert(strstr(output,"Saved Wi-Fi SSID: New AP") && strstr(output,"192.0.2.42") && strstr(output,"Signal: -42 dBm"));
+    assert(strstr(output,"RS232 baud : 57600") && strstr(output,"Saved power-on: Wi-Fi / PerryNet, RS232 9600"));
+    assert(!strstr(output,"Never-show") && !strstr(output,"\033[31m"));
+    n=programs;key('S');assert(programs==n); /* status cannot edit or save */
+    connected=false;key('R');assert(strstr(output,"Wi-Fi : off") && strstr(output,"0.0.0.0") && !strstr(output,"Connected AP"));
+    key('B');assert(ui.active && !ui.dirty);connected=true;
+    key('Q');assert(!ui.active);
+    for(size_t i=0;i<sizeof ui;++i)assert(((uint8_t *)&ui)[i]==0);
+    pn_store_init();open_ui();assert(ui.draft.serial_baud==9600 && !strcmp(ui.draft.ssid,"New AP"));
+    /* No writes or menu actions from cursor/function keys. */
+    n=programs;input("\033OS\033[3~");assert(programs==n && !ui.dirty);
+    key('2');input("secret-draft");sysinst_input(&ui,3);
+    assert(!ui.dirty && !strcmp(ui.draft.password,"Never-show-me?"));
+    assert(!strstr(output,"secret-draft"));
+    for(size_t i=0;i<sizeof ui.input;++i)assert(ui.input[i]==0);
+    key('2');input("short\r");assert(!ui.dirty && strstr(output,"8-63"));
+    key('1');for(unsigned i=0;i<33;++i)sysinst_input(&ui,'a');sysinst_input(&ui,'\r');
+    assert(!strcmp(ui.draft.ssid,"New AP") && strstr(output,"Input too long"));
+    key('2');for(unsigned i=0;i<64;++i)sysinst_input(&ui,'x');sysinst_input(&ui,'\n');
+    assert(!ui.dirty && !strcmp(ui.draft.password,"Never-show-me?"));
+    key('1');input("bad\xff\r");assert(!ui.dirty && !strcmp(ui.draft.ssid,"New AP"));
+    key('1');input("cleared\025New name\r");assert(!strcmp(ui.draft.ssid,"New name"));
+    key('Q');assert(ui.active);key('N');assert(ui.active && ui.dirty);
+    key('R');assert(!ui.dirty && !strcmp(ui.draft.ssid,"New AP"));
+    key('O');key('N');assert(!ui.dirty && ui.draft.password[0]);
+    key('O');key('Y');assert(ui.dirty && !ui.draft.password[0]);
+    key('F');key('Y');assert(!ui.draft.ssid[0]);
+    key('Q');key('Y');assert(!ui.active);
+    open_ui();assert(!strcmp(ui.draft.ssid,"New AP"));
+    /* Status refresh keeps the input caret untouched and handles timer wrap. */
+    n=status_calls;sysinst_poll(&ui,1000);assert(status_calls==n+1);
+    key('2');n=status_calls;sysinst_poll(&ui,3000);assert(status_calls==n);
+    input("another-secret");sysinst_close(&ui);
+    for(size_t i=0;i<sizeof ui;++i)assert(((uint8_t *)&ui)[i]==0);
+    open_ui();sysinst_poll(&ui,UINT32_MAX-10);n=status_calls;sysinst_poll(&ui,1010);assert(status_calls==n+1);
+    /* Exhaustion and failed readback must never report success. */
+    pn_store_init();for(unsigned i=0;i<16;++i)assert(pn_settings_save(&saved)==PN_OK);
+    key('3');key('S');assert(ui.dirty && strstr(output,"Save area full"));
+    pn_store_init();program_bad_readback=true;key('S');assert(ui.dirty && strstr(output,"Save failed"));
+    program_bad_readback=false;key('S');assert(!ui.dirty && strstr(output,"Saved and verified"));
+    /* Read old records, retain credential bytes, and persist the extension. */
+    legacy_record();load(&saved);
+    assert(saved.baud==57600 && saved.serial_baud==115200 && saved.auto_join && saved.startup_mode==0);
+    assert(!strcmp(saved.ssid,"Old AP") && !strcmp(saved.password,"legacy-secret"));
+    saved.serial_baud=31250;saved.startup_mode=1;saved.auto_join=false;
+    assert(pn_settings_save(&saved)==PN_OK);
+    assert(!memcmp(flash+4096+110,"S1",2) && pn_crc(flash+4096,126)==pn_u16(flash+4096+126));
+    pn_store_init();load(&saved);assert(saved.serial_baud==31250 && saved.startup_mode==1 && !saved.auto_join);
+    /* A valid CRC cannot make an invalid extension override the prior record. */
+    for(unsigned field=0;field<4;++field) {
+        legacy_record();assert(pn_settings_save(&saved)==PN_OK);
+        uint8_t *p=flash+4096;p[(unsigned[]){110,112,116,117}[field]]=0x7f;pn_put16(p+126,pn_crc(p,126));
+        pn_store_init();pn_settings checked;load(&checked);
+        assert(checked.serial_baud==115200 && checked.auto_join && checked.startup_mode==0);
+    }
+    /* NOR power loss at every byte boundary retains the old record or a
+       complete CRC-checked new one; boot always erases the other sector. */
+    for(unsigned cut=0;cut<256;++cut) {
+        legacy_record();program_limit=cut;assert(pn_settings_save(&saved)==PN_IO_ERROR);
+        program_limit=256;pn_store_init();pn_settings recovered;load(&recovered);
+        assert(!strcmp(recovered.ssid,"Old AP") && !strcmp(recovered.password,"legacy-secret"));
+        assert(recovered.serial_baud==115200 || recovered.serial_baud==31250);
+        assert(pn_settings_save(&saved)==PN_OK);
+    }
+    /* Render untrusted stored SSIDs without terminal control injection. */
+    strcpy(saved.ssid,"AP\033[31m\n");assert(pn_settings_save(&saved)==PN_OK);open_ui();
+    assert(strstr(output,"AP?[31m?") && !strstr(output,"\033[31m") && !strstr(output,"legacy-secret"));
+    /* Setup's rate list must exactly match the actual DB9 protocol support. */
+    for(uint32_t rate=0;rate<=230400;++rate)assert(pn_serial_baud_supported(rate)==protocol_baud_supported(rate));
+    saved.serial_baud=12345;assert(pn_settings_save(&saved)==PN_BAD_ARGUMENT);
+    puts("sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)");
+}

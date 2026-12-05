@@ -1,0 +1,71 @@
+{
+  "scope": "CPC ROMs and shipped DSK with production register/SLIP engine and controlled network callbacks; no PIO/RF/electrical validation",
+  "disk_sha256": "aa7fe490a22f1fe4e44cbec8ad869f94de5fe62107b0189bf72db3ec308301f1",
+  "cases": [
+    {
+      "model": 464,
+      "scenario": "connected",
+      "result": "PASS"
+    },
+    {
+      "model": 664,
+      "scenario": "connected",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "connected",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "retry",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "session",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "session-fast",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "connect-fail",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "absent",
+      "result": "PASS"
+    },
+    {
+      "model": 464,
+      "scenario": "serial",
+      "result": "PASS"
+    },
+    {
+      "model": 664,
+      "scenario": "serial",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "serial-fast",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "serial-offline",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "serial-fail",
+      "result": "PASS"
+    }
+  ]
+}

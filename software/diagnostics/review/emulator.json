@@ -1,0 +1,80 @@
+{
+  "scope": "CPC BASIC ROM execution with production protocol; optional PerryNet callback harness, no RP2040/PIO/electrical simulation",
+  "emulator_commit": "4f8453f7566d0d7dfec46f1974dabbf3dd6f4ab9",
+  "basic_sha256": "9d38760fc0bb952237dda87b3c2c4444875ef7a4f569cb3767afe05cc9b73ef9",
+  "disk_sha256": "ef19cf0fd068fccaf390f14a83e0f1ca70e4cf29f08ad6dc873a9874029663f5",
+  "cases": [
+    {
+      "model": 464,
+      "scenario": "working",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 664,
+      "scenario": "working",
+      "initial_baud": 300,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "working",
+      "initial_baud": 9600,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "working",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "old-firmware",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "absent",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "silent",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "wrong-reply",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "rx-timeout",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "mismatch",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "extra",
+      "initial_baud": 115200,
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "restore-failure",
+      "initial_baud": 115200,
+      "result": "PASS"
+    }
+  ]
+}

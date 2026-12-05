@@ -1,0 +1,34 @@
+Arm GCC 14.3.1 -O3 Release -fstack-usage; largest individual frames.
+Each core reserves 4096 bytes with SDK stack guards. These are individual
+frames, not a proof of worst-case call-chain/interrupt stack depth.
+
+ 656 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c:55:13:dispatch.constprop
+ 592 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_net.c:284:6:pn_net_command
+ 568 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_net.c:240:6:pn_net_poll
+ 544 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c:38:6:pn_ack
+ 536 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c:44:6:pn_event
+ 528 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c:38:6:pn_ack.constprop.isra
+ 440 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/main.c:271:13:worker
+ 392 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_store.c:31:9:pn_settings_save
+ 344 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/main.c:349:5:main
+ 256 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/wifi_diag.c:192:6:wifi_diag_scan
+ 200 bytes static: /tmp/vdp-pico-sdk/lib/cyw43-driver/src/cyw43_ll.c:2051:5:cyw43_ll_wifi_join
+ 184 bytes static: /tmp/vdp-pico-sdk/src/rp2_common/pico_printf/printf.c:561:12:_vsnprintf
+ 168 bytes static: /tmp/vdp-pico-sdk/src/rp2_common/pico_stdio/stdio.c:317:5:__wrap_vprintf
+ 160 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_store.c:16:6:pn_store_init
+ 152 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/wifi_diag.c:125:6:wifi_diag_command
+ 136 bytes static: /tmp/vdp-pico-sdk/src/rp2_common/pico_printf/printf.c:447:15:_etoa
+ 128 bytes static: /tmp/vdp-pico-sdk/src/rp2_common/pico_rand/include/pico/rand.h:201:10:get_rand_64
+ 120 bytes static: /tmp/vdp-pico-sdk/src/rp2_common/pico_printf/printf.c:322:15:_ftoa
+ 112 bytes static: /tmp/vdp-pico-sdk/lib/lwip/src/include/lwip/dhcp.h:131:6:dhcp_inform
+ 104 bytes static: /tmp/vdp-pico-sdk/src/common/pico_util/include/pico/util/pheap.h:277:6:ph_dump
+ 104 bytes static: /tmp/vdp-pico-sdk/lib/tinyusb/src/device/usbd.c:583:6:tud_task_ext
+  96 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/wifi_diag.c:61:13:print_connection.part.0
+  96 bytes static: /tmp/vdp-pico-sdk/lib/lwip/src/include/lwip/priv/tcp_priv.h:77:18:tcp_input
+  96 bytes static: /tmp/vdp-pico-sdk/lib/lwip/src/core/dns.c:1189:1:dns_recv
+  88 bytes static: /tmp/vdp-pico-sdk/lib/lwip/src/include/lwip/tcp.h:473:18:tcp_write
+  88 bytes static: /tmp/vdp-pico-sdk/lib/lwip/src/include/lwip/ip4_frag.h:91:7:ip4_frag
+  88 bytes static: /tmp/vdp-pico-sdk/lib/lwip/src/core/ipv4/dhcp.c:1762:1:dhcp_recv
+  80 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/pn_net.c:218:13:ntp_resolved
+  80 bytes static: /var/home/salvogendut/Dev/enhanced-rs232-4-CPC/firmware/rev-d-bringup/src/perrynet.c:111:6:pn_poll
+  80 bytes static: /tmp/vdp-pico-sdk/src/rp2_common/pico_cyw43_driver/cybt_shared_bus/cybt_shared_bus_driver.c:284:15:cybt_fw_download

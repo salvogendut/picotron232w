@@ -1,0 +1,24 @@
+Revision D Pico firmware source
+
+The newly implemented Pico PerryNet backend and its integration in this
+firmware are licensed under the GNU General Public License, version 3 or
+(at your option) any later version. The complete license is included in
+licenses/perrynet-GPL-3.0.txt.
+
+Additional permission under GNU GPL version 3 section 7:
+For this repository's Pico implementation, permission is granted to combine
+and link it with the Raspberry Pi Pico SDK, CYW43 host driver and CYW43 radio
+firmware resources, including their versions pinned by build.py, and to
+convey the resulting firmware under the GNU GPL together with the respective
+notices and terms of those components. This permission does not relicense
+those components or remove their applicable conditions.
+
+The PerryNet reference codec and protocol document in compat/perrynet retain
+the upstream GPL-3.0-or-later terms. They are separate host-test/documentation
+files and are not linked into the UF2. The additional permission above applies
+to the newly implemented Pico code, not to the upstream project.
+
+This license does not change the terms of the archived original PIC project,
+hardware designs, other revisions, or third-party dependencies. See the
+licenses directory and compat/perrynet/provenance.json for those notices and
+the exact compatibility target.

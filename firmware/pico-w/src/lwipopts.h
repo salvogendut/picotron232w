@@ -1,0 +1,30 @@
+#ifndef REV_D_LWIPOPTS_H
+#define REV_D_LWIPOPTS_H
+/* All lwIP/CYW43 work runs on core 0, polled by the USB console loop.
+   Core 1 never enters the network stack. Raw callbacks implement PerryNet sockets without blocking either core. */
+#define NO_SYS 1
+#define LWIP_SOCKET 0
+#define LWIP_NETCONN 0
+#define LWIP_IPV4 1
+#define LWIP_IPV6 0
+#define LWIP_DHCP 1
+#define LWIP_DNS 1
+#define LWIP_UDP 1
+#define LWIP_TCP 1
+#define LWIP_RAW 0
+#define LWIP_ICMP 1
+#define LWIP_NETIF_HOSTNAME 1
+#define LWIP_NETIF_STATUS_CALLBACK 1
+#define LWIP_NETIF_LINK_CALLBACK 1
+#define MEM_ALIGNMENT 4
+#define MEM_SIZE 16384
+#define PBUF_POOL_SIZE 12
+#define MEMP_NUM_UDP_PCB 12
+#define MEMP_NUM_TCP_PCB 12
+#define MEMP_NUM_TCP_PCB_LISTEN 2
+#define MEMP_NUM_TCP_SEG 48
+#define TCP_MSS 536
+#define TCP_WND 2048
+#define TCP_SND_BUF 2048
+#define LWIP_STATS 0
+#endif

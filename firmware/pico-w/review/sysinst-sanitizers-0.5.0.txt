@@ -1,0 +1,3 @@
+sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)
+PerryNet: PASS (186 command assertions; reference framing, routes, persistence, DNS/TCP/UDP callbacks, backpressure)
+USB helper: PASS (text command adapter, unsolicited Wi-Fi lines, fragmented binary frames, ACK/CRC, selection)

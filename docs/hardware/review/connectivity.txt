@@ -1,0 +1,6 @@
+PASS: 100 host contacts, 521 independent/manifest pin assertions, 308 native THT pads; four ICs, 41 footprints.
+PASS: eight isolated 33-ohm pairs; Pico physical 36 powers IO, 39 receives diode-OR feeds, 40 is NC.
+PASS: U3 hard-grounded WAIT data, active-low bank enable, boot pullup margin, low/Z topology and READY sense.
+PASS: fixed DB9 UART, three LED polarities/resistors, jack polarity, 110 x 100 mm outline and 14 mm antenna recess.
+PASS: PJ-002A pad positions, three plated-slot dimensions/orientations and 0.5 mm copper margins.
+Static checks only. CPC timing, radio/PIO coexistence, supply sequencing and fault release remain unvalidated.

@@ -1,0 +1,20 @@
+{
+  "scope": "Electrical and mechanical invariance during branding migration; no physical testing",
+  "source_commit": "c21f7037ae9cb7919a285f4bd32d643b82306b59",
+  "source_pcb_sha256": "38e661c495455461e002b1f831be0721aa36cbca0d53a4b14b6c2b77703daa31",
+  "release_pcb_sha256": "200117983be410381f715bf100d1609da7a505f74858dda32475c2805f1455e9",
+  "result": "PASS",
+  "unchanged": {
+    "segments": 1302,
+    "vias": 59,
+    "footprints_except_library_prefix": 41,
+    "outline_lines": 8,
+    "zone_shapes": 3
+  },
+  "zone_refill": "KiCad removed one redundant collinear vertex; polygon shapes match after exact collinear normalization.",
+  "intentional_changes": [
+    "Title block",
+    "Board text branding and credit",
+    "Local library name"
+  ]
+}

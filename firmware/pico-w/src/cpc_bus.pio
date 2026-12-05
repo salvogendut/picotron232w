@@ -1,0 +1,52 @@
+; Revision D ONLY: GP22 LOW asserts WAIT, GP11 HIGH disables U1.
+; SM0 read (Y=0x64), SM1 write (Y=0x54); IN_BASE=13, OUT/SET_BASE=11.
+; Both share outputs; idle SMs never write them. No blocking FIFO operation.
+; Optional side-set leaves WAIT unchanged on instructions without 'side'.
+.program cpc_bus
+.side_set 1 opt
+.wrap_target
+    wait 1 gpio 16             ; arm only after observing /IORQ inactive
+scan:
+    mov isr, null
+    in pins, 7                 ; A5 A10 /M1 /IORQ /RD /WR /RESET
+    mov x, isr
+    jmp x!=y scan
+    mov isr, pins side 0       ; ROR(GPIO,13); autonomous initial WAIT
+    push noblock
+reply:
+    mov isr, null
+    in pins, 7
+    mov x, isr
+    jmp x!=y finish
+    set x, 0
+    pull noblock               ; empty TX -> X=0, never stale OSR
+    mov x, osr
+    jmp !x reply
+    out pins, 1 [7]            ; OE; DIR/data prepared by CPU while disabled
+    out pc, 5                 ; CPU chooses capture first, release second
+public capture:
+    mov isr, pins
+    push noblock
+    jmp reply
+public release:
+    nop side 1                ; data held until the host ends its cycle
+    irq 4 rel                 ; commit only once WAIT has actually been released
+hold:
+    mov isr, null
+    in pins, 7
+    mov x, isr
+    jmp x!=y finish
+    jmp hold
+finish:
+    set pins, 1 side 1         ; disable U1, release WAIT; CPU changes DIR later
+    irq wait 0 rel             ; drain stale FIFO tokens before acknowledging
+.wrap
+
+; Three remaining PIO0 instructions: remember clock edges even if CPU polling
+; happens to sample CLK at the same phase on every pass. SM2, absolute IRQ6.
+.program cpc_clock
+.wrap_target
+    wait 0 gpio 20
+    wait 1 gpio 20
+    irq 6
+.wrap

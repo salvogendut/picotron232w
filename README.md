@@ -1,0 +1,90 @@
+![PICOTRON/232/W — RS232 serial interface for Amstrad CPC](picotron232w-logo.png)
+
+# PICOTRON/232/W 1.0
+
+**PICOTRON/232/W by salvogendut 2026**
+
+A through-hole **RS232 and Wi-Fi interface for the Amstrad CPC**, powered by a
+Raspberry Pi Pico W / Pico WH. This is the standalone successor to Revision D
+of Enhanced RS232 for CPC. All new development takes place in this repository.
+The [roadmap](ROADMAP.md) records planned network services and next steps.
+Version **1.0** carries forward the complete Revision D design and software,
+including the USB `sysinst` configuration and live Status screens.
+
+The hardware has a 110 × 100 mm carrier, four interface ICs, a MAX3232 DB9 port,
+a socketed Pico W, and alternative MX4/50-contact CPC edge connectors.
+The assembly uses through-hole parts and the ready-made Pico module.
+The **PJ-002A power jack has plated slots**; older round-hole boards are a
+different mechanical revision. The CPC edge socket mounts on the **back**.
+
+**Current hardware status:** MX4 operation, CPC diagnostics, DB9 loopback,
+Wi-Fi sessions and a Sun SS20 serial session have owner-reported passes on the
+inherited hardware. The **edge connector prevents the CPC from booting** and
+remains under investigation; use MX4 for further tests. Version 1.0 is a project
+release, not a claim of completed electrical/timing qualification.
+[Evidence and outstanding checks](docs/hardware/VALIDATION.md).
+
+## Start here
+
+| Task | Files and instructions |
+| --- | --- |
+| Assemble the board | [Hardware guide](docs/hardware/README.md), [BOM](docs/hardware/BOM.csv), [accessories](docs/hardware/assembly-accessories.csv) |
+| Open the design | [KiCad project](hardware/board/PICOTRON-232-W.kicad_pro), [schematic PDF](docs/hardware/schematic.pdf) |
+| Check placement and pin numbers | [Front assembly](docs/hardware/assembly-top.svg), [back assembly](docs/hardware/assembly-back.svg), [Pico pinout](docs/hardware/pico-pinmap.csv), [CPC/MX4 contacts](docs/hardware/connector-pinmap.csv) |
+| Fabrication files | [Version 1.0 Gerber/drill ZIP](fabrication/PICOTRON-232-W-1.0.zip), [manufacturing notes](fabrication/v1.0/README.txt) |
+| Flash for CPC use | [picotron232w_cpc.uf2](firmware/pico-w/dist/picotron232w_cpc.uf2), [flashing and diagnostic guide](docs/hardware/BRINGUP-GUIDE.md) |
+| Isolated bench testing | [picotron232w_bench.uf2](firmware/pico-w/dist/picotron232w_bench.uf2); bus starts disarmed |
+| Configure Wi-Fi and startup settings | [USB sysinst setup and live Status](firmware/pico-w/SETUP.md) |
+| Test from CPC BASIC | [DIAG.BAS / disk](software/diagnostics/README.md), [NETTEST.BAS / disk](software/nettest/README.md) |
+| Use a terminal on the CPC | [PICO4EWEN](software/pico4ewenterm/README.md): Wi-Fi/Telnet or onboard RS232 |
+| Build and verify | [Development guide](DEVELOPMENT.md), [firmware reference](firmware/pico-w/README.md) |
+
+## USB setup and status
+
+Firmware **1.0.0** includes the setup UI. Connect the Pico's native USB socket
+and open its console (normally `/dev/ttyACM0` on Linux):
+
+```sh
+minicom -D /dev/ttyACM0 -b 115200 -8 -o
+```
+
+Disable hardware/software flow control and **local echo**. Use an ANSI terminal
+of at least 80 × 24 characters. Type `sysinst` and press Enter to configure
+Wi-Fi credentials, automatic connection, power-on transport and serial baud.
+Choose **S** to save to the Pico, **J** to join the saved network, and **V** for
+Status. `sysinst status` opens Status directly: current transport/baud, bus
+state, connected AP, signal strength, IP, gateway, DNS and saved configuration.
+Passwords remain hidden. [Complete instructions](firmware/pico-w/SETUP.md).
+
+The fixed I/O ports are **`&FBD0` data** and **`&FBD1` control/status**. The
+partial decode uses A5=0, A10=0 and A0 as the register selector; aliases remain.
+DB9 uses 8N1 with no flow control. CPC reset/control 0 restores RS232 at 115200;
+saved power-on preferences apply when the Pico restarts. Wi-Fi can connect
+while the CPC stream is set to RS232.
+[Protocol and PerryNet compatibility](firmware/pico-w/PERRYNET.md).
+
+## Board views
+
+| Components / edge connector | Back / edge connector | MX4 assembly |
+| --- | --- | --- |
+| [![Front 3D view](docs/hardware/edge-3d.png)](docs/hardware/edge-3d.png) | [![Back 3D view](docs/hardware/edge-back-3d.png)](docs/hardware/edge-back-3d.png) | [![MX4 3D view](docs/hardware/mx4-3d.png)](docs/hardware/mx4-3d.png) |
+
+These are renders of the native board. Fit one host connector. Optional DIP
+sockets and the JP3 shunt are omitted; dimensions and mating fit still need
+checks with the purchased parts. Custom models and local KiCad libraries are
+included; standard models come from the KiCad 10 library.
+
+## Project lineage and licensing
+
+The import is pinned to source commit `c21f7037ae9cb7919a285f4bd32d643b82306b59`.
+Project **1.0 / firmware 1.0.0** starts from Revision D firmware 0.5.0 and
+USI4EWEN 0.2.0, now renamed **PICO4EWEN 1.0.0**. Its CPC files use
+`PICO4EWN` to fit eight-character filenames. The copper, pad geometry, connector mapping and GPIO assignment
+are inherited; project identifiers, title blocks and board legends carry the
+PICOTRON/232/W name and credit. Gerbers, schematic, assembly drawings and 3D
+renders are regenerated from that design.
+
+[Import and compatibility notes](MIGRATION.md), [scoped licenses and credits](LICENSE.md).
+The banner is the image supplied for this project. Third-party notices and
+historical test records are retained separately; historical results are not
+new physical tests of the rebranded release.

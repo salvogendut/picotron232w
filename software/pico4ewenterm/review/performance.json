@@ -1,0 +1,39 @@
+{
+  "scope": "Executed Z80 instructions for 4096 ASCII bytes, pull requests, CRC, Telnet and drawing; excludes CPC firmware call bodies, interrupts, contention, PIO WAIT and network delay. Relative software costs only, not hardware throughput or video frame rate.",
+  "baseline_commit": "603ed0e5614a19a72f68f22547745bae548a3ceb",
+  "measurements": [
+    {
+      "version_profile": "0.1.1",
+      "binary_sha256": "68cbe54a02500597d3acb0d2a5c889059cd4f996061cfddc8270d56d2a55ee2f",
+      "bytes": 4096,
+      "pull_bytes": 64,
+      "transport_tstates": 17427760,
+      "telnet_render_tstates": 8216940,
+      "total_tstates": 25644700,
+      "transport_speedup": 1.0,
+      "receive_and_draw_speedup": 1.0
+    },
+    {
+      "version_profile": "1.0.0 Safe",
+      "binary_sha256": "d15ee2dff5fa148f2e5f271c608807a3d8d3005f6690284e4eb5ebd8c36e8061",
+      "bytes": 4096,
+      "pull_bytes": 256,
+      "transport_tstates": 12561088,
+      "telnet_render_tstates": 8216940,
+      "total_tstates": 20778028,
+      "transport_speedup": 1.387,
+      "receive_and_draw_speedup": 1.234
+    },
+    {
+      "version_profile": "1.0.0 Fast",
+      "binary_sha256": "d15ee2dff5fa148f2e5f271c608807a3d8d3005f6690284e4eb5ebd8c36e8061",
+      "bytes": 4096,
+      "pull_bytes": 256,
+      "transport_tstates": 5851840,
+      "telnet_render_tstates": 8216940,
+      "total_tstates": 14068780,
+      "transport_speedup": 2.978,
+      "receive_and_draw_speedup": 1.823
+    }
+  ]
+}

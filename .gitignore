@@ -1,0 +1,18 @@
+# KiCad generated library cache and per-user state
+fp-info-cache
+*.kicad_prl
+*.lck
+~*.lck
+_autosave-*
+*-backups/
+
+# Editor and operating-system temporary files
+*~
+*.swp
+.DS_Store
+
+# Python and generated local caches
+__pycache__/
+*.pyc
+
+firmware/pico-w/build/

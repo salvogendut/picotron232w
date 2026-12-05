@@ -1,0 +1,51 @@
+CPC edge contact,MX4 pad,Signal,Revision A net / use
+1,50,SOUND,Not connected
+2,49,GND,GND
+3,48,A15,Not connected
+4,47,A14,Not connected
+5,46,A13,Not connected
+6,45,A12,Not connected
+7,44,A11,Not connected
+8,43,A10,A10
+9,42,A9,Not connected
+10,41,A8,Not connected
+11,40,A7,Not connected
+12,39,A6,Not connected
+13,38,A5,A5
+14,37,A4,Not connected
+15,36,A3,Not connected
+16,35,A2,Not connected
+17,34,A1,Not connected
+18,33,A0,A0
+19,32,D7,D7
+20,31,D6,D6
+21,30,D5,D5
+22,29,D4,D4
+23,28,D3,D3
+24,27,D2,D2
+25,26,D1,D1
+26,25,D0,D0
+27,24,+5V,+5V
+28,23,/MREQ,Not connected
+29,22,/M1,M1_n
+30,21,/RFSH,Not connected
+31,20,/IORQ,IORQ_n
+32,19,/RD,RD_n
+33,18,/WR,Not connected
+34,17,/HALT,Not connected
+35,16,/INT,Not connected
+36,15,/NMI,Not connected
+37,14,/BUSRQ,Not connected
+38,13,/BUSAK,Not connected
+39,12,READY,READY
+40,11,/BUSRESET,Not connected
+41,10,/RESET,Not connected
+42,9,/ROMEN,Not connected
+43,8,ROMDIS,Not connected
+44,7,/RAMRD,Not connected
+45,6,RAMDIS,Not connected
+46,5,CURSOR,Not connected
+47,4,LPEN,Not connected
+48,3,/EXP,Not connected
+49,2,GND,GND
+50,1,CLK4MHz,Not connected

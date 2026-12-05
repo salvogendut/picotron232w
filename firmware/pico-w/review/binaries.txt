@@ -1,0 +1,3 @@
+picotron232w_bench: RP2040 UF2 PASS (1488 blocks); bus/protocol/safety code in SRAM; SRAM end=0x20038394
+picotron232w_cpc: RP2040 UF2 PASS (1488 blocks); bus/protocol/safety code in SRAM; SRAM end=0x20038394
+PICOTRON/232/W GPIO constants match documented physical pins and exported schematic netlist

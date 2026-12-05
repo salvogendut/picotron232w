@@ -1,0 +1,41 @@
+Pico physical pin,GPIO,Net,Purpose / boot state
+1,0,PICO_TX,UART0 TX; U3 buffer to fixed DB9 path; R17 pullup
+2,1,PICO_RX,UART0 RX; MAX3232 and U3 buffer
+3,,GND,
+4,2,PD0,PIO data bus
+5,3,PD1,PIO data bus
+6,4,PD2,PIO data bus
+7,5,PD3,PIO data bus
+8,,GND,
+9,6,PD4,PIO data bus
+10,7,PD5,PIO data bus
+11,8,PD6,PIO data bus
+12,9,PD7,PIO data bus
+13,,GND,
+14,10,BUS_DIR,1=Pico to CPC; change only while GP11 high
+15,11,BUS_DISABLE,U1 OE_n directly; external 10k pullup; high=disabled
+16,12,A0_3V3,PIO control snapshot
+17,13,A5_3V3,PIO control snapshot
+18,,GND,
+19,14,A10_3V3,PIO control snapshot
+20,15,M1_3V3_n,PIO control snapshot
+21,16,IORQ_3V3_n,PIO control snapshot
+22,17,RD_3V3_n,PIO control snapshot
+23,,GND,
+24,18,WR_3V3_n,PIO control snapshot
+25,19,RESET_3V3_n,PIO control snapshot
+26,20,CLK_3V3,
+27,21,READY_3V3,
+28,,GND,
+29,22,WAIT_EN_n,LOW enables U3 bank2 to sink READY; HIGH releases; external 10k pullup; incompatible with rev C
+30,,PICO_RUN,
+31,26,GP26,Spare J6 pad2
+32,27,GP27,Spare J6 pad3
+33,,GND,
+34,28,GP28,Spare J6 pad4
+35,,NC,
+36,,+3V3_IO,3.3V OUTPUT powers all carrier logic/MAX3232; no external LDO
+37,,NC,
+38,,GND,
+39,,PICO_VSYS,VSYS input from diode-OR host/external feeds and onboard USB diode
+40,,NC,Unconnected on carrier; Pico USB powers whole card through VSYS/SMPS

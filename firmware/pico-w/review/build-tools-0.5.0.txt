@@ -1,0 +1,25 @@
+Pinned Pico SDK and library commits are checked by build.py.
+Arm GNU 14.3.Rel1 archive from Arm:
+https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu/14.3.rel1/binrel/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi.tar.xz
+SHA256 8f6903f8ceb084d9227b9ef991490413014d991874a1e34074443c2a72b14dbd
+Verified against the adjacent .sha256asc file before extraction.
+
+Official Raspberry Pi prebuilt host helpers, release v2.2.0-4:
+https://github.com/raspberrypi/pico-sdk-tools/releases/tag/v2.2.0-4
+pico-sdk-tools-2.2.0-x86_64-lin.tar.gz
+SHA256 210c0465d0a1063d304450e2b1b676e5a1b05f6b0e4fa7b3038863b46e82e693
+picotool-2.2.0-a4-x86_64-lin.tar.gz
+SHA256 163e1b5fd66b8ab27c44a4c5104e0243fc06ea46e2ce0e6614f42d6f144a1afa
+Both verified against SHA256 asset digests from the official GitHub release API.
+PIOASM_DIR=/tmp/usi4-pico-tools/pioasm
+PICOTOOL_DIR=/tmp/usi4-pico-tools/picotool
+PICO_SDK_PATH=/tmp/usi4-pico-sdk
+PICO_TOOLCHAIN_PATH=/tmp/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi
+CMAKE=/var/home/salvogendut/.local/lib/python3.14/site-packages/cmake/data/bin/cmake
+
+Host checks: Fedora native cc. Address/undefined behavior sanitizers:
+Freedesktop SDK 26.08 (user runtime), cc -O1 -g -fsanitize=address,undefined
+-fno-omit-frame-pointer. ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer
+cannot inspect processes under this container's tracing; Python loads the
+ASan runtime via LD_PRELOAD for the shared-library PerryNet tests.
+No physical board was flashed or accessed for these checks.

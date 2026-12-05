@@ -1,0 +1,1043 @@
+{
+  "project": "PICOTRON/232/W",
+  "version": "1.0",
+  "source_repository": "https://github.com/salvogendut/enhanced-rs232-4-CPC",
+  "source_commit": "c21f7037ae9cb7919a285f4bd32d643b82306b59",
+  "files": [
+    {
+      "source": ".gitattributes",
+      "imported": ".gitattributes",
+      "sha256": "2db02ea851d9044dba4e10f3beb238f8364720e0e11852eb7b97dd63c32c9e73"
+    },
+    {
+      "source": ".gitignore",
+      "imported": ".gitignore",
+      "sha256": "1a86c15760d53b391380f2e69db60ce5e871ba1ae23dc7879dcf54a925674a79"
+    },
+    {
+      "source": "docs/cpc-mx4-pinout.csv",
+      "imported": "docs/cpc-mx4-pinout.csv",
+      "sha256": "2353004b1b3983ed1b8b14d45e4f1168f4f7af1c6361744096bde90521cc6620"
+    },
+    {
+      "source": "docs/pico-rev-D/BOM.csv",
+      "imported": "docs/hardware/BOM.csv",
+      "sha256": "9b4ec7b3b3394586543087be34580227eefa5e12fcb45c15b66a9258a2247072"
+    },
+    {
+      "source": "docs/pico-rev-D/BRINGUP-GUIDE.md",
+      "imported": "docs/hardware/BRINGUP-GUIDE.md",
+      "sha256": "a274efe0096f2013f3d79744fbadba97df1234b0bfce85bf33b8c1a4d417a307"
+    },
+    {
+      "source": "docs/pico-rev-D/README.md",
+      "imported": "docs/hardware/README.md",
+      "sha256": "a7b9bd1a69b664f90985420e6e4556f09bd5bda50dd108e756e879148f8ca634"
+    },
+    {
+      "source": "docs/pico-rev-D/SOURCES.md",
+      "imported": "docs/hardware/SOURCES.md",
+      "sha256": "87ed1f120ff609cb57900ea12cfaccb626b9f78486f76a88538dd6fcf3d7cd36"
+    },
+    {
+      "source": "docs/pico-rev-D/VALIDATION.md",
+      "imported": "docs/hardware/VALIDATION.md",
+      "sha256": "7c2e03b49d5a4b28408f707dbd4bf96572d8334c637f01a9902a37fa298492e5"
+    },
+    {
+      "source": "docs/pico-rev-D/assembly-accessories.csv",
+      "imported": "docs/hardware/assembly-accessories.csv",
+      "sha256": "b05e487ae2f27875505a2f5b20a4e7315f6adfeac53afdb64375fc0aa4cf1ee9"
+    },
+    {
+      "source": "docs/pico-rev-D/assembly-back.svg",
+      "imported": "docs/hardware/assembly-back.svg",
+      "sha256": "c18cb8790659be555e70edba395874925e69c8e0008d2333cb4e0e991b3a28ed"
+    },
+    {
+      "source": "docs/pico-rev-D/assembly-top.svg",
+      "imported": "docs/hardware/assembly-top.svg",
+      "sha256": "ebae984c435b91e36ac764cc59c46e6376c8344d97efcd3421260b1d110b3f67"
+    },
+    {
+      "source": "docs/pico-rev-D/connector-pinmap.csv",
+      "imported": "docs/hardware/connector-pinmap.csv",
+      "sha256": "8ef37becf987fea7a65081857c9a85c56764ee99d0ac185d8e2832f128702a91"
+    },
+    {
+      "source": "docs/pico-rev-D/edge-3d.png",
+      "imported": "docs/hardware/edge-3d.png",
+      "sha256": "8ea775bb9b4c95d3235a84d1b2463e04f0a0f0e870f3077f5ef2e47088fda973"
+    },
+    {
+      "source": "docs/pico-rev-D/edge-back-3d.png",
+      "imported": "docs/hardware/edge-back-3d.png",
+      "sha256": "bc6c4ac8c419fa8ea8486f1d61438c25968da1dcb98b866b22842ee7bc6a4ccb"
+    },
+    {
+      "source": "docs/pico-rev-D/mx4-3d.png",
+      "imported": "docs/hardware/mx4-3d.png",
+      "sha256": "c575cd2b011a64b462e20e37b854554770cf4e9f58a0fc16ee8ee62829e017eb"
+    },
+    {
+      "source": "docs/pico-rev-D/pico-pinmap.csv",
+      "imported": "docs/hardware/pico-pinmap.csv",
+      "sha256": "50fa918084497cbfd31d3e7d2fc8b1044871b36df4f9f9b769b141d4f211681f"
+    },
+    {
+      "source": "docs/pico-rev-D/review/SHA256SUMS",
+      "imported": "docs/hardware/review/SHA256SUMS",
+      "sha256": "b5633d42ddb0281ab79139b321053c09657fa7544c4e23daf87204180eb95c40"
+    },
+    {
+      "source": "docs/pico-rev-D/review/cam-bottom.svg",
+      "imported": "docs/hardware/review/cam-bottom.svg",
+      "sha256": "c6d156f79f10d3ad3150a1fe0ee87b711cf1863db5c7ec22ed544aac6996b4ac"
+    },
+    {
+      "source": "docs/pico-rev-D/review/cam-top.svg",
+      "imported": "docs/hardware/review/cam-top.svg",
+      "sha256": "1e7cc1da0f597c6071a9822bf7293094ce0f7725e054b7358a6b05f8e9dd8516"
+    },
+    {
+      "source": "docs/pico-rev-D/review/connectivity.txt",
+      "imported": "docs/hardware/review/connectivity.txt",
+      "sha256": "c9d5b545af2319726d0789eb27a987b6a42d1923032066bd7b3d5f82ea651813"
+    },
+    {
+      "source": "docs/pico-rev-D/review/drc.json",
+      "imported": "docs/hardware/review/drc.json",
+      "sha256": "99f66b5d01e4b9fcd70c0524a609bfb763ef5f6400ab6540b936f516ff42acc5"
+    },
+    {
+      "source": "docs/pico-rev-D/review/erc.json",
+      "imported": "docs/hardware/review/erc.json",
+      "sha256": "dda72e9708d1ab4c4aeb3cb7856d7d7909addd69b85ef82adb5004e19f577cad"
+    },
+    {
+      "source": "docs/pico-rev-D/review/fabrication.txt",
+      "imported": "docs/hardware/review/fabrication.txt",
+      "sha256": "dbe4bdce8812bb60d500e56e343347148d2cdbe947c2e574b8bf06f0446d1c1f"
+    },
+    {
+      "source": "docs/pico-rev-D/review/netlist.xml",
+      "imported": "docs/hardware/review/netlist.xml",
+      "sha256": "bd0099b44b918d3877d382fe9d2f4a8b4f2f1d1dcb5838187c71176063a9b69e"
+    },
+    {
+      "source": "docs/pico-rev-D/review/revision-c-before-rear-edge.json",
+      "imported": "docs/hardware/review/revision-c-before-rear-edge.json",
+      "sha256": "c9ff93305a57e9c485e80449c3f00bc44de44e4b6f07a429437e5631a6fd80d0"
+    },
+    {
+      "source": "docs/pico-rev-D/review/routed.ses",
+      "imported": "docs/hardware/review/routed.ses",
+      "sha256": "655dc187681bd51f10fece334bf8513209e319031551120ac4c88c098f9691a8"
+    },
+    {
+      "source": "docs/pico-rev-D/review/unrouted.dsn",
+      "imported": "docs/hardware/review/unrouted.dsn",
+      "sha256": "0fd8b6fd55871a3dc750cb67f9fce35fd2b8a119908f4427a2c412123096b0d7"
+    },
+    {
+      "source": "docs/pico-rev-D/schematic.pdf",
+      "imported": "docs/hardware/schematic.pdf",
+      "sha256": "d54169c13ca14bd80bba6ceb43dd85bb590975fec6b421c9d29c0b198c6900f3"
+    },
+    {
+      "source": "docs/render-models/DB9-original.wrl",
+      "imported": "docs/render-models/DB9-original.wrl",
+      "sha256": "02e02930e3c16546d8b7d7ae27286851a060218fcd8778fa30cefff60de5589f"
+    },
+    {
+      "source": "docs/render-models/EDAC-395-050-520-201-simplified.wrl",
+      "imported": "docs/render-models/EDAC-395-050-520-201-simplified.wrl",
+      "sha256": "d250dad4aacd41935132e56cfc8589bf270b99676d675c8e4d88219bb23d0f1b"
+    },
+    {
+      "source": "docs/render-models/README.md",
+      "imported": "docs/render-models/README.md",
+      "sha256": "f19896e26bd9ea7f8a6ccd177c7c7f40d1b70865ef518cf264156e988303a360"
+    },
+    {
+      "source": "firmware/REV-D-PICO-W.md",
+      "imported": "firmware/HARDWARE-CONTRACT.md",
+      "sha256": "505d1f877dd3b0b78e4c9a0472d9b90f837d3fea2d1160b946dc797ef314ffab"
+    },
+    {
+      "source": "firmware/rev-d-bringup/.gitignore",
+      "imported": "firmware/pico-w/.gitignore",
+      "sha256": "020c2606e8ed484089c2083e0be438b9d0736bee1558a6b76af0d58bd23f69cf"
+    },
+    {
+      "source": "firmware/rev-d-bringup/CMakeLists.txt",
+      "imported": "firmware/pico-w/CMakeLists.txt",
+      "sha256": "3c4a16e249f4f589ebfd4b4b33ea604933ade0dabf1ec3d2777694d1d3dba4da"
+    },
+    {
+      "source": "firmware/rev-d-bringup/LICENSE",
+      "imported": "firmware/pico-w/LICENSE",
+      "sha256": "b62c4ec9b5700b7c1f038d27b59968df419f82a56268c0756629478dec1cf847"
+    },
+    {
+      "source": "firmware/rev-d-bringup/PERRYNET.md",
+      "imported": "firmware/pico-w/PERRYNET.md",
+      "sha256": "e134db87a1fbf6d4fbbdb5e3440af025da94dca7ae41c5e52f8119ba6fdbb787"
+    },
+    {
+      "source": "firmware/rev-d-bringup/README.md",
+      "imported": "firmware/pico-w/README.md",
+      "sha256": "c0284bcbab01c5da27701e8c5c86bc0d9f9f9789a4f6ddb8f22f936e66880b88"
+    },
+    {
+      "source": "firmware/rev-d-bringup/SETUP.md",
+      "imported": "firmware/pico-w/SETUP.md",
+      "sha256": "0fc04226dc398ef9e3423b67335dcb20d7457849b9bc2cf1edf4e27c4a0ae400"
+    },
+    {
+      "source": "firmware/rev-d-bringup/SHA256SUMS",
+      "imported": "firmware/pico-w/SHA256SUMS",
+      "sha256": "bad85bd84b76f872bc30973a74f7bcb8ef99e8c9defdaadc2e8e7942d9d82f84"
+    },
+    {
+      "source": "firmware/rev-d-bringup/VALIDATION.md",
+      "imported": "firmware/pico-w/VALIDATION.md",
+      "sha256": "39a906c5fa644888f48d2a9a11bbb4357eab4e586c2f7ec70725cc0793a2a05f"
+    },
+    {
+      "source": "firmware/rev-d-bringup/build.py",
+      "imported": "firmware/pico-w/build.py",
+      "sha256": "a2d5ea86ed7a007154eb8a3fc5a0a20fb97d0f485bb21562c66d5d452330928c"
+    },
+    {
+      "source": "firmware/rev-d-bringup/compat/perrynet/README.md",
+      "imported": "firmware/pico-w/compat/perrynet/README.md",
+      "sha256": "71a8b1239891b4d25e8c9a212b89ffa2987f5fd56dfbb92f3ee20b146fe46f32"
+    },
+    {
+      "source": "firmware/rev-d-bringup/compat/perrynet/protocol-v1.md",
+      "imported": "firmware/pico-w/compat/perrynet/protocol-v1.md",
+      "sha256": "eab0bc904e515568c2efc61360b28dd5ba3a20c3f49fdb01492048066552dc3c"
+    },
+    {
+      "source": "firmware/rev-d-bringup/compat/perrynet/provenance.json",
+      "imported": "firmware/pico-w/compat/perrynet/provenance.json",
+      "sha256": "4883f703c946d06746aa59858253092ae4a3eda78a577fab3039723c9ae644d5"
+    },
+    {
+      "source": "firmware/rev-d-bringup/compat/perrynet/reference.py",
+      "imported": "firmware/pico-w/compat/perrynet/reference.py",
+      "sha256": "d5a0edb202b87d652e359fb4ea9ec754943d021ba8b6f9b318dbcc2c83efd9fd"
+    },
+    {
+      "source": "firmware/rev-d-bringup/dist/rev_d_bench.uf2",
+      "imported": "firmware/pico-w/dist/picotron232w_bench.uf2",
+      "sha256": "73aa406fbf8521e3d77e1df845e993c3f74494fcc9b818a2c9b0389bbbcc9c5e"
+    },
+    {
+      "source": "firmware/rev-d-bringup/dist/rev_d_cpc.uf2",
+      "imported": "firmware/pico-w/dist/picotron232w_cpc.uf2",
+      "sha256": "5524666d5c6f6d1a8a90afea5dbfafae50815fee75c2ac3cce7bb5929ede3f62"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/README.md",
+      "imported": "firmware/pico-w/licenses/README.md",
+      "sha256": "755dfb00c7b02fbcd28778df7eca1947909f2a9ffab45b2afabc4f4448a8ecd6"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/arm-toolchain-runtime-notices.txt",
+      "imported": "firmware/pico-w/licenses/arm-toolchain-runtime-notices.txt",
+      "sha256": "9b47c67a1d2421fa5724e2bfd9e2be03f399ade15273b6e38a8f2a3c9bfe31d6"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/cyw43-driver-RP.txt",
+      "imported": "firmware/pico-w/licenses/cyw43-driver-RP.txt",
+      "sha256": "67aca4f10d9edf489871f64cd8f0dcd6c5df3e4ce75bd39e1914fc54f99e40b3"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/cyw43-driver-alternative.txt",
+      "imported": "firmware/pico-w/licenses/cyw43-driver-alternative.txt",
+      "sha256": "0ce42360898b7c3f168317b559d4783b55c892751580c2a12c76b548aa5858fb"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/lwip.txt",
+      "imported": "firmware/pico-w/licenses/lwip.txt",
+      "sha256": "ef4aac92e05e87cd1cdc140870ed52206ba03d4a7fe46c1e11d7ffa6c87d252b"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/perrynet-GPL-3.0.txt",
+      "imported": "firmware/pico-w/licenses/perrynet-GPL-3.0.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/pico-printf.txt",
+      "imported": "firmware/pico-w/licenses/pico-printf.txt",
+      "sha256": "3fd3a80a06465d0b4affa1d1a16e18a8d2ef42a52eb52060109ae12f1f878f72"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/pico-sdk.txt",
+      "imported": "firmware/pico-w/licenses/pico-sdk.txt",
+      "sha256": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6"
+    },
+    {
+      "source": "firmware/rev-d-bringup/licenses/tinyusb.txt",
+      "imported": "firmware/pico-w/licenses/tinyusb.txt",
+      "sha256": "b171720e8a442e7a3957d83c62cd3299dbb29da3db534cc626f9dded0de2ca44"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/binaries-0.3.0.txt",
+      "imported": "firmware/pico-w/review/binaries-0.3.0.txt",
+      "sha256": "5968f9e2c1a0ed7e5e440f665d354f86a0f5b5ac33bf329943a6aa5e02fdbf30"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/binaries-0.4.0.txt",
+      "imported": "firmware/pico-w/review/binaries-0.4.0.txt",
+      "sha256": "8ee188ee3a461aad38a474200a63049f7e1a95cbafcc8e0641d2d1213ed01011"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/binaries.txt",
+      "imported": "firmware/pico-w/review/binaries.txt",
+      "sha256": "82fda810031e8ec635d2991015cd3b75831cc17772bf19b1a9793904bb6ba6f3"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/build-0.3.0.txt",
+      "imported": "firmware/pico-w/review/build-0.3.0.txt",
+      "sha256": "dea3a073e3da049f3e622abbab5d2b1a7afabf6d56c5a216563d6bed11ec00de"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/build-0.4.0.txt",
+      "imported": "firmware/pico-w/review/build-0.4.0.txt",
+      "sha256": "6c697b272d3914755b172ec4b43a8d2ad2b7883079ab6643975c896f1d9c4b48"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/build-tools-0.5.0.txt",
+      "imported": "firmware/pico-w/review/build-tools-0.5.0.txt",
+      "sha256": "2c54f2e6ea5a22908f5b2b568fc1aa8b431f820b4051680c824e02470a73e25a"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/build.txt",
+      "imported": "firmware/pico-w/review/build.txt",
+      "sha256": "9fa7ad4544646aed65802cdd3b56db27fdca2996032d04701a5f80cbf7af2cc3"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/diag-rom-0.5.0.json",
+      "imported": "firmware/pico-w/review/diag-rom-0.5.0.json",
+      "sha256": "abd5777cc1352752bf07e08c64506e0a436ade7e7e6442e0d9b5aebe47cb8908"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/hardware-loopback-0.1.0.json",
+      "imported": "firmware/pico-w/review/hardware-loopback-0.1.0.json",
+      "sha256": "64c027f4764039f744138b898e6c3537255f46982af242cf74c549a38c18bd50"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/hardware-loopback-0.2.0.json",
+      "imported": "firmware/pico-w/review/hardware-loopback-0.2.0.json",
+      "sha256": "3437e7e5cb0360b81f8bc84aee26224caaf52fca40751d09abe8678e5f1ffea7"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/hardware-wifi-0.2.0.json",
+      "imported": "firmware/pico-w/review/hardware-wifi-0.2.0.json",
+      "sha256": "38dd48689dc1b00eee2117a1bd1ffbf3f745bac3b6dcbbe98a89e42d3ef9db85"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/hardware-wifi-0.4.0.json",
+      "imported": "firmware/pico-w/review/hardware-wifi-0.4.0.json",
+      "sha256": "491be67633f606e10b526bc0fbb93c04f988b4ecc3e165db157bef16f236157c"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/nettest-rom-0.5.0.json",
+      "imported": "firmware/pico-w/review/nettest-rom-0.5.0.json",
+      "sha256": "6ff82edc2974570a7f5d06ae3835ed67d7ce568141c22b4faec9c12fb99e0779"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/perrynet-sanitizers-0.4.0.txt",
+      "imported": "firmware/pico-w/review/perrynet-sanitizers-0.4.0.txt",
+      "sha256": "0301f0bce39cb65b43d21cf710a902b8e37c2c2706dfc9cfe92428595179b9df"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/stack-usage-0.4.0.txt",
+      "imported": "firmware/pico-w/review/stack-usage-0.4.0.txt",
+      "sha256": "be0a47c70c3307df72b167a81f5c141f0877aa889c8e9bc5353eb4d517a32cc7"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/stack-usage-0.5.0.txt",
+      "imported": "firmware/pico-w/review/stack-usage-0.5.0.txt",
+      "sha256": "98efefa12a8abfb2116819f5c74bf4272e95a1cc587766df213cb62ed6d639e0"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/sysinst-sanitizers-0.5.0.txt",
+      "imported": "firmware/pico-w/review/sysinst-sanitizers-0.5.0.txt",
+      "sha256": "ce659633768031c9610a3308e737f01e5e8e5183ebe38f399109963fa1992839"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/terminal-rom-0.5.0.txt",
+      "imported": "firmware/pico-w/review/terminal-rom-0.5.0.txt",
+      "sha256": "736d22790c6402ec84bab47e5eaad8c9890090aceae709e630785021ca990266"
+    },
+    {
+      "source": "firmware/rev-d-bringup/review/wifi-sanitizers-0.3.0.txt",
+      "imported": "firmware/pico-w/review/wifi-sanitizers-0.3.0.txt",
+      "sha256": "c10389c947b58a7961f6120516324e7be565aba6c22f3e9900596e24d4ad49a7"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/bridge.h",
+      "imported": "firmware/pico-w/src/bridge.h",
+      "sha256": "a454989c9d6be3c525f0660c8087da51129c6b71d829513fa905057a73fef42f"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/cpc_bus.pio",
+      "imported": "firmware/pico-w/src/cpc_bus.pio",
+      "sha256": "c9c250590e97cec604b70180d43d97207e1a0888c52f64eb20df905fbf20f632"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/lwipopts.h",
+      "imported": "firmware/pico-w/src/lwipopts.h",
+      "sha256": "5335dc30e4f619297e40cefb49e165ea9133e14e82a142677aad9ac7d877fa63"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/main.c",
+      "imported": "firmware/pico-w/src/main.c",
+      "sha256": "62a75a285134b9994d114f1ac83bf0faa3fa4793a173d22820e59f6c79ee8ae0"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/perrynet.c",
+      "imported": "firmware/pico-w/src/perrynet.c",
+      "sha256": "c3f7a1967f98a5c6a95b2849c891dab164f2816d95290d373b0a8165b7fe4ca9"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/perrynet.h",
+      "imported": "firmware/pico-w/src/perrynet.h",
+      "sha256": "77ffb3125603d70235ed2364957a6c9e7f3cbca81bcec221f121cef87f9235e7"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/pins.h",
+      "imported": "firmware/pico-w/src/pins.h",
+      "sha256": "28aab1d327d28b1bd92f4f7613c87d0a1a636c4b921e790e2b69750458ec50ca"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/pn_net.c",
+      "imported": "firmware/pico-w/src/pn_net.c",
+      "sha256": "547051a83177abce7b91ca51c2d8f67a1dd16538ed13c8d320511bb8517e179f"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/pn_store.c",
+      "imported": "firmware/pico-w/src/pn_store.c",
+      "sha256": "484339e5caba333818b34b0043f9b357d8f3edc2753f63345afeb40f53e80285"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/pn_store.h",
+      "imported": "firmware/pico-w/src/pn_store.h",
+      "sha256": "13a29c159ef6eca5b122b8dd34eb1d3cd4c9205cba5fec7e251db0e984760090"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/pn_store_pico.c",
+      "imported": "firmware/pico-w/src/pn_store_pico.c",
+      "sha256": "343d660a3849bb8df66063e9937cb34e2a17103b22daeee57dd3384621b23d54"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/protocol.c",
+      "imported": "firmware/pico-w/src/protocol.c",
+      "sha256": "61c54cdcb514c11d41cfc8d728c3bcd87afa04d316339c493411c615f3319c30"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/protocol.h",
+      "imported": "firmware/pico-w/src/protocol.h",
+      "sha256": "618212e99f72968a18099803a7fd967a6284db74869af2c0044a78f2fae56089"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/safety.h",
+      "imported": "firmware/pico-w/src/safety.h",
+      "sha256": "cd89d3329c09dd5df2a861f895920b83507664d219170b96e68cf9ade3e0d41c"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/sysinst.c",
+      "imported": "firmware/pico-w/src/sysinst.c",
+      "sha256": "2ab66a704a939b66312c94f8f1692bbf048c4fb1643e9e98e424d740974a1dad"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/sysinst.h",
+      "imported": "firmware/pico-w/src/sysinst.h",
+      "sha256": "8be3862b10c358140e1891b8f2cea00ba089d5fa01e2f12387f5d8cffa724115"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/version.h",
+      "imported": "firmware/pico-w/src/version.h",
+      "sha256": "205069c53caf09ff52f3103cb961c4dfccc5f7c1402c0a9a6d92ae691a5fb1c1"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/wifi_diag.c",
+      "imported": "firmware/pico-w/src/wifi_diag.c",
+      "sha256": "e3131f4d68305e587ef2f0f6563572d5ce5c71c1e843dda93ea7cd1724ff98fe"
+    },
+    {
+      "source": "firmware/rev-d-bringup/src/wifi_diag.h",
+      "imported": "firmware/pico-w/src/wifi_diag.h",
+      "sha256": "e0d874556008d30ad1c2e8144e859ac7419175a1b5961f522f71bafef29164c3"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/check_artifacts.py",
+      "imported": "firmware/pico-w/tests/check_artifacts.py",
+      "sha256": "4846ad74fc5acbf039eea2bbd35dd7d67f42a823e7d70484d7877404b5d77057"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/check_wifi_diag.py",
+      "imported": "firmware/pico-w/tests/check_wifi_diag.py",
+      "sha256": "f01b39d7bd3799faf659c110c50a468daed038c4ea9942a61bb9280bca2b0a09"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/hardware_loopback.py",
+      "imported": "firmware/pico-w/tests/hardware_loopback.py",
+      "sha256": "5006a9e59de182186dc063d066202d5fd191c616c41e26fc06aa117a2b76e367"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/hardware_wifi.py",
+      "imported": "firmware/pico-w/tests/hardware_wifi.py",
+      "sha256": "451fb31dfa784e2430d402f2dc4572fdf90690cacf49113d1e6ae55ee7a37308"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/net_harness.c",
+      "imported": "firmware/pico-w/tests/net_harness.c",
+      "sha256": "d859266023f79bab9a3985a60caa6a73a07696a004de5a5ca7dd0be8da367fee"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/net_stubs/arch/cc.h",
+      "imported": "firmware/pico-w/tests/net_stubs/arch/cc.h",
+      "sha256": "087d95eac0f1b3674f1eac6a1fcfb64648227a1128231822b62f1be587e8fb02"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/net_stubs/pico/cyw43_arch.h",
+      "imported": "firmware/pico-w/tests/net_stubs/pico/cyw43_arch.h",
+      "sha256": "63b7b1378e88984752fde5623ab753a4b457e35faa7374e32ff2a9b60bae7fa3"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/net_stubs/pico/stdlib.h",
+      "imported": "firmware/pico-w/tests/net_stubs/pico/stdlib.h",
+      "sha256": "0922e85f3a00d04ba63e8c3580af227ee3d6470c96fbb4f3bd413040c039a9f0"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_bridge.c",
+      "imported": "firmware/pico-w/tests/test_bridge.c",
+      "sha256": "51433e01935a9bb0d392480553a36b600fee8549574a11298b60768d31642d4e"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_perrynet.py",
+      "imported": "firmware/pico-w/tests/test_perrynet.py",
+      "sha256": "26cf8b66ed45cae636d099d226c8d52d60f3325f0c7120e5eeb21c62f98c8458"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_pio.py",
+      "imported": "firmware/pico-w/tests/test_pio.py",
+      "sha256": "e0370308c6120bf516af1f53bb1c72f6bb95a1d40e68bec05034cef85fc1e4c1"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_protocol.c",
+      "imported": "firmware/pico-w/tests/test_protocol.c",
+      "sha256": "fe1c23636de553edbfe694ff018e25f46777ed60c83c7fc2c85965e68327f415"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_safety.c",
+      "imported": "firmware/pico-w/tests/test_safety.c",
+      "sha256": "2d6820eae66f5faab5c7ec99beab3d0cbd051e6b478aedbc48e8d255196eaa24"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_sysinst.c",
+      "imported": "firmware/pico-w/tests/test_sysinst.c",
+      "sha256": "ac0bdbc7c43c792715713175cf009735fd544d7abd93ef08faaa517a9db888fb"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/test_wifi_diag.c",
+      "imported": "firmware/pico-w/tests/test_wifi_diag.c",
+      "sha256": "76f3182cd32024314a7d20a1436e143add2a17625375816c12b5dc42c60d338f"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/wifi_stubs/lwip/dns.h",
+      "imported": "firmware/pico-w/tests/wifi_stubs/lwip/dns.h",
+      "sha256": "0197f9c5be24f0b34c91d51baa5d12c0510ed29bf1204b93307fc01bcfa1be29"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/wifi_stubs/lwip/ip4_addr.h",
+      "imported": "firmware/pico-w/tests/wifi_stubs/lwip/ip4_addr.h",
+      "sha256": "42616a7e10874b3bd551cc96231404fef715a157e9b42b53b8e4d5ab54975434"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/wifi_stubs/pico/cyw43_arch.h",
+      "imported": "firmware/pico-w/tests/wifi_stubs/pico/cyw43_arch.h",
+      "sha256": "d4055a476d54fa1dc473675955596528a5c274f823ecd891200313ec1ea9c631"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tests/wifi_stubs/pico/stdlib.h",
+      "imported": "firmware/pico-w/tests/wifi_stubs/pico/stdlib.h",
+      "sha256": "0bfbff616af96fb5a6b44f74c72167fb58ce3b4fc14c73b96b6c050900e7574e"
+    },
+    {
+      "source": "firmware/rev-d-bringup/tools/perrynet_usb.py",
+      "imported": "firmware/pico-w/tools/perrynet_usb.py",
+      "sha256": "4c295ff72cd136e72e8638fa3aa1fda8618364b2657e136497e1da4004b842a6"
+    },
+    {
+      "source": "hardware/lib/KICAD-LICENSE.md",
+      "imported": "LICENSES/KICAD-LICENSE.md",
+      "sha256": "285b027a721577d0bc0198f36e948c6c282ddaa4b58fef8ed826749576eb0aef"
+    },
+    {
+      "source": "hardware/lib/PROVENANCE.md",
+      "imported": "docs/history/library-original.md",
+      "sha256": "275d948e0340a3fc3e63f4fa78fc885d4c55f37def0f95298906562dcc5aa6bc"
+    },
+    {
+      "source": "hardware/pico-rev-C-tht/lib/PROVENANCE.md",
+      "imported": "docs/history/library-through-hole.md",
+      "sha256": "48a3e022bdd84b37dfbbf863d2bcd0a2a4710fe6639725ed98cde7fcd029ab33"
+    },
+    {
+      "source": "hardware/pico-rev-D/CPC-Pico-W.kicad_pcb",
+      "imported": "hardware/board/PICOTRON-232-W.kicad_pcb",
+      "sha256": "38e661c495455461e002b1f831be0721aa36cbca0d53a4b14b6c2b77703daa31"
+    },
+    {
+      "source": "hardware/pico-rev-D/CPC-Pico-W.kicad_pro",
+      "imported": "hardware/board/PICOTRON-232-W.kicad_pro",
+      "sha256": "0df4c889df5c90eb0b4d9b2eece13b86969b478788676d2e6ab1e6d9e64c0e88"
+    },
+    {
+      "source": "hardware/pico-rev-D/CPC-Pico-W.kicad_sch",
+      "imported": "hardware/board/PICOTRON-232-W.kicad_sch",
+      "sha256": "0bcd70b948257e9ca49bf151b5457170043ddc00c5c6101b2d652c7a64f109b3"
+    },
+    {
+      "source": "hardware/pico-rev-D/component-manifest.json",
+      "imported": "hardware/board/component-manifest.json",
+      "sha256": "8927e35452187c14c85a8ffd65caa603238a0fc31560571e61efd66c98cba1b5"
+    },
+    {
+      "source": "hardware/pico-rev-D/fp-lib-table",
+      "imported": "hardware/board/fp-lib-table",
+      "sha256": "90c28cf3a5cc17ad98b858c6d82d0422366ee73a64aa8b6c1c1d13244d45f032"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.kicad_sym",
+      "imported": "hardware/board/lib/PICOTRON.kicad_sym",
+      "sha256": "eaea3eef3b2af30459c26ef8207c806d7e715eec2206646e421d96565733d024"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/BarrelJack_CUI_PJ-002A_Horizontal.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/BarrelJack_CUI_PJ-002A_Horizontal.kicad_mod",
+      "sha256": "0984c995100974a5869a3edd0b77a3d35a7e9f580da56b2b66e2445390c58089"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/Bourns_4116R_1_DIP16.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/Bourns_4116R_1_DIP16.kicad_mod",
+      "sha256": "6d668e67009da6c7bba8aa4a3ed9404b05704cf0d309f304a702ad588993650d"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/CP_Radial_D5.0mm_P2.00mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/CP_Radial_D5.0mm_P2.00mm.kicad_mod",
+      "sha256": "2901e8b2465eee0ac18dcbffbc563d3a3025e93b288f7cd13f265e40caaaba4e"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/C_Disc_D5.0mm_W2.5mm_P5.00mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/C_Disc_D5.0mm_W2.5mm_P5.00mm.kicad_mod",
+      "sha256": "13abdf7577abd5d4c581c33683703ff203bf9aa7e7d660dc563a43d8470bf0b4"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/DIP-16_W7.62mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/DIP-16_W7.62mm.kicad_mod",
+      "sha256": "8e5717bfbbb26ced0adb157cb6072d49980ff9efc2830b82cbc4e6a7d090631b"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/DIP-20_W7.62mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/DIP-20_W7.62mm.kicad_mod",
+      "sha256": "8caf822b35dc2766a529ac8abcda86795be05b7a779513b986aedc63072c54c4"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm.kicad_mod",
+      "sha256": "e369ff7fb80a540faf629e79304f11f289abb12308f238697f83b82e3373371f"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+      "sha256": "f1134013e4fc1af137375203e834f132d5c730431df375a634f68a50278e7748"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/EDAC_395-050-520-201_CPC.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/EDAC_395-050-520-201_CPC.kicad_mod",
+      "sha256": "b4af59d97a643f83716d0119863063b62ad1334a6f88df25e49afb869996b06a"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/IDC-Header_2x25_P2.54mm_Horizontal.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/IDC-Header_2x25_P2.54mm_Horizontal.kicad_mod",
+      "sha256": "795a8f7f1c286cbd0379600cfdf6af73e3816e283a0465c8c5c1272f9471f27d"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/LED_D3.0mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/LED_D3.0mm.kicad_mod",
+      "sha256": "d60e087c3975a3b289ef711aec32e95809e005f080ba7bdee36423ca71ae8336"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/Pico_W_Socketed.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/Pico_W_Socketed.kicad_mod",
+      "sha256": "244b59bd878b01053aa00cd60ced684c09e20b6078495f79391f637ea4d579b2"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "sha256": "8c4c45461240320535e3d0c3e3f415ae0300b9de79c90c8fda370956a3073603"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/PinHeader_1x04_P2.54mm_Vertical.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/PinHeader_1x04_P2.54mm_Vertical.kicad_mod",
+      "sha256": "818e56d03abfd5594d636d7aaa80a0b58d8563d5c660cc13dd510985532637ab"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.kicad_mod",
+      "sha256": "f595accf0338ffc6da2030de212080a76d26c3905162f58b5df74e2a38f2e30e"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/SW_PUSH_6mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/SW_PUSH_6mm.kicad_mod",
+      "sha256": "110174f43b128a14f03d6aff2a6606da53c786ff4dbb2bbafcc14561a4f844a6"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/Enhanced.pretty/TestPoint_THTPad_D2.0mm_Drill1.0mm.kicad_mod",
+      "imported": "hardware/board/lib/PICOTRON.pretty/TestPoint_THTPad_D2.0mm_Drill1.0mm.kicad_mod",
+      "sha256": "ff12980e410364711c43083fc9478fa0be716730222132414b6a347771d985b1"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/PROVENANCE.md",
+      "imported": "hardware/board/lib/PROVENANCE.md",
+      "sha256": "7461dd86547d8a2fd588a1e7e5827ba02430fcc43bc810f914efec74862b30ad"
+    },
+    {
+      "source": "hardware/pico-rev-D/lib/models/PJ-002A-simplified.wrl",
+      "imported": "hardware/board/lib/models/PJ-002A-simplified.wrl",
+      "sha256": "72736174c81b88630f6f36e96cab807f8b0e79eaee6ce571ad78210f17e9372e"
+    },
+    {
+      "source": "hardware/pico-rev-D/placement.json",
+      "imported": "hardware/board/placement.json",
+      "sha256": "afc180c8a46af98458182b1ab2644c16ae80edb9cde10991104f65eaeb7377dd"
+    },
+    {
+      "source": "hardware/pico-rev-D/sym-lib-table",
+      "imported": "hardware/board/sym-lib-table",
+      "sha256": "8495537a911eca71921149aca4e8fc99c15253baab154f2afba62c6d7e0c1219"
+    },
+    {
+      "source": "scripts/assembly_review.py",
+      "imported": "scripts/assembly_review.py",
+      "sha256": "ae1d5b31017c42b85244e17a64e5e3d43ea70a39ab39c3e7463bd30c65b076ab"
+    },
+    {
+      "source": "scripts/design.py",
+      "imported": "scripts/schematic_helpers.py",
+      "sha256": "46fafc59ef6a23da43913fbfd36f36d0f61883dd8add15aa6702d2e41aa1012f"
+    },
+    {
+      "source": "scripts/pico_models.py",
+      "imported": "scripts/model_mesh.py",
+      "sha256": "94491ca805ef11762540adae56366207697c44b5a04df7e1e0e14633ec549a0e"
+    },
+    {
+      "source": "scripts/rear_edge.py",
+      "imported": "scripts/rear_edge.py",
+      "sha256": "b2de4322958d52716c24f5344426e1236f2b9ee13fa67c787af606424f5a1433"
+    },
+    {
+      "source": "scripts/rear_edge_export.py",
+      "imported": "scripts/export_hardware.py",
+      "sha256": "eba685c62ec4855aa4f1b0b97adc4fbdf5073094b69e7397626b6b6e674c0091"
+    },
+    {
+      "source": "scripts/rear_edge_finish.py",
+      "imported": "scripts/route_finish.py",
+      "sha256": "7a338e9364a472c97828f9b287f4cd1ea34be24f3e2bec78ee1f7a793614a5ba"
+    },
+    {
+      "source": "scripts/rev_d_board.py",
+      "imported": "scripts/board_layout.py",
+      "sha256": "169a19e1da776acb415feecea22020922e1a425bc61c7bfe0d9bc2b9f2a63484"
+    },
+    {
+      "source": "scripts/rev_d_design.py",
+      "imported": "scripts/board_design.py",
+      "sha256": "115e3565f6827cea82524bebfbaae9e50109fa2ae071547c426ced4949d8a78a"
+    },
+    {
+      "source": "scripts/rev_d_documents.py",
+      "imported": "scripts/hardware_tables.py",
+      "sha256": "d7ef51fda86ffc1bbaf1ad77e941ea5f2eedd5aa68348e987a8d5c85dfaf3275"
+    },
+    {
+      "source": "scripts/rev_d_export.py",
+      "imported": "scripts/export_hardware.py",
+      "sha256": "485a874a630db8bcc4f733653c04d6c6761d47cbef0404f7865c28feccff8de7"
+    },
+    {
+      "source": "scripts/rev_d_finish.py",
+      "imported": "scripts/board_finish.py",
+      "sha256": "d87c0acba121a1c788994ac3250c4d361288b20b692a6ec187780883d29d8d45"
+    },
+    {
+      "source": "scripts/rev_d_jack.py",
+      "imported": "scripts/jack_model.py",
+      "sha256": "b7db990e2023de313ec7fbe07cd4c995b011fe8e512cd832bd38f7d1d40d4a64"
+    },
+    {
+      "source": "scripts/rev_d_render.py",
+      "imported": "scripts/render_hardware.py",
+      "sha256": "d91e54732112e1c1741eb140d66eaaeea36a11e0d1eca0af2253a8f2bc14963f"
+    },
+    {
+      "source": "scripts/rev_d_review.py",
+      "imported": "scripts/review_hardware.py",
+      "sha256": "a7c98f01ae4d92c0c9702eaeb3ec690bda94a4602b8431fc341cccce0cbb04b2"
+    },
+    {
+      "source": "scripts/sexpr.py",
+      "imported": "scripts/sexpr.py",
+      "sha256": "9437914e148101f20ca84a21e0f9e2aa333c44a6e518b7158cfe07e8a0cdbceb"
+    },
+    {
+      "source": "scripts/tht_models.py",
+      "imported": "scripts/jack_mesh.py",
+      "sha256": "20be5360a69f8de01a5bc60dd1701ba4ea8a7f8d0655e6db77b50c37b31f1a16"
+    },
+    {
+      "source": "scripts/verify_rear_edge.py",
+      "imported": "scripts/verify_rear_edge.py",
+      "sha256": "3e69ac9da66962234acf9b9bb9c1bda0ce71c95a5721328bb9ec7183a1adc6ff"
+    },
+    {
+      "source": "scripts/verify_rev_d.py",
+      "imported": "scripts/verify_hardware.py",
+      "sha256": "f15437e0f19e7791f2bd777693b1ddf840549068c2397cccc84d232fd83e0dff"
+    },
+    {
+      "source": "scripts/verify_rev_d_fabrication.py",
+      "imported": "scripts/verify_fabrication.py",
+      "sha256": "c02f57e1107fe47c0bda7ee794dd738a6ca776aae40381740bc3e1559cd2c537"
+    },
+    {
+      "source": "software/rev-a-diag/build_disk.py",
+      "imported": "software/common/disk_format.py",
+      "sha256": "b2a675824e61da3099fb4dec805403b93a1b5e1d5d6c539a7bfd262faafe8be6"
+    },
+    {
+      "source": "software/rev-d-diag/DIAG.BAS",
+      "imported": "software/diagnostics/DIAG.BAS",
+      "sha256": "f79406133f2a1c6d644fb130a075c186cd775c52d214007eec500783dd6f4dfc"
+    },
+    {
+      "source": "software/rev-d-diag/DIAG.DSK",
+      "imported": "software/diagnostics/DIAG.DSK",
+      "sha256": "ecc06ae86a83d47e2d080f792ee844eb0ea5445b64a3f17a7ac03eb631969189"
+    },
+    {
+      "source": "software/rev-d-diag/README.md",
+      "imported": "software/diagnostics/README.md",
+      "sha256": "731253aece6e7cc22437dbd76306b5aa084c5efc85f54f152be20614ff75628a"
+    },
+    {
+      "source": "software/rev-d-diag/build_disk.py",
+      "imported": "software/diagnostics/build_disk.py",
+      "sha256": "66acb9fd9ca4eb299825ad02cd73405b0bddb55d9bced9314004e9389e67dea9"
+    },
+    {
+      "source": "software/rev-d-diag/review/emulator-0.3.0.json",
+      "imported": "software/diagnostics/review/emulator-0.3.0.json",
+      "sha256": "f1f26263583b732f203cd57eeead49e9d31c32f5ecd3d9788e4b76f90083ed05"
+    },
+    {
+      "source": "software/rev-d-diag/review/emulator.json",
+      "imported": "software/diagnostics/review/emulator.json",
+      "sha256": "abd5777cc1352752bf07e08c64506e0a436ade7e7e6442e0d9b5aebe47cb8908"
+    },
+    {
+      "source": "software/rev-d-diag/tests/emulator_bridge.c",
+      "imported": "software/diagnostics/tests/emulator_bridge.c",
+      "sha256": "fedd253232ef3db4787e21f1b24d0cbd5da4e34db15b845c1f410459acdde81f"
+    },
+    {
+      "source": "software/rev-d-diag/tests/test_emulator.py",
+      "imported": "software/diagnostics/tests/test_emulator.py",
+      "sha256": "360395dd3a48c0fc6cca36b8991e513e6faf617cf4c09c3db81a75e1f1aad6f4"
+    },
+    {
+      "source": "software/rev-d-nettest/NETTEST.BAS",
+      "imported": "software/nettest/NETTEST.BAS",
+      "sha256": "fbfce60f14212647b12681e8f7ba7e67ce326729da2754adfeeeed4bbfe9241c"
+    },
+    {
+      "source": "software/rev-d-nettest/NETTEST.DSK",
+      "imported": "software/nettest/NETTEST.DSK",
+      "sha256": "777048a2a6539a42700bcc97f7ebe0068622308c6fa91102d379530bd2f75aba"
+    },
+    {
+      "source": "software/rev-d-nettest/README.md",
+      "imported": "software/nettest/README.md",
+      "sha256": "650d7a00a721c7e30a002f0b6e9aeea9cdf353d637087fe2320ebe8b7554b3d4"
+    },
+    {
+      "source": "software/rev-d-nettest/build_disk.py",
+      "imported": "software/nettest/build_disk.py",
+      "sha256": "919d299f65c877b6f93658b655f6721b9ff9261b593640486584a633686f60fc"
+    },
+    {
+      "source": "software/rev-d-nettest/review/emulator.json",
+      "imported": "software/nettest/review/emulator.json",
+      "sha256": "6ff82edc2974570a7f5d06ae3835ed67d7ce568141c22b4faec9c12fb99e0779"
+    },
+    {
+      "source": "software/usi4ewenterm/.gitignore",
+      "imported": "software/pico4ewenterm/.gitignore",
+      "sha256": "77d4e80bba72f286ca0cf4be04cd9776c356c23fb352697c2b827dca173af388"
+    },
+    {
+      "source": "software/usi4ewenterm/LICENSE",
+      "imported": "software/pico4ewenterm/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "source": "software/usi4ewenterm/README.md",
+      "imported": "software/pico4ewenterm/README.md",
+      "sha256": "0e5855ac5ab962e1b15ef18db3b2836fd324e5c515258f8a86a81ba4b2038945"
+    },
+    {
+      "source": "software/usi4ewenterm/SHA256SUMS",
+      "imported": "software/pico4ewenterm/SHA256SUMS",
+      "sha256": "6e244cc961b36295e8b99239cf35f4b085a31fc030d7ac71938cd6eaabef4fe9"
+    },
+    {
+      "source": "software/usi4ewenterm/build.py",
+      "imported": "software/pico4ewenterm/build.py",
+      "sha256": "7055c62d6af884bddfd79d9525daa1dce862226a5990e566bf85631e891757ad"
+    },
+    {
+      "source": "software/usi4ewenterm/dist/CHARSET.BIN",
+      "imported": "software/pico4ewenterm/dist/CHARSET.BIN",
+      "sha256": "98952e1acff53efce6928d12c16aff5ba6c9519990d2bf0c2e853984d15ce5b9"
+    },
+    {
+      "source": "software/usi4ewenterm/dist/USI4EWEN.BAS",
+      "imported": "software/pico4ewenterm/dist/PICO4EWN.BAS",
+      "sha256": "fdc35c1c5d5182fcdf135de65212dad8ae7bf6f344d562a0f1f2d9f632570842"
+    },
+    {
+      "source": "software/usi4ewenterm/dist/USI4EWEN.BIN",
+      "imported": "software/pico4ewenterm/dist/PICO4EWN.BIN",
+      "sha256": "dd703fed340ab03653b2107e8fd0eed84c9ab0b1eeaf9606a164e4c63cdfdce7"
+    },
+    {
+      "source": "software/usi4ewenterm/dist/USI4EWEN.DSK",
+      "imported": "software/pico4ewenterm/dist/PICO4EWN.DSK",
+      "sha256": "358b64bf9c256ddb1cc4d0e52fc06db5d24e05ebbfb721c445636887a00b2790"
+    },
+    {
+      "source": "software/usi4ewenterm/review/client-tests.json",
+      "imported": "software/pico4ewenterm/review/client-tests.json",
+      "sha256": "feb1a57186bd081662feeba15b34961cc961a8b525f2a6c5452244b6ee0c7098"
+    },
+    {
+      "source": "software/usi4ewenterm/review/performance.json",
+      "imported": "software/pico4ewenterm/review/performance.json",
+      "sha256": "f70cb05d2bbdd7c17d70f777e3873225fdf22243c58028ce4d65b13a9dbfa540"
+    },
+    {
+      "source": "software/usi4ewenterm/review/rom-tests.json",
+      "imported": "software/pico4ewenterm/review/rom-tests.json",
+      "sha256": "64779dc61a0806f62476ef0b0477d93130e9582f0bfd868be132e4e80b8c6b37"
+    },
+    {
+      "source": "software/usi4ewenterm/review/symbols.txt",
+      "imported": "software/pico4ewenterm/review/symbols.txt",
+      "sha256": "bac844d25b9be337bdb7b26a0c02713db5407f8ef8102830887509688f98b3f5"
+    },
+    {
+      "source": "software/usi4ewenterm/review/upstream.json",
+      "imported": "software/pico4ewenterm/review/upstream.json",
+      "sha256": "66d5862f0730b27300d9e88d2f9d8a8d97c3efde6c7b53a2a6da1291975283ed"
+    },
+    {
+      "source": "software/usi4ewenterm/src/ansiterm.s",
+      "imported": "software/pico4ewenterm/src/ansiterm.s",
+      "sha256": "61b5abfcbdef1a7f7a527769a506c90b41bece20d25c1f0b3a57c466b9f28ace"
+    },
+    {
+      "source": "software/usi4ewenterm/src/charset.s",
+      "imported": "software/pico4ewenterm/src/charset.s",
+      "sha256": "bb18c425e57972752149bb345066ffc3479475ff8326f430e0cfa8b7522f61ba"
+    },
+    {
+      "source": "software/usi4ewenterm/src/client.s",
+      "imported": "software/pico4ewenterm/src/client.s",
+      "sha256": "574c91a6e0f4cfcd8f1bac2dda6c69eac4e05e1cbc12273b95800526a7e973b0"
+    },
+    {
+      "source": "software/usi4ewenterm/src/crc_table.s",
+      "imported": "software/pico4ewenterm/src/crc_table.s",
+      "sha256": "4f6ec38667daf7ef72c295d73547ac884247c69737b71b3ec8b20d1fc73df380"
+    },
+    {
+      "source": "software/usi4ewenterm/src/data.s",
+      "imported": "software/pico4ewenterm/src/data.s",
+      "sha256": "7fdd6fa2df7b6bb60b243c96d421eaa2493c04a784ea5461641a482d68c5f84a"
+    },
+    {
+      "source": "software/usi4ewenterm/src/print.s",
+      "imported": "software/pico4ewenterm/src/print.s",
+      "sha256": "cd31588d9c4bbb5f36ece1b7867fe2c0f4eaa59759c7aca84f27b33026925ab3"
+    },
+    {
+      "source": "software/usi4ewenterm/src/screen.s",
+      "imported": "software/pico4ewenterm/src/screen.s",
+      "sha256": "b276a107632b806b007e3597432c7a0f5db8d4ddeb72659ea72087588fd50d5c"
+    },
+    {
+      "source": "software/usi4ewenterm/src/serial.s",
+      "imported": "software/pico4ewenterm/src/serial.s",
+      "sha256": "36ba945fdab22719760d7b77ca2a78a6dc1a78de6e0de4279b2efa8d08410226"
+    },
+    {
+      "source": "software/usi4ewenterm/src/telnet.s",
+      "imported": "software/pico4ewenterm/src/telnet.s",
+      "sha256": "05d825fc3dfbed7bc6592750948f3c3db3c1531ca33f5e16ff98450672163aca"
+    },
+    {
+      "source": "software/usi4ewenterm/src/transport.s",
+      "imported": "software/pico4ewenterm/src/transport.s",
+      "sha256": "5867c0459fcf127243680b70bd0746b4c484beaf4665b5fdfef06af9908731d4"
+    },
+    {
+      "source": "software/usi4ewenterm/src/usi4.s",
+      "imported": "software/pico4ewenterm/src/pico4.s",
+      "sha256": "f5e67354e4c3ef240e38a5f4e7b787b0c0c1fa431246e171ef3e42d73ccfa54c"
+    },
+    {
+      "source": "software/usi4ewenterm/tests/bench_client.py",
+      "imported": "software/pico4ewenterm/tests/bench_client.py",
+      "sha256": "816370699a99fccd3089a8000dba8a5943de278140d13f224ca0592aa25d3273"
+    },
+    {
+      "source": "software/usi4ewenterm/tests/cpu.c",
+      "imported": "software/pico4ewenterm/tests/cpu.c",
+      "sha256": "ba9251b37a3f6c8100358b37ab28479e9114e841b04afa5ca1e7e5704354383f"
+    },
+    {
+      "source": "software/usi4ewenterm/tests/rom_bridge.c",
+      "imported": "software/pico4ewenterm/tests/rom_bridge.c",
+      "sha256": "be90b9c273ee382e86e8fc695df570bf28e6607b9c2203ff4f05b1036de73e47"
+    },
+    {
+      "source": "software/usi4ewenterm/tests/test_client.py",
+      "imported": "software/pico4ewenterm/tests/test_client.py",
+      "sha256": "495acace0a13f5ae39da1d4c4cd5ea959d6a7054e9e1ad757ab575dc1b289143"
+    },
+    {
+      "source": "software/usi4ewenterm/tests/test_rom.py",
+      "imported": "software/pico4ewenterm/tests/test_rom.py",
+      "sha256": "5419f58b850b5dc927c4b7e9a6f53a50271fe46b91ff3adb3971f6117fd5dd51"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Item,Quantity,Constraint
+Pico W socket strip,2,1x20 female; 2.54mm; 17.78mm row spacing; model height 8.5mm
+DIP20 socket,3,Optional U1/U2/U3; 7.62mm row spacing
+DIP16 socket,2,Optional U4 and RN1; 7.62mm row spacing
+2.54mm jumper shunt,1,JP3 only; fit only after confirming the CPC power budget; omitted from renders

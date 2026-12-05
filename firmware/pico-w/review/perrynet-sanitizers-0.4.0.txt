@@ -1,0 +1,2 @@
+PerryNet: PASS (183 command assertions; reference framing, routes, persistence, DNS/TCP/UDP callbacks, backpressure)
+USB helper: PASS (text command adapter, unsolicited Wi-Fi lines, fragmented binary frames, ACK/CRC, selection)

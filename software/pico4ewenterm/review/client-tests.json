@@ -1,0 +1,90 @@
+{
+  "scope": "Shipped Z80 binary on 1984 CPU core; controlled CPC firmware calls and reference-codec peer, not RF/electrical validation",
+  "binary_sha256": "d15ee2dff5fa148f2e5f271c608807a3d8d3005f6690284e4eb5ebd8c36e8061",
+  "tests": [
+    {
+      "test": "binary PING, all byte values, max ACK, SLIP escapes and CRC",
+      "result": "PASS"
+    },
+    {
+      "test": "sequence rollover skips zero",
+      "result": "PASS"
+    },
+    {
+      "test": "READY, stale sequence and unrelated channel ignored",
+      "result": "PASS"
+    },
+    {
+      "test": "error ACK, finite timeout across tick wrap and cancellation",
+      "result": "PASS"
+    },
+    {
+      "test": "oversize frame, bad SLIP escape and corrupt CRC rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "paced status/data, writes and route controls with delayed bus rearm",
+      "result": "PASS"
+    },
+    {
+      "test": "Fast pacing, transport-error fallback to Safe and cancellation",
+      "result": "PASS"
+    },
+    {
+      "test": "HELLO failure hex dump, length stages, short ACK and RS232 cleanup",
+      "result": "PASS"
+    },
+    {
+      "test": "hostname/IP, default/custom port and invalid/overflow input",
+      "result": "PASS"
+    },
+    {
+      "test": "partial TCP_SEND honours accepted bytes and bounds zero progress",
+      "result": "PASS"
+    },
+    {
+      "test": "byte-fragmented Telnet ECHO, NAWS, TTYPE, refusals, escaped IAC, bounded SB",
+      "result": "PASS"
+    },
+    {
+      "test": "ANSI parameter bound and cursor addressing in actual renderer",
+      "result": "PASS"
+    },
+    {
+      "test": "TCP pulls of 0/1/255/256 bytes, negotiation buffer isolation, oversize rejection",
+      "result": "PASS"
+    },
+    {
+      "test": "Wi-Fi keyboard retains Telnet IAC quoting, CRLF and ANSI arrows",
+      "result": "PASS"
+    },
+    {
+      "test": "complete entry/status/menu/quit restores RS232",
+      "result": "PASS"
+    },
+    {
+      "test": "menu F toggles Safe/Fast and startup always resets to Safe",
+      "result": "PASS"
+    },
+    {
+      "test": "RS232: all eight baud commands, exact acknowledgements, Safe setup and profile restoration",
+      "result": "PASS"
+    },
+    {
+      "test": "RS232: timeout across clock wrap, incorrect/truncated replies, floating FF and cancellation",
+      "result": "PASS"
+    },
+    {
+      "test": "RS232: all 256 byte values bypass framing/Telnet, bounded RX batches, no baud reply in display",
+      "result": "PASS"
+    },
+    {
+      "test": "RS232: CR/CRLF, raw FF/control keys, ANSI arrows, local echo and local newline",
+      "result": "PASS"
+    },
+    {
+      "test": "complete Wi-Fi -> serial settings/session -> Wi-Fi -> BASIC route switching",
+      "result": "PASS"
+    }
+  ]
+}

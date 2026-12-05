@@ -30,7 +30,7 @@ def build(emulator, target, network=False):
         fw = ROOT/'firmware/pico-w'
         extra = ['-DREV_D_NET_TEST', '-I'+str(fw/'tests/net_stubs'),
                  '-I'+str(Path(os.environ['PICO_SDK_PATH'])/'lib/lwip/src/include'),
-                 *map(str, [fw/'src/perrynet.c', fw/'src/pn_net.c', fw/'src/pn_store.c', fw/'tests/net_harness.c'])]
+                 *map(str, [fw/'src/perrynet.c', fw/'src/pn_net.c', fw/'src/tcp_serial.c', fw/'src/pn_store.c', fw/'tests/net_harness.c'])]
     subprocess.run(['cc', *extra, '-std=c11', '-O2', '-DREV_D_AUTOSTART=1', '-I'+str(emulator/'src'),
                     '-I'+str(ROOT/'firmware/pico-w/src'),
                     str(Path(__file__).with_name('emulator_bridge.c')),

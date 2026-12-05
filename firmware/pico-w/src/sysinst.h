@@ -2,6 +2,7 @@
 #ifndef REV_D_SYSINST_H
 #define REV_D_SYSINST_H
 #include "perrynet.h"
+#include "tcp_serial.h"
 
 /* Nonblocking USB setup. Platform callbacks run on core 0, outside interrupts.
    No heap, terminal reads, bus writes or credential logging in this module. */
@@ -12,6 +13,8 @@ typedef struct {
     int32_t rssi;
     uint8_t ip[4],mask[4],gateway[4],dns[4],mac[6],bssid[6];
     uint32_t baud,actual_baud,pending_baud,fault;
+    tcp_serial_status bridge;
+    uint32_t rx_dropped,uart_errors;
 } sysinst_status;
 typedef struct {
     void (*write)(const char *text);
@@ -19,6 +22,7 @@ typedef struct {
     uint8_t (*save)(const pn_settings *settings);
     uint8_t (*join)(const pn_settings *settings);
     void (*status)(sysinst_status *status);
+    bool (*set_bridge)(bool enable);
 } sysinst_ops;
 typedef struct {
     const sysinst_ops *ops;

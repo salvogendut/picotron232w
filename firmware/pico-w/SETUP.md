@@ -102,6 +102,81 @@ The ordinary USB `status` and `wifi status` commands remain available after
 quitting, with their existing script-compatible text output. The console does
 not echo ordinary command input; setup handles its own echo.
 
+## Wi-Fi to RS232 bridge (development build)
+
+For a first bench test, flash the [bridge bench UF2](dist/bridge-dev/picotron232w_bench.uf2).
+The [bridge CPC UF2](dist/bridge-dev/picotron232w_cpc.uf2) also supports CPC
+auto-arming outside bridge mode. Both report `1.0.0-bridge-dev` and keep the
+CPC bus disarmed while the bridge owns the DB9.
+
+To rebuild these images, set the SDK and toolchain paths from the
+[development guide](../../DEVELOPMENT.md) and run `python3 firmware/pico-w/build.py`
+from the repository root. The resulting UF2 files are in `firmware/pico-w/build/`.
+
+1. In `sysinst`, set the Wi-Fi credentials with **1** and **2**. Choose the
+   DB9 baud with **5** (for example **3** for 9600). The format is 8N1 with
+   hardware and software flow control off.
+2. Press **6**, enter a TCP port from **1 to 65535**, and press Enter. The
+   default is **2323**. Press **S** to save. **J** joins the saved network.
+3. Press **B** in the setup menu to enable the bridge immediately. **V** shows
+   the active listener address and port, peer, applied baud and traffic/error
+   counts. The TCP listener becomes available after DHCP supplies an address.
+4. From a computer on the same LAN, open a **raw TCP** connection. For example,
+   if Status shows `192.168.1.42:5000`, run `nc 192.168.1.42 5000`. In PuTTY,
+   choose **Raw**, enter the IP under **Host Name** and **5000** under **Port**.
+   The bridge forwards all byte values, including NUL and FF. Use a trusted
+   LAN because anyone who can reach the port can access the serial device and
+   the traffic is unencrypted.
+5. To stop the service, press **B** from Status to return to setup, then **B**
+   in setup to disable the bridge. This closes the listener and current client.
+   Disabling returns DB9 to RS232 at the bridge baud and leaves the CPC bus
+   disarmed. Use the USB `arm` command to request CPC service again.
+
+**B controls the running service.** To start it after every power cycle, use
+**4** to select **TCP / RS232 bridge**, enable Wi-Fi auto-connect with **3**,
+and press **S**. To disable startup, select a CPC mode with **4** and save.
+A live toggle survives closing setup and unplugging the USB console while the
+board remains powered. Saved baud and port changes take effect the next time
+the bridge is enabled. To move a running listener, disable it, save the new
+port, and enable it again.
+
+### Connection and queue behavior
+
+The first TCP client gets exclusive use of DB9. Further connections are
+rejected while that client is active. Enabling the bridge ends any CPC
+PerryNet sessions, clears queued data, disables the CPC data outputs and
+releases WAIT. The bridge services the UART independently of CPC clock and
+reset. With no client, incoming serial bytes are discarded.
+
+Each direction has a 4096-byte queue. The TCP receive window advances as the
+Pico hands bytes to the UART. If the network client stops reading, serial input
+can fill its queue. Further input increments **RX dropped**. **UART errors**
+counts hardware receive errors, including overruns. The byte counters track
+TCP receive credit and bytes copied to the TCP send buffer.
+
+When a client sends FIN, the Pico drains its queued writes through the UART
+and forwards queued serial output, allowing a stalled reader five seconds
+after the UART drains. A reset connection, Wi-Fi loss or manual disable
+discards pending bytes. Each new client starts with empty queues. With
+auto-connect enabled, the bridge retries saved credentials after link failure
+and reopens its port after DHCP. USB `wifi off` suspends retries until **J**
+or a fresh bridge enable. Recheck the address in **V** if DHCP assigns a new IP.
+
+### Standalone bench wiring
+
+With power disconnected, leave the CPC connectors disconnected and JP3 open.
+Check D2 is fitted with its cathode toward Pico VSYS. Connect the serial device
+to DB9 (board pin 2 TX, pin 3 RX, pin 5 ground). For the first loopback test,
+link DB9 pins 2 and 3 in place of the device. Configure and save startup over
+USB first. For the barrel-only test, disconnect USB and power J5 from a
+regulated **5 V, centre-positive, 5.5/2.1 mm** supply.
+
+The host tests exercise Wi-Fi loss and recovery with a radio model. A separate
+test connects through the pinned lwIP IPv4 stack, stalls a simulated UART
+and checks three 16 KiB transfers in each direction on a custom port.
+Physical DB9 loopback through TCP, the Sun SS20, and
+barrel-only cold starts, current and rail stability still need bench validation.
+
 ## Fixed settings and compatibility
 
 **I/O ports are read-only:** `&FBD0` (64464) data and `&FBD1` (64465)

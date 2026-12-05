@@ -7,6 +7,9 @@ console. **1.0.0 is the first PICOTRON release**, carrying forward the predecess
 RS232/Wi-Fi selector with PerryNet.
 See the [USB setup and status guide](SETUP.md) for Wi-Fi configuration in Minicom.
 See the [selector, compatibility matrix, CPC test and USB helper](PERRYNET.md).
+The development build adds a single-client raw TCP–RS232 bridge. Use
+`sysinst` to switch it on or off, select its TCP port, and see the address
+to connect to. [Bridge setup and local build instructions](SETUP.md#wi-fi-to-rs232-bridge-development-build).
 The CPC image automatically requests bus access after the three startup flashes.
 Previous 0.1.0/0.2.0 images passed USB-powered RS232 tests; 0.2.0 passed passive
 Wi-Fi scans. The owner reports a stable MX4 boot with the disarmed 0.2.0 image,

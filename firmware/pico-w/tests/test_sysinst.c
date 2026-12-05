@@ -14,6 +14,8 @@ static size_t output_size;
 static sysinst ui;
 static uint8_t join_result;
 static bool connected=true;
+static bool bridge_on;
+static bool set_bridge(bool enable) {bridge_on=enable;return true;}
 /* Minimal 80x24 VT display for visible field-editing behavior. Deferred wrap
    and backspace at column 1 follow a real terminal, not the UI implementation. */
 static char screen[24][80],csi[24];
@@ -63,8 +65,9 @@ static void status(sysinst_status *s) {
         s->rssi=-42;s->bssid_valid=true;memset(s->bssid,0x55,6);
     }
     s->baud=57600;s->actual_baud=57601;
+    s->bridge.enabled=s->bridge.listening=bridge_on;s->bridge.port=65535;
 }
-static const sysinst_ops ops={emit,load,pn_settings_save,join,status};
+static const sysinst_ops ops={emit,load,pn_settings_save,join,status,set_bridge};
 const uint8_t *pn_store_flash(void) {return flash;}
 bool pn_store_erase(unsigned at) {assert(at==0 || at==4096);++erases;memset(flash+at,255,4096);return true;}
 bool pn_store_program(unsigned at,const uint8_t *page) {
@@ -184,5 +187,19 @@ int main(void) {
     /* Setup's rate list must exactly match the actual DB9 protocol support. */
     for(uint32_t rate=0;rate<=230400;++rate)assert(pn_serial_baud_supported(rate)==protocol_baud_supported(rate));
     saved.serial_baud=12345;assert(pn_settings_save(&saved)==PN_BAD_ARGUMENT);
+    empty_store();open_ui();assert(ui.draft.bridge_port==2323);
+    input("60\r665536\r61x\r6999999\r");assert(!ui.dirty && ui.draft.bridge_port==2323);
+    input("61\r");assert(ui.dirty && ui.draft.bridge_port==1);
+    input("665535\r44");assert(ui.draft.startup_mode==START_BRIDGE);
+    key('B');assert(!bridge_on);key('S');assert(pn_settings_load(&saved) && saved.bridge_port==65535);
+    n=programs;key('B');assert(bridge_on && strstr(output,"Disable TCP"));
+    key('V');assert(strstr(output,"192.0.2.42:65535") && strstr(output,"Peer: none"));
+    key('B');input("612345\r");key('B');assert(!bridge_on && programs==n);
+    key('Q');key('Y');pn_store_init();load(&saved);
+    assert(saved.startup_mode==START_BRIDGE && saved.bridge_port==65535);
+    /* A pre-bridge S1 page has no port extension. */
+    uint8_t *old=flash;
+    memset(old+118,255,8);old[116]=START_PERRYNET;pn_put16(old+126,pn_crc(old,126));
+    pn_store_init();load(&saved);assert(saved.bridge_port==2323 && saved.startup_mode==START_PERRYNET);
     puts("sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)");
 }

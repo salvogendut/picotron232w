@@ -35,6 +35,7 @@ release, not a claim of completed electrical/timing qualification.
 | Flash for CPC use | [picotron232w_cpc.uf2](firmware/pico-w/dist/picotron232w_cpc.uf2), [flashing and diagnostic guide](docs/hardware/BRINGUP-GUIDE.md) |
 | Isolated bench testing | [picotron232w_bench.uf2](firmware/pico-w/dist/picotron232w_bench.uf2); bus starts disarmed |
 | Configure Wi-Fi and startup settings | [USB sysinst setup and live Status](firmware/pico-w/SETUP.md) |
+| Reach a DB9 device over Wi-Fi | [Development firmware and TCP bridge setup](firmware/pico-w/SETUP.md#wi-fi-to-rs232-bridge-development-build) |
 | Test from CPC BASIC | [DIAG.BAS / disk](software/diagnostics/README.md), [NETTEST.BAS / disk](software/nettest/README.md) |
 | Use a terminal on the CPC | [PICO4EWEN](software/pico4ewenterm/README.md): Wi-Fi/Telnet or onboard RS232 |
 | Build and verify | [Development guide](DEVELOPMENT.md), [firmware reference](firmware/pico-w/README.md) |
@@ -74,6 +75,16 @@ sockets and the JP3 shunt are omitted; dimensions and mating fit still need
 checks with the purchased parts. Custom models and local KiCad libraries are
 included; standard models come from the KiCad 10 library.
 
+## Photos from the CPC bench
+
+| CPC 464 with interface and DB9 cable | Sun SPARCstation 20 serial console |
+| --- | --- |
+| [![Interface connected to the CPC 464](docs/photos/20261205_172504.jpg)](docs/photos/20261205_172504.jpg) | [![SPARCstation power-on self-test on the CPC display](docs/photos/20261205_171519.jpg)](docs/photos/20261205_171519.jpg) |
+
+| Aardwolf MUD login | BBS welcome screen | Synchronet BBS |
+| --- | --- | --- |
+| [![Aardwolf character prompt](docs/photos/20261205_153645.jpg)](docs/photos/20261205_153645.jpg) | [![Bulletin board welcome screen](docs/photos/20261205_163850.jpg)](docs/photos/20261205_163850.jpg) | [![Synchronet login screen](docs/photos/20261205_163932.jpg)](docs/photos/20261205_163932.jpg) |
+
 ## Project lineage and licensing
 
 The import is pinned to source commit `c21f7037ae9cb7919a285f4bd32d643b82306b59`.
@@ -85,6 +96,7 @@ PICOTRON/232/W name and credit. Gerbers, schematic, assembly drawings and 3D
 renders are regenerated from that design.
 
 [Import and compatibility notes](MIGRATION.md), [scoped licenses and credits](LICENSE.md).
+Original PICOTRON work uses the [BSD 3-Clause License](LICENSES/BSD-3-Clause.txt).
 The banner is the image supplied for this project. Third-party notices and
 historical test records are retained separately; historical results are not
 new physical tests of the rebranded release.

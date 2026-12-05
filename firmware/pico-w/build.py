@@ -64,8 +64,17 @@ def main():
     run([os.environ.get('CC_HOST', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
          '-fPIC', '-shared', '-I'+str(ROOT/'tests/net_stubs'), '-I'+str(ROOT/'src'),
          '-I'+str(sdk/'lib/lwip/src/include'), ROOT/'src/perrynet.c', ROOT/'src/pn_net.c',
-         ROOT/'src/pn_store.c', ROOT/'tests/net_harness.c', '-o', net_test])
+         ROOT/'src/tcp_serial.c', ROOT/'src/pn_store.c', ROOT/'tests/net_harness.c', '-o', net_test])
     run([sys.executable, ROOT/'tests/test_perrynet.py', net_test])
+    # Real TCP handshakes and windows on lwIP's in-process IPv4 loopback netif.
+    lwip = sdk/'lib/lwip/src'
+    loop_test = build/'test_tcp_serial_lwip'
+    run([os.environ.get('CC_HOST', 'cc'), '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror',
+         '-DLWIP_NETIF_LOOPBACK=1', '-DSYS_LIGHTWEIGHT_PROT=0', '-DMEM_ALIGNMENT=__SIZEOF_POINTER__',
+         '-I'+str(ROOT/'tests/net_stubs'), '-I'+str(ROOT/'src'), '-I'+str(lwip/'include'),
+         ROOT/'tests/test_tcp_serial_lwip.c', ROOT/'src/tcp_serial.c', *sorted((lwip/'core').glob('*.c')),
+         *sorted((lwip/'core/ipv4').glob('*.c')), lwip/'netif/ethernet.c', '-o', loop_test])
+    run([loop_test])
     setup_test = build/'test_sysinst'
     run([os.environ.get('CC_HOST', 'cc'), '-std=c11', '-Wall', '-Wextra', '-Werror',
          '-I'+str(ROOT/'src'), ROOT/'src/sysinst.c', ROOT/'src/pn_store.c',

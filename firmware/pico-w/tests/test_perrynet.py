@@ -226,3 +226,5 @@ lib.test_link(1);assert client.status()['ip']=='0.0.0.0' # harness netif is deli
 assert client.request(0x20,b'test')==bytes([192,0,2,10])
 client.select('rs232')
 print('USB helper: PASS (text command adapter, unsolicited Wi-Fi lines, fragmented binary frames, ACK/CRC, selection)')
+lib.test_tcp_serial()
+print('TCP/RS232: PASS (custom port, binary duplex, TCP credit, stalled writes, exclusive client, FIN, reconnects and Wi-Fi loss)')

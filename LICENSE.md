@@ -2,6 +2,11 @@
 
 **PICOTRON/232/W by salvogendut 2026**
 
+Original work by salvogendut for PICOTRON/232/W is licensed under the
+[BSD 3-Clause License](LICENSES/BSD-3-Clause.txt) unless it carries another
+license. This includes the new TCP–RS232 bridge module. The combined Pico W
+firmware is distributed under the firmware terms below.
+
 PICOTRON/232/W is a continuation of the Revision D design and its software.
 The new project name, product markings and version do not replace the licenses
 or third-party attribution of inherited material. No blanket license is asserted

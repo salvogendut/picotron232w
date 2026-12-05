@@ -50,6 +50,7 @@ bool pn_event(uint8_t channel,uint8_t event,const uint8_t *data,size_t n) {
 void pn_settings_defaults(pn_settings *settings) {
     memset(settings,0,sizeof *settings);
     settings->baud=9600;settings->serial_baud=115200;settings->auto_join=true;
+    settings->bridge_port=DEFAULT_BRIDGE_PORT;
 }
 bool pn_serial_baud_supported(uint32_t baud) {
     static const uint32_t rates[]={300,2400,9600,19200,31250,38400,57600,115200};

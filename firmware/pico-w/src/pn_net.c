@@ -4,6 +4,7 @@
  */
 #include "perrynet.h"
 #include "wifi_diag.h"
+#include "tcp_serial.h"
 #include "pico/stdlib.h"
 #include "pico/cyw43_arch.h"
 #include "lwip/dns.h"
@@ -79,6 +80,7 @@ static void stop_ntp(void) {
     ntp=NULL;
 }
 void wifi_network_closing(void) {
+    tcp_serial_network_down();
     bool reply=pending.busy;
     uint8_t seq=pending.seq,ch=pending.channel;
     close_objects();stop_ntp();
@@ -95,6 +97,16 @@ void pn_net_init(void) {
     wifi_diag_disconnect();
     was_up=up_event=down_event=false;
     if(pn_config.auto_join && pn_config.ssid[0])(void)pn_net_join(pn_config.ssid,pn_config.password);
+}
+void pn_bridge_poll(bool allow_auto_join) {
+    if (!bridge_status.enabled) return;
+    uint32_t now = pn_millis();
+    /* wifi_diag owns association/DHCP timeouts. Retry saved credentials only
+       once the driver has powered down, at most once per ten seconds. */
+    if (allow_auto_join && pn_config.auto_join && pn_config.ssid[0] &&
+        !wifi_diag_radio() && (!attempts || (uint32_t)(now - attempt_at) >= 10000))
+        pn_net_join(pn_config.ssid, pn_config.password);
+    tcp_serial_poll(online(), now);
 }
 static uint8_t wifi_status(void) {
     int state=wifi_diag_link();

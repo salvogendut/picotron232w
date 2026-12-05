@@ -7,6 +7,7 @@ in the firmware README and verified by `build.py`; they are not vendored here.
 - `pico-sdk.txt`: Raspberry Pi SDK BSD-3-Clause notice.
 - `tinyusb.txt`: TinyUSB MIT notice.
 - `lwip.txt`: lwIP BSD-style redistribution notice.
+- Include the [PICOTRON BSD 3-Clause notice](../../../LICENSES/BSD-3-Clause.txt) with firmware containing the TCP–RS232 bridge.
 - `pico-printf.txt`: printf implementation notice.
 - `cyw43-driver-RP.txt`: CYW43 terms for Raspberry Pi semiconductor devices;
   these RP2040 images are distributed for Pico W/WH hardware only.

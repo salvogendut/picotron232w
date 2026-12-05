@@ -5,6 +5,7 @@
 #include <string.h>
 #include "pico/cyw43_arch.h"
 #include "perrynet.h"
+#include "tcp_serial.h"
 #include "pn_store.h"
 #include "wifi_diag.h"
 #include "lwip/tcp.h"
@@ -19,6 +20,9 @@ static uint8_t flash[8192];
 static int program_limit=256;
 static bool flash_initialized;
 static unsigned tcp_credited,tcp_written,udp_written;
+static uint8_t *capture_tcp;
+static size_t capture_left;
+static bool fail_tcp_write,fail_tcp_bind;
 static struct tcp_pcb *last_tcp,*last_listener;
 static struct udp_pcb *last_udp;
 static dns_found_callback dns_callback;
@@ -59,7 +63,7 @@ void tcp_err(struct tcp_pcb *p,tcp_err_fn f) { p->errf=f; }
 void tcp_accept(struct tcp_pcb *p,tcp_accept_fn f) { ((struct tcp_pcb_listen *)p)->accept=f; }
 void tcp_abort(struct tcp_pcb *p) { if(p==last_tcp)last_tcp=NULL;free(p); }
 err_t tcp_close(struct tcp_pcb *p) { if(p==last_listener)last_listener=NULL;tcp_abort(p);return ERR_OK; }
-err_t tcp_bind(struct tcp_pcb *p,const ip_addr_t *ip,u16_t port) { (void)ip;p->local_port=port;return ERR_OK; }
+err_t tcp_bind(struct tcp_pcb *p,const ip_addr_t *ip,u16_t port) { (void)ip;p->local_port=port;return fail_tcp_bind?ERR_USE:ERR_OK; }
 struct tcp_pcb *tcp_listen_with_backlog_and_err(struct tcp_pcb *p,u8_t backlog,err_t *err) {
     (void)backlog;if(err)*err=ERR_OK;last_listener=p;return p;
 }
@@ -69,7 +73,12 @@ err_t tcp_connect(struct tcp_pcb *p,const ip_addr_t *ip,u16_t port,tcp_connected
     IP_ADDR4(&p->local_ip,192,0,2,20);return ERR_OK;
 }
 err_t tcp_write(struct tcp_pcb *p,const void *data,u16_t n,u8_t flags) {
-    (void)data;(void)flags;assert(n<=p->snd_buf);p->snd_buf-=n;tcp_written+=n;return ERR_OK;
+    assert(flags & TCP_WRITE_FLAG_COPY);
+    if(fail_tcp_write)return ERR_MEM;
+    if(capture_tcp) {
+        assert(n<=capture_left);memcpy(capture_tcp,data,n);capture_tcp+=n;capture_left-=n;
+    }
+    assert(n<=p->snd_buf);p->snd_buf-=n;tcp_written+=n;return ERR_OK;
 }
 err_t tcp_output(struct tcp_pcb *p) { (void)p;return ERR_OK; }
 void tcp_recved(struct tcp_pcb *p,u16_t n) { (void)p;tcp_credited+=n; }
@@ -146,4 +155,80 @@ unsigned test_startup(unsigned field) {
 void test_boot_wifi(void) {
     test_boot();bridge_store(&bridge.request,3);pn_init(&bridge);pn_poll();
     assert(pn_active() && bridge_load(&bridge.acknowledge)==3);
+}
+
+/* Advance the UART worker's handoff, independently of the network poll. */
+static void uart_ack(enum serial_owner owner) {
+    uint32_t generation=bridge_load(&bridge_uart.request);
+    assert(serial_owner_of(generation)==owner);
+    tcp_serial_uart_ack(&bridge_uart,generation);
+}
+void test_tcp_serial(void) {
+    uint8_t input[BRIDGE_SIZE],serial_output[BRIDGE_SIZE],tcp_output[BRIDGE_SIZE];
+    for(unsigned i=0;i<BRIDGE_SIZE;++i) {
+        input[i]=(uint8_t)(i/256+i);
+        serial_output[i]=(uint8_t)~input[i];
+    }
+    test_boot();test_mode(0);test_link(1);
+    tcp_serial_enable(49232,9600);
+    pn_bridge_poll(false);assert(!last_listener && bridge_uart.baud==9600);
+    uart_ack(SERIAL_LISTEN);
+    fail_tcp_bind=true;pn_bridge_poll(false);assert(!last_listener && bridge_status.net_errors);
+    fail_tcp_bind=false;test_poll(1000);pn_bridge_poll(false);
+    assert(last_listener && last_listener->local_port==49232);
+    test_accept();struct tcp_pcb *first=last_tcp;
+    assert(bridge_status.connected && bridge_status.peer[3]==11 && bridge_status.peer_port==1234);
+    assert(test_tcp_rx(input,64)==ERR_MEM); /* core 1 has not flushed the old FIFO yet */
+    uart_ack(SERIAL_CLIENT);
+    test_accept();assert(!last_tcp && bridge_status.connected);last_tcp=first;
+
+    /* Chained pbufs and backpressure in both directions. */
+    struct pbuf *p=pbuf_alloc(PBUF_RAW,37,PBUF_RAM);
+    p->next=pbuf_alloc(PBUF_RAW,BRIDGE_SIZE-37,PBUF_RAM);
+    pbuf_take(p,input,37);pbuf_take(p->next,input+37,BRIDGE_SIZE-37);p->tot_len=BRIDGE_SIZE;
+    assert(first->recv(first->callback_arg,first,p,ERR_OK)==ERR_OK);
+    assert(test_tcp_rx(input,1)==ERR_MEM && tcp_credited==0);
+    assert(bridge_write(&bridge_uart.from_uart,serial_output,BRIDGE_SIZE));
+    assert(!bridge_write(&bridge_uart.from_uart,serial_output,1));
+    capture_tcp=tcp_output;capture_left=sizeof tcp_output;
+    fail_tcp_write=true;pn_bridge_poll(false);
+    assert(bridge_count(&bridge_uart.from_uart)==BRIDGE_SIZE && capture_left==BRIDGE_SIZE);
+    fail_tcp_write=false;first->snd_buf=0;pn_bridge_poll(false);
+    assert(capture_left==BRIDGE_SIZE);
+    for(unsigned i=0;i<BRIDGE_SIZE;++i) {
+        uint8_t b;assert(bridge_read(&bridge_uart.to_uart,&b) && b==input[i]);
+        if(i%37==0) {
+            first->snd_buf=37;pn_bridge_poll(false);assert(tcp_credited==i+1);
+        }
+    }
+    first->snd_buf=1024;pn_bridge_poll(false);
+    assert(tcp_credited==BRIDGE_SIZE && capture_left==0 && !memcmp(tcp_output,serial_output,BRIDGE_SIZE));
+    capture_tcp=NULL;
+
+    /* FIN waits for the physical transmitter to drain after its last write. */
+    test_tcp_fin();pn_bridge_poll(false);assert(bridge_status.connected);
+    bridge_store(&bridge_uart.drained_tail,BRIDGE_SIZE);pn_bridge_poll(false);
+    assert(!bridge_status.connected && bridge_status.listening);
+    for(unsigned i=0;i<12;++i) {
+        uart_ack(SERIAL_LISTEN);test_accept();uart_ack(SERIAL_CLIENT);
+        assert(!bridge_count(&bridge_uart.from_uart) && !bridge_count(&bridge_uart.to_uart));
+        assert(test_tcp_rx(input,12)==ERR_OK && bridge_write(&bridge_uart.from_uart,serial_output,12));
+        test_tcp_error();assert(!bridge_status.connected);
+    }
+    uart_ack(SERIAL_LISTEN);test_accept();uart_ack(SERIAL_CLIENT);
+    /* Association loss retires both PCBs and the old queues. An explicit
+       radio-off can suppress retries; otherwise saved auto-join recovers. */
+    assert(test_tcp_rx(input,12)==ERR_OK);
+    strcpy(pn_config.ssid,"Bridge test");pn_config.auto_join=true;
+    test_link(0);pn_bridge_poll(false);
+    assert(!bridge_status.listening && !bridge_status.connected && !last_listener);
+    uart_ack(SERIAL_LISTEN);assert(!bridge_count(&bridge_uart.to_uart));
+    unsigned attempts=join_count;test_poll(10000);pn_bridge_poll(false);assert(join_count==attempts);
+    test_join_outcome(-2);pn_bridge_poll(true);assert(join_count==attempts+1);
+    test_poll(9999);pn_bridge_poll(true);assert(join_count==attempts+1);
+    test_join_outcome(1);test_poll(1);pn_bridge_poll(true);assert(join_count==attempts+2);
+    test_link(1);pn_bridge_poll(true);assert(last_listener && last_listener->local_port==49232);
+    test_accept();uart_ack(SERIAL_CLIENT);tcp_serial_disable();
+    assert(!last_listener && !last_tcp && !bridge_status.enabled);
+    uart_ack(SERIAL_CPC);pn_bridge_poll(true);assert(!last_listener);
 }

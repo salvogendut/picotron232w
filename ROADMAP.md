@@ -37,6 +37,30 @@ Optional follow-up: a separate Telnet-aware mode that handles negotiation,
 IAC escaping, and newline conventions instead of sending protocol controls
 to the attached serial device.
 
+#### Standalone operation without a CPC
+
+Make the bridge usable as a standalone Wi-Fi serial adapter, powered only
+through the board's barrel connector. The schematic provides the complete
+power path: J5 → D2 → Pico VSYS → regulated 3.3 V for the carrier and MAX3232.
+No CPC, CPC clock, or running CPC application should be required.
+
+- [ ] Document standalone wiring: regulated **5 V, centre-positive,
+  5.5/2.1 mm** supply; D2 fitted with correct polarity; CPC connectors
+  disconnected; JP3 open; serial device connected to DB9.
+- [ ] Save bridge startup mode, Wi-Fi credentials/auto-connect, listening
+  port, and UART settings through `sysinst`. After setup, power-on should
+  restore those settings, join Wi-Fi, and start listening automatically.
+- [ ] Keep the CPC bus interface disarmed in standalone bridge mode, with
+  its data outputs disabled and WAIT released. Network/UART service must
+  not depend on host clock/reset detection or an attached USB console.
+- [ ] Support unattended reconnection after Wi-Fi loss and clear recovery
+  behavior after a reboot. USB remains available for setup and maintenance
+  but must not be required for ordinary operation.
+- [ ] Validate cold starts and sustained bidirectional serial traffic using
+  barrel power alone, with both CPC and USB disconnected. Record supply
+  current, rail stability, and the Sun SS20 test results before claiming
+  standalone operation is qualified.
+
 ### 2. A text service hosted by the CPC
 
 Provide a CPC program that accepts network connections and offers its own

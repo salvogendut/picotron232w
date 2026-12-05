@@ -11,9 +11,36 @@ static void wipe(void *data,size_t size) {
     while(size--)*p++=0;
 }
 static void write_ui(sysinst *ui,const char *text) { ui->ops->write(text); }
+/* Leave column 80 free, especially on the last row where wrapping scrolls. */
+enum { FRAME_WIDTH=79, TEXT_WIDTH=FRAME_WIDTH-4, TEXT_COL=3, INPUT_ROW=23 };
+static const char status_controls[]="[B] Back to setup    [R] Refresh now    [Q] Quit      Choice: ";
+static void cursor(sysinst *ui,unsigned row,unsigned col) {
+    char pos[24];snprintf(pos,sizeof pos,"\033[%u;%uH",row,col);write_ui(ui,pos);
+}
 static void line(sysinst *ui,unsigned row,const char *text) {
-    char pos[24];snprintf(pos,sizeof pos,"\033[%u;1H\033[2K",row);
-    write_ui(ui,pos);write_ui(ui,text);
+    char cells[FRAME_WIDTH+1];
+    snprintf(cells,sizeof cells,"| %-*.*s |",TEXT_WIDTH,TEXT_WIDTH,text);
+    cursor(ui,row,1);write_ui(ui,cells);
+}
+static void rule(sysinst *ui,unsigned row,const char *label) {
+    char cells[FRAME_WIDTH+1];
+    memset(cells,'-',FRAME_WIDTH);
+    cells[0]=cells[FRAME_WIDTH-1]='+';cells[FRAME_WIDTH]=0;
+    if(*label) {
+        size_t n=strlen(label);
+        if(n>TEXT_WIDTH-2)n=TEXT_WIDTH-2;
+        cells[2]=' ';memcpy(cells+3,label,n);cells[3+n]=' ';
+    }
+    cursor(ui,row,1);write_ui(ui,cells);
+}
+static void title(sysinst *ui,const char *text) {
+    char cells[FRAME_WIDTH+1];
+    snprintf(cells,sizeof cells,"%-*.*s",FRAME_WIDTH,FRAME_WIDTH,text);
+    write_ui(ui,"\033[0m\033[2J\033[H\033[7m");write_ui(ui,cells);write_ui(ui,"\033[0m");
+}
+static void input_line(sysinst *ui,unsigned row,const char *text) {
+    line(ui,row,text);
+    cursor(ui,row,TEXT_COL+(unsigned)strlen(text));
 }
 static const char *wifi_state(const sysinst_status *s) {
     return s->connected?"connected":s->link<0?"failed":s->radio?"joining":"off";
@@ -31,69 +58,68 @@ static void safe_name(char out[33],const char in[33]) {
 }
 static void status(sysinst *ui) {
     sysinst_status s;ui->ops->status(&s);char text[96];
-    if(s.reset_notice)line(ui,15,s.reset_notice);
     snprintf(text,sizeof text,"Wi-Fi: %s  IP: %u.%u.%u.%u  link=%d",wifi_state(&s),
-             s.ip[0],s.ip[1],s.ip[2],s.ip[3],s.link);line(ui,16,text);
+             s.ip[0],s.ip[1],s.ip[2],s.ip[3],s.link);line(ui,12,text);
     snprintf(text,sizeof text,"CPC bus: %s  request=%u  fault=%lu  stream=%s",s.armed?"armed":"disarmed",
-             s.wanted,(unsigned long)s.fault,mode_name(s.bridge.enabled?START_BRIDGE:s.wifi));line(ui,17,text);
-    line(ui,18,s.bridge.enabled?"B  Disable TCP / RS232 bridge now":"B  Enable TCP / RS232 bridge now");
+             s.wanted,(unsigned long)s.fault,mode_name(s.bridge.enabled?START_BRIDGE:s.wifi));line(ui,13,text);
+    line(ui,15,s.bridge.enabled?"[B] Disable TCP / RS232 bridge now":"[B] Enable TCP / RS232 bridge now");
+    line(ui,16,s.reset_notice?s.reset_notice:"Bridge mode disarms the CPC bus and reserves DB9 for one TCP client.");
 }
 static void menu(sysinst *ui,const char *notice) {
     ui->field=MENU;ui->used=0;ui->overflow=false;wipe(ui->input,sizeof ui->input);
-    write_ui(ui,"\033[0m\033[2J\033[H");
-    line(ui,1,"PICOTRON/232/W " REV_D_VERSION " " REV_D_IMAGE "  |  sysinst setup");
-    line(ui,2,"Use an 80x24 ANSI terminal. LOCAL ECHO OFF (Minicom: Ctrl+A, E).");
+    title(ui,"PICOTRON/232/W " REV_D_VERSION " " REV_D_IMAGE "  |  sysinst setup  (c) salvogendut 2026");
+    rule(ui,2,"Startup settings");
     char text[96],name[33];
     /* A saved SSID can come from binary PerryNet input: never emit controls. */
     safe_name(name,ui->draft.ssid);
-    snprintf(text,sizeof text,"1  Wi-Fi SSID              : %s",name[0]?name:"(not configured)");line(ui,4,text);
-    snprintf(text,sizeof text,"2  Wi-Fi password          : %s",ui->draft.password[0]?"[set; hidden]":"[none / open network]");line(ui,5,text);
-    snprintf(text,sizeof text,"3  Auto-connect Wi-Fi      : %s",ui->draft.auto_join?"ON":"OFF");line(ui,6,text);
-    snprintf(text,sizeof text,"4  Power-on mode           : %s",mode_name(ui->draft.startup_mode));line(ui,7,text);
-    snprintf(text,sizeof text,"5  Power-on RS232 baud     : %lu  (8N1, no flow control)",(unsigned long)ui->draft.serial_baud);line(ui,8,text);
-    line(ui,9,"O  Use open network (clear password)    F  Forget Wi-Fi credentials");
-    snprintf(text,sizeof text,"6  Bridge TCP port         : %u",ui->draft.bridge_port);line(ui,10,text);
-    line(ui,11,"I/O (fixed): &FBD0 data, &FBD1 control/status. A5=0, A10=0; A0 selects.");
-    line(ui,12,"IPv4: DHCP. Radio: 2.4 GHz. B uses the saved port and DB9 baud.");
-    line(ui,13,"Bridge mode disconnects the CPC bus and reserves DB9 for one TCP client.");
-    line(ui,14,"J joins SAVED Wi-Fi now and closes existing network sessions.");
+    snprintf(text,sizeof text,"[1] Wi-Fi SSID          %s",name[0]?name:"(not configured)");line(ui,3,text);
+    snprintf(text,sizeof text,"[2] Wi-Fi password      %s",ui->draft.password[0]?"[set; hidden]":"[none / open network]");line(ui,4,text);
+    snprintf(text,sizeof text,"[3] Auto-connect Wi-Fi  %s",ui->draft.auto_join?"ON":"OFF");line(ui,5,text);
+    snprintf(text,sizeof text,"[4] Power-on mode       %s",mode_name(ui->draft.startup_mode));line(ui,6,text);
+    snprintf(text,sizeof text,"[5] Power-on RS232 baud %lu  (8N1, no flow control)",(unsigned long)ui->draft.serial_baud);line(ui,7,text);
+    snprintf(text,sizeof text,"[6] Bridge TCP port     %u",ui->draft.bridge_port);line(ui,8,text);
+    snprintf(text,sizeof text,"[7] Start bridge at boot %s",ui->draft.startup_mode==START_BRIDGE?"ON":"OFF");line(ui,9,text);
+    line(ui,10,"[O] Use open network (clear password)    [F] Forget Wi-Fi credentials");
+    rule(ui,11,"Live interface");
+    line(ui,14,"I/O: &FBD0 data, &FBD1 control/status. A5=0, A10=0; A0 selects.");
     status(ui);
-    line(ui,19,ui->dirty?"UNSAVED CHANGES":"Saved settings (or factory defaults if never saved)");
-    line(ui,20,notice);
-    line(ui,21,"V Status: current configuration, connected AP and IP");
-    line(ui,22,"S Save   J Join saved Wi-Fi   R Reload saved   D Factory defaults   Q Quit");
-    line(ui,23,"Choice: ");
+    rule(ui,17,"Actions");
+    line(ui,18,"[S] Save       [J] Join saved Wi-Fi (closes sessions)    [R] Reload saved");
+    line(ui,19,"[V] Status     [D] Factory defaults                      [Q] Quit");
+    line(ui,20,ui->dirty?"UNSAVED CHANGES":"Saved settings (or factory defaults if never saved)");
+    line(ui,21,notice);
+    line(ui,22,"Press a shortcut key. LOCAL ECHO OFF in Minicom (Ctrl+A, E).");
+    rule(ui,24,"");
+    input_line(ui,INPUT_ROW,"Choice: ");
 }
-void sysinst_show_status(sysinst *ui) {
-    if(!ui->active)return;
-    ui->field=STATUS;
+static void refresh_status(sysinst *ui) {
     sysinst_status s;ui->ops->status(&s);
     pn_settings saved;ui->ops->load(&saved);
     char text[96],name[33];
-    write_ui(ui,"\033[0m\033[2J\033[H");
-    line(ui,1,"PICOTRON/232/W " REV_D_VERSION " " REV_D_IMAGE "  |  Status (live, read-only)");
-    line(ui,2,"Refreshes every second. Live operation and saved startup settings are separate.");
-    if(s.reset_notice)line(ui,3,s.reset_notice);
-    snprintf(text,sizeof text,"Current mode : %s",mode_name(s.bridge.enabled?START_BRIDGE:s.wifi));line(ui,4,text);
+    snprintf(text,sizeof text,"Current mode : %s",mode_name(s.bridge.enabled?START_BRIDGE:s.wifi));line(ui,3,text);
     snprintf(text,sizeof text,"RS232 baud : %lu  actual=%lu  pending=%lu  8N1, no flow control",
-             (unsigned long)s.baud,(unsigned long)s.actual_baud,(unsigned long)s.pending_baud);line(ui,5,text);
-    snprintf(text,sizeof text,"CPC bus : %s  request=%u  fault=%lu",s.armed?"armed":"disarmed",s.wanted,(unsigned long)s.fault);line(ui,6,text);
+             (unsigned long)s.baud,(unsigned long)s.actual_baud,(unsigned long)s.pending_baud);line(ui,4,text);
+    snprintf(text,sizeof text,"CPC bus : %s  request=%u  fault=%lu",s.armed?"armed":"disarmed",s.wanted,(unsigned long)s.fault);line(ui,5,text);
     if(s.bridge.enabled) {
         snprintf(text,sizeof text,"TCP %s  %u.%u.%u.%u:%u",s.bridge.listening?"listening on":"waiting for listener",
-                 s.ip[0],s.ip[1],s.ip[2],s.ip[3],s.bridge.port);line(ui,7,text);
+                 s.ip[0],s.ip[1],s.ip[2],s.ip[3],s.bridge.port);line(ui,6,text);
         if(s.bridge.connected)snprintf(text,sizeof text,"Peer: %u.%u.%u.%u:%u",
                 s.bridge.peer[0],s.bridge.peer[1],s.bridge.peer[2],s.bridge.peer[3],s.bridge.peer_port);
         else strcpy(text,"Peer: none");
-        line(ui,8,text);
+        line(ui,7,text);
         snprintf(text,sizeof text,"Bytes TCP to DB9: %lu   DB9 to TCP: %lu",
-                 (unsigned long)s.bridge.to_serial,(unsigned long)s.bridge.to_tcp);line(ui,16,text);
+                 (unsigned long)s.bridge.to_serial,(unsigned long)s.bridge.to_tcp);line(ui,8,text);
         snprintf(text,sizeof text,"RX dropped: %lu   UART errors: %lu   TCP errors: %lu",
                  (unsigned long)s.rx_dropped,(unsigned long)s.uart_errors,(unsigned long)s.bridge.net_errors);
-        line(ui,21,text);
-    }else line(ui,7,"I/O (fixed): &FBD0 data, &FBD1 control/status. A5=0, A10=0; A0 selects.");
-    snprintf(text,sizeof text,"Wi-Fi : %s  radio=%s  link=%d",wifi_state(&s),s.radio?"on":"off",s.link);line(ui,9,text);
+        line(ui,9,text);
+    }else {
+        line(ui,6,"I/O (fixed): &FBD0 data, &FBD1 control/status. A5=0, A10=0; A0 selects.");
+        line(ui,7,"");line(ui,8,"");line(ui,9,"");
+    }
+    snprintf(text,sizeof text,"Wi-Fi : %s  radio=%s  link=%d   IPv4: %u.%u.%u.%u",wifi_state(&s),
+             s.radio?"on":"off",s.link,s.ip[0],s.ip[1],s.ip[2],s.ip[3]);line(ui,11,text);
     safe_name(name,s.ssid);
-    snprintf(text,sizeof text,"%s : %s",s.connected?"Connected AP (SSID)":"Join target (SSID)",name[0]?name:"(none)");line(ui,10,text);
+    snprintf(text,sizeof text,"%s : %s",s.connected?"Connected AP (SSID)":"Join target (SSID)",name[0]?name:"(none)");line(ui,12,text);
     if(s.connected && s.bssid_valid) {
         char signal[20];
         if(s.rssi<0)snprintf(signal,sizeof signal,"%ld dBm",(long)s.rssi);
@@ -101,13 +127,12 @@ void sysinst_show_status(sysinst *ui) {
         snprintf(text,sizeof text,"Signal: %s   AP BSSID: %02X:%02X:%02X:%02X:%02X:%02X",signal,
                  s.bssid[0],s.bssid[1],s.bssid[2],s.bssid[3],s.bssid[4],s.bssid[5]);
     }else snprintf(text,sizeof text,"Signal / AP BSSID: unavailable");
-    line(ui,11,text);
-    snprintf(text,sizeof text,"IPv4 (DHCP): %u.%u.%u.%u%s",s.ip[0],s.ip[1],s.ip[2],s.ip[3],s.connected?"":" (no connection)");line(ui,12,text);
+    line(ui,13,text);
     snprintf(text,sizeof text,"Netmask: %u.%u.%u.%u   Gateway: %u.%u.%u.%u",s.mask[0],s.mask[1],s.mask[2],s.mask[3],
-             s.gateway[0],s.gateway[1],s.gateway[2],s.gateway[3]);line(ui,13,text);
-    snprintf(text,sizeof text,"DNS: %u.%u.%u.%u",s.dns[0],s.dns[1],s.dns[2],s.dns[3]);line(ui,14,text);
-    if(s.radio)snprintf(text,sizeof text,"Pico Wi-Fi MAC: %02X:%02X:%02X:%02X:%02X:%02X",s.mac[0],s.mac[1],s.mac[2],s.mac[3],s.mac[4],s.mac[5]);
-    else strcpy(text,"Pico Wi-Fi MAC: unavailable (radio off)");
+             s.gateway[0],s.gateway[1],s.gateway[2],s.gateway[3]);line(ui,14,text);
+    char mac[32]="unavailable (radio off)";
+    if(s.radio)snprintf(mac,sizeof mac,"%02X:%02X:%02X:%02X:%02X:%02X",s.mac[0],s.mac[1],s.mac[2],s.mac[3],s.mac[4],s.mac[5]);
+    snprintf(text,sizeof text,"DNS: %u.%u.%u.%u   Pico Wi-Fi MAC: %s",s.dns[0],s.dns[1],s.dns[2],s.dns[3],mac);
     line(ui,15,text);
     snprintf(text,sizeof text,"Saved power-on: %s, RS232 %lu baud, TCP port %u",mode_name(saved.startup_mode),
              (unsigned long)saved.serial_baud,saved.bridge_port);line(ui,17,text);
@@ -115,12 +140,22 @@ void sysinst_show_status(sysinst *ui) {
     snprintf(text,sizeof text,"Saved Wi-Fi SSID: %s",name[0]?name:"(none)");line(ui,18,text);
     snprintf(text,sizeof text,"Saved auto-connect: %s   Saved password: %s",saved.auto_join?"ON":"OFF",saved.password[0]?"[set; hidden]":"[none / open]");line(ui,19,text);
     line(ui,20,ui->dirty?"Setup has UNSAVED changes; they are not shown as saved configuration.":"");
-    line(ui,22,"B Back to setup   R Refresh now   Q Quit");line(ui,23,"Choice: ");
+    line(ui,21,s.reset_notice?s.reset_notice:"");
     wipe(&saved,sizeof saved);
+}
+void sysinst_show_status(sysinst *ui) {
+    if(!ui->active)return;
+    ui->field=STATUS;
+    title(ui,"PICOTRON/232/W " REV_D_VERSION " " REV_D_IMAGE "  |  Status (live, read-only)");
+    rule(ui,2,"Live interface");rule(ui,10,"Wi-Fi network / DHCP");rule(ui,16,"Saved startup");
+    rule(ui,22,"Controls");
+    rule(ui,24,"");
+    refresh_status(ui);
+    input_line(ui,INPUT_ROW,status_controls);
 }
 void sysinst_open(sysinst *ui,const sysinst_ops *ops) {
     wipe(ui,sizeof *ui);ui->ops=ops;ui->active=true;
-    ops->load(&ui->draft);menu(ui,"Edits are staged until S. Select a key; no Enter needed in menus.");
+    ops->load(&ui->draft);menu(ui,"Save startup settings with S. J joins the saved network immediately.");
 }
 void sysinst_close(sysinst *ui) {
     if(ui->active)write_ui(ui,"\033[0m\033[2J\033[HSetup closed. Type help for USB commands.\r\n");
@@ -129,18 +164,22 @@ void sysinst_close(sysinst *ui) {
 void sysinst_poll(sysinst *ui,uint32_t now_ms) {
     if(!ui->active || (ui->field!=MENU && ui->field!=STATUS) || (uint32_t)(now_ms-ui->refreshed)<1000)return;
     ui->refreshed=now_ms;
-    if(ui->field==STATUS)sysinst_show_status(ui);
-    else {status(ui);write_ui(ui,"\033[23;9H");}
+    if(ui->field==STATUS) {
+        refresh_status(ui);
+        cursor(ui,INPUT_ROW,TEXT_COL+sizeof status_controls-1);
+    }else {
+        status(ui);
+        cursor(ui,INPUT_ROW,TEXT_COL+sizeof "Choice: "-1);
+    }
 }
 static void prompt(sysinst *ui,unsigned field,const char *text) {
     ui->field=field;ui->used=0;ui->overflow=false;wipe(ui->input,sizeof ui->input);
     bool entry=field==SSID || field==PASSWORD || field==PORT;
-    line(ui,20,"");line(ui,22,entry?
-        "Enter keeps an unchanged field; Ctrl+C cancels; Ctrl+U clears input.":
-        "Select a key (no Enter needed). Ctrl+C cancels.");
-    line(ui,23,text);
-    /* Keep a full 63-character password on one line, including backspaces. */
-    if(entry)line(ui,24,"> ");
+    line(ui,20,field==BAUD?"1:300  2:2400  3:9600  4:19200  5:31250  6:38400  7:57600  8:115200":"");
+    line(ui,21,entry?"Leave blank to keep the value. Ctrl+C cancels. Ctrl+U clears input.":
+                    "Select a key. Ctrl+C cancels.");
+    line(ui,22,entry?text:"");
+    input_line(ui,INPUT_ROW,entry?"> ":text);
 }
 static void finish_field(sysinst *ui) {
     ui->input[ui->used]=0;
@@ -235,10 +274,15 @@ void sysinst_input(sysinst *ui,int c) {
     case '2':prompt(ui,PASSWORD,"New password (hidden, 8-63 characters): ");break;
     case '3':ui->draft.auto_join=!ui->draft.auto_join;ui->dirty=true;menu(ui,"Auto-connect changed in draft.");break;
     case '4':ui->draft.startup_mode=(ui->draft.startup_mode+1)%3;ui->dirty=true;menu(ui,"Power-on mode changed in draft.");break;
-    case '5':prompt(ui,BAUD,"Rate [1-8]: ");
-        line(ui,20,"1:300  2:2400  3:9600  4:19200  5:31250  6:38400  7:57600  8:115200");
-        write_ui(ui,"\033[23;13H");break;
+    case '5':prompt(ui,BAUD,"Rate [1-8]: ");break;
     case '6':prompt(ui,PORT,"New bridge listening port (1-65535): ");break;
+    case '7':
+        ui->draft.startup_mode=ui->draft.startup_mode==START_BRIDGE?START_RS232:START_BRIDGE;
+        ui->dirty=true;
+        menu(ui,ui->draft.startup_mode==START_BRIDGE?
+             "Press S to save. For Wi-Fi at boot, set credentials and turn [3] ON.":
+             "Boot mode set to RS232. Use [4] for PerryNet. Press S to save.");
+        break;
     case 'B': {
         sysinst_status s;ui->ops->status(&s);
         if(!s.bridge.enabled && ui->dirty) {menu(ui,"Save or reload the draft before enabling the bridge.");break;}
@@ -249,7 +293,7 @@ void sysinst_input(sysinst *ui,int c) {
     }
     case 'O':prompt(ui,OPEN_NETWORK,"Clear password for an OPEN network? Y/N: ");break;
     case 'F':prompt(ui,FORGET,"Forget saved Wi-Fi credentials on next Save? Y/N: ");break;
-    case 'D':prompt(ui,FACTORY_RESET,"Clear Wi-Fi credentials, reset all settings, discard edits and reboot? Y/N [N]: ");break;
+    case 'D':prompt(ui,FACTORY_RESET,"Clear Wi-Fi credentials and settings, discard edits and reboot? Y/N [N]: ");break;
     case 'R':ui->ops->load(&ui->draft);ui->dirty=false;menu(ui,"Reloaded saved settings; discarded draft edits.");break;
     case 'S': {
         if(!ui->dirty) {menu(ui,"No changes to save.");break;}
@@ -264,7 +308,7 @@ void sysinst_input(sysinst *ui,int c) {
         uint8_t result=ui->ops->join(&ui->draft);
         menu(ui,result==PN_OK?"Joining saved Wi-Fi; allow up to 30 seconds for association and DHCP.":
              result==PN_BAD_ARGUMENT?"No saved SSID. Set SSID and password, then Save.":
-             "Wi-Fi join failed or firmware fault active. Check USB status after quitting.");break;
+             "Wi-Fi join failed or firmware fault active. Check USB status.");break;
     }
     case 'Q':if(ui->dirty)prompt(ui,QUIT,"Discard unsaved changes and quit? Y/N: ");else sysinst_close(ui);break;
     case 12:menu(ui,"");break; /* Ctrl+L redraw */

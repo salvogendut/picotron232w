@@ -58,8 +58,10 @@ field, and an empty entry retains its previous value. Ctrl+L redraws the menu.
 | **1** | Wi-Fi SSID: 1–32 printable ASCII characters; spaces, quotes and backslashes are literal |
 | **2** | WPA2-Personal password: 8–63 printable characters, shown as `*`; an empty entry keeps the current password |
 | **3** | Toggle automatic Wi-Fi connection at Pico startup and PerryNet service reset |
-| **4** | Toggle power-on CPC transport: RS232/DB9 or Wi-Fi/PerryNet |
+| **4** | Cycle the power-on mode through RS232/DB9, Wi-Fi/PerryNet and, on bridge firmware, TCP/RS232 bridge |
 | **5** | Choose power-on DB9 baud: 300, 2400, 9600, 19200, 31250, 38400, 57600 or 115200 |
+| **6** (bridge development build) | Set the TCP listening port (1–65535, default 2323) |
+| **7** (bridge development build) | Toggle **Start bridge at boot**. ON selects the bridge. OFF selects RS232. Press **S** to save. |
 | **O** | Explicitly clear the password for an open network; confirm Y |
 | **F** | Clear SSID and password in the draft; confirm Y, then Save to persist |
 | **S** | Save the draft to Pico flash and verify it |
@@ -120,8 +122,12 @@ not echo ordinary command input; setup handles its own echo.
 
 For a first bench test, flash the [bridge bench UF2](dist/bridge-dev/picotron232w_bench.uf2).
 The [bridge CPC UF2](dist/bridge-dev/picotron232w_cpc.uf2) also supports CPC
-auto-arming outside bridge mode. Both report `1.0.0-bridge-dev.2` and keep the
+auto-arming outside bridge mode. Both report `1.0.0-bridge-dev.4` and keep the
 CPC bus disarmed while the bridge owns the DB9.
+
+The setup and Status screens use ASCII borders and ANSI cursor positioning.
+Press the character in brackets to select an action. Prompts and password
+entry appear below the actions. Live readings refresh in place.
 
 To rebuild these images, set the SDK and toolchain paths from the
 [development guide](../../DEVELOPMENT.md) and run `python3 firmware/pico-w/build.py`
@@ -146,9 +152,12 @@ from the repository root. The resulting UF2 files are in `firmware/pico-w/build/
    Disabling returns DB9 to RS232 at the bridge baud and leaves the CPC bus
    disarmed. Use the USB `arm` command to request CPC service again.
 
-**B controls the running service.** To start it after every power cycle, use
-**4** to select **TCP / RS232 bridge**, enable Wi-Fi auto-connect with **3**,
-and press **S**. To disable startup, select a CPC mode with **4** and save.
+**B controls the running service.** To start the bridge after every power cycle,
+set **[7] Start bridge at boot** to **ON**. Enter your Wi-Fi credentials, make
+sure **[3] Auto-connect Wi-Fi** is **ON**, and press **S**. **V** then shows **Saved power-on:
+TCP / RS232 bridge**. To disable bridge startup, set **7** to **OFF** and save
+for RS232 startup, or choose PerryNet with **4** and save.
+Earlier bridge builds offer the same boot setting by cycling **4**.
 A live toggle survives closing setup and unplugging the USB console while the
 board remains powered. Saved baud and port changes take effect the next time
 the bridge is enabled. To move a running listener, disable it, save the new

@@ -52,6 +52,16 @@ static void terminal(unsigned char c) {
 static unsigned visible_masks(void) {
     unsigned n=0;for(unsigned r=0;r<24;++r)for(unsigned c=0;c<80;++c)n+=screen[r][c]=='*';return n;
 }
+static void check_frame(const char *title) {
+    char heading[81]={0};
+    memcpy(heading,screen[0],80);
+    assert(strstr(heading,title));
+    for(unsigned row=1;row<24;++row) {
+        char edge=screen[row][0];
+        assert((edge=='+' || edge=='|') && screen[row][78]==edge && screen[row][79]==' ');
+    }
+    assert(screen[23][0]=='+' && screen[23][1]=='-');
+}
 static void emit(const char *text) {
     size_t n=strlen(text);assert(output_size+n<sizeof output);
     memcpy(output+output_size,text,n+1);output_size+=n;
@@ -104,6 +114,27 @@ static void check_defaults(const pn_settings *s) {
     assert(s->startup_mode==START_RS232 && s->serial_baud==115200 && s->baud==9600);
     assert(s->bridge_port==DEFAULT_BRIDGE_PORT);
 }
+static void test_bridge_boot_option(void) {
+    pn_settings saved;
+    empty_store();bridge_on=false;open_ui();
+    assert(strstr(output,"[7] Start bridge at boot OFF"));
+    key('3');key('4');assert(ui.draft.startup_mode==START_PERRYNET);
+    unsigned n=programs;
+    key('7');assert(strstr(output,"[7] Start bridge at boot ON"));
+    assert(ui.dirty && ui.draft.startup_mode==START_BRIDGE && !ui.draft.auto_join);
+    assert(!bridge_on && programs==n);
+    key('R');assert(!ui.dirty && ui.draft.startup_mode==START_RS232);
+    key('7');key('S');
+    assert(!bridge_on && pn_settings_load(&saved) && saved.startup_mode==START_BRIDGE);
+    key('V');assert(strstr(output,"Saved power-on: TCP / RS232 bridge"));
+    sysinst_close(&ui);assert(pn_store_init(false));open_ui();
+    assert(strstr(output,"[7] Start bridge at boot ON"));
+    bridge_on=true;key('7');key('S');
+    assert(bridge_on && pn_settings_load(&saved) && saved.startup_mode==START_RS232);
+    sysinst_close(&ui);assert(pn_store_init(false));open_ui();
+    assert(strstr(output,"[7] Start bridge at boot OFF"));
+    sysinst_close(&ui);bridge_on=false;
+}
 static void test_factory_reset(void) {
     pn_settings saved;
     legacy_record();load(&saved);
@@ -111,7 +142,7 @@ static void test_factory_reset(void) {
     for(unsigned i=0;i<16;++i)assert(pn_settings_save(&saved)==PN_OK);
     assert(pn_settings_save(&saved)==PN_BUSY);
 
-    open_ui();assert(strstr(output,"D Factory defaults"));
+    open_ui();assert(strstr(output,"[D] Factory defaults"));
     input("61\r");assert(ui.dirty && ui.draft.bridge_port==1);
     unsigned n=programs,e=erases;
     input("dn");input("d\r\n");input("d\003");
@@ -143,6 +174,9 @@ static void test_factory_reset(void) {
 int main(void) {
     pn_settings saved;
     empty_store();open_ui();
+    check_frame("(c) salvogendut 2026");
+    unsigned choice_col=screen_col;
+    sysinst_poll(&ui,1000);assert(screen_row==22 && screen_col==choice_col);
     assert(ui.active && !ui.dirty && ui.draft.auto_join && ui.draft.serial_baud==115200 && !ui.draft.startup_mode);
     assert(strstr(output,"&FBD0") && strstr(output,"&FBD1") && strstr(output,"LOCAL ECHO OFF"));
     key('J');assert(strstr(output,"No saved SSID"));
@@ -151,7 +185,8 @@ int main(void) {
     assert(!pn_settings_load(&saved));
     key('2');
     for(unsigned i=0;i<63;++i)sysinst_input(&ui,'x');
-    assert(visible_masks()==63);
+    assert(visible_masks()==63 && screen_row==22);
+    check_frame("sysinst setup");
     for(unsigned i=0;i<63;++i)sysinst_input(&ui,127);
     assert(visible_masks()==0 && ui.used==0);
     input("Never-show-me!\177?\r\n");
@@ -166,11 +201,15 @@ int main(void) {
     n=joins;key('J');assert(joins==n+1 && strstr(output,"Joining saved"));
     join_result=PN_CONNECT_FAILED;key('J');assert(strstr(output,"join failed"));join_result=PN_OK;
     key('V');assert(strstr(output,"Status (live, read-only)") && strstr(output,"Connected AP (SSID) : Live AP?[31m"));
+    check_frame("Status (live, read-only)");
     assert(strstr(output,"Saved Wi-Fi SSID: New AP") && strstr(output,"192.0.2.42") && strstr(output,"Signal: -42 dBm"));
     assert(strstr(output,"RS232 baud : 57600") && strstr(output,"Saved power-on: Wi-Fi / PerryNet, RS232 9600"));
     assert(!strstr(output,"Never-show") && !strstr(output,"\033[31m"));
     n=programs;key('S');assert(programs==n); /* status cannot edit or save */
-    connected=false;key('R');assert(strstr(output,"Wi-Fi : off") && strstr(output,"0.0.0.0") && !strstr(output,"Connected AP"));
+    connected=false;clear_output();sysinst_poll(&ui,2000);
+    assert(!strstr(output,"\033[2J") && !memcmp(screen[11]+2,"Join target (SSID) : (none)",27));
+    check_frame("Status (live, read-only)");
+    key('R');assert(strstr(output,"Wi-Fi : off") && strstr(output,"0.0.0.0") && !strstr(output,"Connected AP"));
     key('B');assert(ui.active && !ui.dirty);connected=true;
     key('Q');assert(!ui.active);
     for(size_t i=0;i<sizeof ui;++i)assert(((uint8_t *)&ui)[i]==0);
@@ -251,6 +290,7 @@ int main(void) {
     memset(old+118,255,8);old[116]=START_PERRYNET;pn_put16(old+126,pn_crc(old,126));
     pn_store_init(false);load(&saved);assert(saved.bridge_port==2323 && saved.startup_mode==START_PERRYNET);
     test_factory_reset();
+    test_bridge_boot_option();
     puts("Factory reset: PASS (confirmation, cancellation, full journal, credential erasure, flash failures, reboot)");
     puts("sysinst/store: PASS (staged edits, masking, cancel/disconnect wipe, ANSI input, bounds, live status, save failures, legacy migration, 256 power-loss boundaries)");
 }

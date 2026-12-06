@@ -10,7 +10,8 @@ revision. The 0.4.0 images have software tests. A USB-connected session passed W
 association/DHCP, PerryNet PING and network-time synchronization. An initial
 CPC-only run failed; the owner later reported a connection and IP on NETTEST's
 first try there. The earlier failure remains unexplained.
-Concurrent CPC/network transfers still need testing. Use MX4; the edge boot fault is open.
+The owner subsequently connected to a remote Telnet server with PICO4EWN on the
+new board. Sustained traffic remains to be measured.
 
 ## Select the byte stream
 
@@ -51,8 +52,8 @@ PICOTRON/232/W and supplies a BASIC loader/disk image, saved-network retry and
 Telnet/ANSI support. It works with 0.4.0 without a firmware update.
 
 1. Flash with the carrier disconnected from the CPC, as described in the
-   [bring-up guide](../../docs/hardware/BRINGUP-GUIDE.md). Reconnect through MX4
-   with power off. Check USB `status`: version 1.0.0, `fault=0`, `wd_boot=0`,
+   [bring-up guide](../../docs/hardware/BRINGUP-GUIDE.md). With power off, reconnect through the fitted MX4
+   header or back-mounted J1 edge socket. Check USB `status`: version 1.0.0, `fault=0`, `wd_boot=0`,
    and `armed=1` once the CPC is running.
 2. Run the existing [DIAG.BAS / DIAG.DSK](../../software/diagnostics/README.md)
    P test, and L if the DB9 loopback is fitted. The updated diagnostic selects

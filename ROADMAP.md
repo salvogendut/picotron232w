@@ -77,11 +77,12 @@ start a server or expose the CPC's BASIC prompt.
   input, disconnects, timeouts, and recovery after Wi-Fi loss or CPC reset.
 - [ ] Start with a raw TCP text interface; add proper Telnet negotiation if
   support for conventional Telnet clients is desired.
-- [ ] Test with real CPC hardware through MX4 and a network client. Existing
+- [ ] Test with real CPC hardware and an external network client. Existing
   software tests of listener support are not end-to-end server validation.
 
-The unresolved edge-connector boot fault and existing electrical/timing
-qualification work remain tracked in the hardware validation documentation.
+The owner confirmed a remote Telnet client session on the new board. The CPC-hosted
+server test above and instrumented bus and power measurements remain open.
+[Hardware validation](docs/hardware/VALIDATION.md#new-board-cpc-tests).
 
 ## Separate Pico and Pico W firmware builds — decision 2026-12-05
 

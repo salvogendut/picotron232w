@@ -33,10 +33,10 @@ the USB console and setup screens use PICOTRON/232/W. PerryNet HELLO reports
 firmware 1.0. The I/O ports and CPC reset behavior remain compatible.
 
 Historical validation records retain the original firmware numbers and
-observations. They are evidence about the hardware/software tested then, not
-new measurements. The MX4 functional successes and unresolved edge-connector
-boot failure transfer to this project's roadmap. New release checks are in
-[docs/RELEASE-1.0.md](docs/RELEASE-1.0.md).
+observations. The original board worked through MX4. The owner traced its
+edge-connector boot failure to a front-mounted J1 socket and confirmed CPC operation with J1
+on the back of the new board. See the [physical test record](docs/hardware/VALIDATION.md#new-board-cpc-tests)
+and [release checks](docs/RELEASE-1.0.md).
 
 All imported source paths and original SHA256s are recorded in
 [the import manifest](docs/history/import.json). Links to older revisions point

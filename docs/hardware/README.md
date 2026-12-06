@@ -16,14 +16,15 @@ following 0.3.0 association/DHCP and identity. A 0.4.0 USB session connected
 successfully. An initial CPC-only run failed; the owner later reported a connection
 and IP on NETTEST's first try there. The earlier failure remains unexplained. On 2026-11-29 the owner confirmed
 both CPC diagnostic P and the 256-byte DB9 loopback L passed on real hardware.
-The installed image was not captured in that report; see the validation log. **Physical CPC timing/power qualification and real network
-transfer tests remain outstanding.** The owner reports a stable disarmed MX4
-boot, but the edge connection prevents boot and remains unused pending investigation.
+The original board booted through MX4. Its front-mounted J1 prevented boot
+through the edge connection. On the new board the owner fitted J1 on the back,
+confirmed normal CPC boot and ran both Wi-Fi Telnet and DB9 serial sessions.
+Power and bus timing measurements remain open. [New board test results](VALIDATION.md#new-board-cpc-tests).
 The ESP8266 PerryNet images cannot run on Pico W.
 Earlier revisions remain in the predecessor repository. The hardware
 comparison below documents the design simplification that produced this board.
 The current firmware and terminal are PICOTRON/232/W 1.0.0 and PICO4EWEN 1.0.0;
-versioned observations above describe predecessor tests, not new release tests.
+the earlier dated tests used the predecessor hardware and firmware.
 
 - [KiCad project](../../hardware/board/PICOTRON-232-W.kicad_pro), [schematic PDF](schematic.pdf)
 - [Numbered assembly drawing](assembly-top.svg), [BOM](BOM.csv), [socket/shunt accessories](assembly-accessories.csv)

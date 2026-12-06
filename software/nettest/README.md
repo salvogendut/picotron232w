@@ -4,7 +4,7 @@ Current PICOTRON/232/W 1.0 release: rebuilt BASIC and DSK, tested against
 firmware 1.0.0 on CPC ROMs. Earlier dated hardware observations below are retained.
 
 For **PICOTRON/232/W Pico W firmware 0.4.0+**. The CPC image arms automatically;
-the bench image needs USB `arm`. Use MX4 while the edge boot fault is open.
+the bench image needs USB `arm`. Use the fitted MX4 header or back-mounted J1 edge socket.
 
 Copy [NETTEST.BAS](NETTEST.BAS) to a CPC disk, or mount/write
 [NETTEST.DSK](NETTEST.DSK), and run:

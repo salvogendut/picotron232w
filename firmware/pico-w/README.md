@@ -12,16 +12,16 @@ The development build adds a single-client raw TCP–RS232 bridge. Use
 to connect to. [Bridge setup and local build instructions](SETUP.md#wi-fi-to-rs232-bridge-development-build).
 The CPC image automatically requests bus access after the three startup flashes.
 Previous 0.1.0/0.2.0 images passed USB-powered RS232 tests; 0.2.0 passed passive
-Wi-Fi scans. The owner reports a stable MX4 boot with the disarmed 0.2.0 image,
-but the edge connection prevents boot. On 2026-11-29 the owner confirmed both
-CPC diagnostic P and the 256-byte DB9 loopback L passed on real hardware;
+Wi-Fi scans. The owner reported a stable MX4 boot with the disarmed 0.2.0 image.
+On 2026-11-29 the owner confirmed both CPC diagnostic P and the 256-byte DB9 loopback L passed on real hardware;
 [the exact installed image was not captured in that report](VALIDATION.md#owner-reported-cpc-diagnostic-pass--2026-11-29).
-**Keep the edge connection unused pending investigation.** A later USB-connected
-0.4.0 check passed Wi-Fi association/DHCP, binary PerryNet PING and network time.
+A later USB-connected 0.4.0 check passed Wi-Fi association/DHCP, binary PerryNet PING and network time.
 An initial CPC-only run failed to connect; the owner later reported a connection
 and IP on NETTEST's first try there. The earlier failure remains unexplained.
 [Observed results and limits](VALIDATION.md#040-wi-fi-observation-and-cpc-only-failure--2026-11-29).
-Simultaneous Wi-Fi/CPC traffic, bus timing and electrical qualification remain open.
+On the new board the CPC booted with J1 mounted on the back. NETTEST, DIAG and
+PICO4EWN sessions over Wi-Fi and RS232 worked. Sustained concurrent traffic,
+bus timing and power measurements remain open. [New board tests](../../docs/hardware/VALIDATION.md#new-board-cpc-tests).
 The PerryNet socket backend has software tests; original burst/file-loader modes remain unimplemented. Do not use on A/B/C,
 plain Pico or Pico 2 W: the pin mapping and WAIT polarity are board-specific.
 

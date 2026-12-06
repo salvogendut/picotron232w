@@ -21,10 +21,9 @@ baud rates are strings so 57600/115200 cannot overflow `DEFINT`.
 
 ## Firmware and connector
 
-The owner reports a stable MX4 boot with **0.2.0 bench**, but a CPC boot failure
-through the edge connector. Use MX4 for further work; investigate the edge
-connector separately with power off. A stable boot and three Pico flashes do
-not prove bus communication, particularly with bench firmware disarmed.
+Use the fitted MX4 header or back-mounted J1 edge socket. The owner reported
+that DIAG passed on the new board with J1 correctly fitted.
+[New board test record](../../docs/hardware/VALIDATION.md#new-board-cpc-tests).
 
 - **0.3.0 [picotron232w_cpc.uf2](../../firmware/pico-w/dist/picotron232w_cpc.uf2):**
   automatically requests bus access after startup. It arms when CPC clock,

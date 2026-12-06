@@ -18,10 +18,9 @@ M4 original as its base and requires neither network board.
 
 ## Run on your CPC
 
-Use PICOTRON/232/W through MX4 with the CPC firmware image. Wi-Fi
-connections need saved credentials; RS232 does not need Wi-Fi association or
-an IP address. The bench firmware needs USB `arm` first. The separate
-edge-connector boot fault remains open.
+Use the CPC firmware image and the fitted MX4 header or back-mounted J1 edge
+socket. Wi-Fi connections need saved credentials. RS232 works offline. The
+bench firmware needs USB `arm` first.
 
 Copy these three files together to your Cyboard CF card, disk or other
 CPC-readable storage:
@@ -283,7 +282,9 @@ There are 21 shipped-binary test groups and 13 ROM cases.
 The owner previously confirmed that **0.1.1 starts and connects to
 aardwolf.org on the real CPC**, with subsequent use reported as stable but slow
 on the Star Wars stream. On 2026-12-05 the owner also confirmed **0.2.0 RS232
-operation with a Sun SS20 at 9600 8N1**. Detailed ANSI/Telnet behavior,
+operation with a Sun SS20 at 9600 8N1**. On 2026-12-06 the owner used PICO4EWN
+on the new board to connect to a remote Telnet server over Wi-Fi and to a local
+Sun SPARCstation 20 over DB9 RS232. Detailed ANSI/Telnet behavior,
 disconnect/reconnect, other rates and throughput still need checking.
 These hardware results are owner-reported; the automated tests do not access
 or flash the board.

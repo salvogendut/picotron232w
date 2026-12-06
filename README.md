@@ -17,11 +17,12 @@ The assembly uses through-hole parts and the ready-made Pico module.
 The **PJ-002A power jack has plated slots**; older round-hole boards are a
 different mechanical revision. The CPC edge socket mounts on the **back**.
 
-**Current hardware status:** MX4 operation, CPC diagnostics, DB9 loopback,
-Wi-Fi sessions and a Sun SS20 serial session have owner-reported passes on the
-inherited hardware. The **edge connector prevents the CPC from booting** and
-remains under investigation; use MX4 for further tests. Version 1.0 is a project
-release, not a claim of completed electrical/timing qualification.
+The owner traced the original board’s CPC boot failure to fitting the J1 edge
+socket on the front. With J1 mounted on the back of the new board, the CPC
+boots normally. NETTEST and DIAG passed. PICO4EWN connected to a remote Telnet
+server over Wi-Fi and to a local Sun SPARCstation 20 over DB9 RS232. Earlier
+MX4 and DB9 loopback results are also recorded. Bus timing and power measurements
+remain open.
 [Evidence and outstanding checks](docs/hardware/VALIDATION.md).
 
 ## Start here

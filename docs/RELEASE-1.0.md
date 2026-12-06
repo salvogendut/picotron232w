@@ -49,9 +49,10 @@ Settings records remain compatible with predecessor 0.4.0/0.5.0. The control-31
 `REV:D` identity field is intentionally retained as a legacy wire alias; its
 firmware field is now 1.0.0. USB status/setup and program metadata use PICOTRON.
 
-This release has not been flashed or tested on the owner's physical board.
-Owner-reported MX4, DB9 and Wi-Fi successes are inherited evidence. The
-**edge-connector boot fault**, intermittent Wi-Fi joins, measured bus timing,
-power checks and sustained Fast-mode traffic remain open in the
+On 2026-12-06 the owner reported that the newly assembled board passed NETTEST
+and DIAG, and PICO4EWN connected over both Telnet and DB9 RS232. The CPC booted
+with J1 fitted on the back. The owner did not report the installed UF2 version.
+Intermittent Wi-Fi joins on earlier hardware, measured bus timing, power checks
+and sustained Fast-mode traffic remain open in the
 [hardware roadmap](hardware/VALIDATION.md) and
 [firmware validation](../firmware/pico-w/VALIDATION.md).

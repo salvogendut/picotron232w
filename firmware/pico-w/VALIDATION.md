@@ -8,6 +8,13 @@ Current version **0.5.0 experimental** adds the USB `sysinst` setup and Status
 views. It has software validation; **no board was flashed for this change**.
 Earlier physical results below apply to their recorded firmware and scope.
 
+## New board CPC tests — 2026-12-06
+
+The owner confirmed NETTEST and DIAG passed. PICO4EWN connected to a remote
+Telnet server over Wi-Fi and to a local Sun SPARCstation 20 over DB9 RS232.
+The CPC booted with J1 on the back of the new board. The exact firmware build
+was not reported. [Assembly and test record](../../docs/hardware/VALIDATION.md#new-board-cpc-tests).
+
 ## 0.5.0 sysinst setup and live status
 
 Implementation branch: `feature/rev-d-sysinst`. Both checked UF2s are published
@@ -106,7 +113,7 @@ connection failure described below; no reflash is required. Record status/identi
 DNS, TCP client/listener, UDP, UTC, persistence/reboot and concurrent CPC traffic
 with the connection established. Measure supply/current and bus timing during RF activity
 and flash saves. Neither the old P/L report nor these host tests proves those
-new operating conditions. The edge-connector boot fault remains unresolved.
+new operating conditions.
 
 ## 0.4.0 Wi-Fi observation and CPC-only failure — 2026-11-29
 
@@ -171,9 +178,8 @@ separate from the emulator cases and earlier USB-only tests.
 | L | PASS | All 256 byte values transmitted and received through the CPC register interface, UART, U3/MAX3232 and linked DB9 at 9600; no extra received data; baud restoration |
 
 This supports functional operation of the CPC-to-RS232 path in that run.
-The last reported connector setup was MX4; the edge boot fault has not been
-reported fixed. The exact installed firmware/image and identity text were not
-supplied with this report, so it is not a verified per-binary hardware result.
+The last reported connector setup at the time was MX4. The exact installed firmware/image
+and identity text were not supplied with this report, so it is not a verified per-binary hardware result.
 Initial baud, counter readings, supply configuration and measurements are not
 inferred from the pass. P also supports the older firmware without identity.
 
@@ -185,12 +191,12 @@ margins remain separate qualification work.
 
 With **0.2.0 bench** still installed, the owner reports a stable CPC boot through
 the MX4 connector, three Pico LED flashes and the carrier power light on.
-Through the edge connector the CPC refuses to boot. Treat this as a separate,
-unresolved connector/board integration fault; leave the edge connection unused
-and inspect orientation, contact mapping and continuity with all power off.
+On this board the CPC failed to boot through the edge socket. On 2026-12-06
+the owner identified that J1 had been fitted on the front and confirmed normal
+CPC boot with J1 on the back of the new board.
 Bench firmware starts disarmed, so these observations do not establish an
 active CPC register transaction or implicate normal bus-service firmware.
-The exact cause is unknown. Diode installation, supply configuration, rails and
+Diode installation, supply configuration, rails and
 current were not reported in this observation and are not marked as verified.
 
 ## 0.3.0 changes and software-only evidence
@@ -350,7 +356,7 @@ for the next session. It separates off-CPC power checks and the first disarmed
 CPC power-on from controlled arming/timing measurements and subsequent BASIC
 tests. The owner-reported P/L passes now establish functional CPC register and
 DB9 loopback operation in the tested run. Instrumented timing/power qualification
-remains pending. Investigate the edge boot failure before using that connector again.
+remains pending.
 
 1. Disconnected carrier: measure current/rails and UART/RS232 idle levels;
    check startup and sustained operation with independently clocked equipment.

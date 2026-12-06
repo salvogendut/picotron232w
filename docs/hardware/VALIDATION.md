@@ -2,7 +2,26 @@
 
 Current release: **PICOTRON/232/W 1.0 / firmware 1.0.0**. See the
 [new release checks](../RELEASE-1.0.md). Dated records below retain
-the predecessor revision/version under which they were observed.
+the board and firmware details available for each observation.
+
+## New board CPC tests
+
+On 2026-12-06 the owner identified why the original board prevented CPC boot
+through the edge connection. J1 had been soldered on the front of the PCB. On
+the newly assembled board, J1 was fitted on the back, opposite the Pico, and
+the CPC booted normally with the board connected. [Back assembly drawing](assembly-back.svg).
+
+| Test | Owner-reported result on the new board |
+| --- | --- |
+| NETTEST and DIAG | Both passed on the CPC. |
+| PICO4EWN, Wi-Fi | Connected to a remote Telnet server. |
+| PICO4EWN, DB9 RS232 | Connected to a local Sun SPARCstation 20. |
+
+The report did not include the firmware build, DIAG subtests or serial baud.
+The standalone TCP-to-RS232 bridge and instrumented power and bus timing tests
+remain separate validation items.
+
+## Earlier design and bench checks
 
 Date: 2026-11-04. KiCad **10.0.6**, Freerouting **2.5.0**, Gerbonara **1.6.3**.
 This record describes checks of a routed prototype, not a manufactured or
@@ -26,8 +45,8 @@ Hardware files and fabrication packages were not changed by the firmware additio
 **2026-11-28 CPC observation / 0.3.0 firmware:** the owner confirms the installed
 image is still **0.2.0 bench**. The CPC boots stably through MX4, with three Pico
 flashes and the carrier power LED lit; through the edge connector it refuses to
-boot. The edge fault is unresolved: leave that connection unused and inspect
-orientation/contact mapping/continuity with all supplies disconnected. No active
+boot. The owner later identified the [front-mounted J1 socket](#new-board-cpc-tests).
+No active
 CPC register test, rail/current measurement or diode-fitment confirmation was
 reported. Bench firmware starts disarmed, so a stable boot is not bus validation.
 
@@ -43,8 +62,7 @@ Builds/software tests are separate from the earlier powered 0.2.0 tests;
 passed on real hardware. This supports functional CPC register access and the
 UART/RS232 transmit/receive path in that run. The exact firmware identity and
 measurements were not supplied; [test scope and provenance](../../firmware/pico-w/VALIDATION.md#owner-reported-cpc-diagnostic-pass--2026-11-29)
-are recorded separately. The edge boot fault remains open; Wi-Fi and electrical
-qualification have not been inferred from these passes.
+are recorded separately.
 
 **2026-11-26 J5 mechanical update:** the owner identified the available jack
 as **PJ-002A**. D's schematic, local libraries, BOM and PCB now use that part:
@@ -223,7 +241,9 @@ boards; changing the CAD files does not change the assembled board.
   before fitting the board to the CPC. Keep **`picotron232w_bench.uf2`**, fit **JP3**
   for CPC power, and initially leave USB and external power disconnected.
 - [x] Owner reports normal CPC boot through **MX4**, three Pico flashes and
-  carrier power LED on (2026-11-28, 0.2.0 bench). **Edge connection fails boot.**
+  carrier power LED on (2026-11-28, 0.2.0 bench).
+- [x] Owner confirmed normal CPC boot with back-mounted J1 on the new board
+  (2026-12-06). The original board had J1 on the front.
 - [ ] Measure rail stability and check that no component heats rapidly. A blank screen, unstable
   operation or rapid heating means switch off and investigate before retrying.
 - [x] Record the MX4 observation as a **disarmed boot observation only**. It does not establish
@@ -253,13 +273,13 @@ boards; changing the CAD files does not change the assembled board.
   and reconnect behavior, followed by concurrent CPC/radio tests with counters
   and rail/current measurements. Run the new NETTEST BASIC probe, then DNS,
   TCP client/listener, UDP, NTP and mode-switch/reset tests on 0.4.0. Record
-  exact firmware identity and counters; these network features have software tests only.
+  exact firmware identity and counters for those tests.
 
 Record dates, setup, measurements, captures and failures here and in the
 [firmware validation record](../../firmware/pico-w/VALIDATION.md) as each
-stage is actually completed. The boot-observation, P/L and initial external
-serial-peer boxes are complete;
-measurements, extended traffic tests, Wi-Fi connection tests and the edge fault remain open.
+stage is completed. Physical results now include MX4 and edge-connector boot,
+P/L, and the [new board’s Wi-Fi and RS232 sessions](#new-board-cpc-tests).
+Measurements and extended traffic tests remain open.
 
 ## 0.4.0 network firmware milestone — 2026-11-29
 

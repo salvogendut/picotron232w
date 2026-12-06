@@ -1,9 +1,11 @@
 # PICOTRON/232/W firmware and diagnostic guide
 
 For the **RP2040 Pico W or Pico WH on PICOTRON/232/W**, firmware **1.0.0**.
-Use the **MX4 connector** for further testing: the owner reports a stable boot
-through MX4 with 0.2.0 bench firmware, but the edge connection prevents the CPC
-from booting. Leave the edge connection unused pending investigation.
+Use the host connector fitted to your board. **J1, the CPC edge socket, mounts
+on the back, opposite the Pico.** J4, the MX4 header, mounts on the front.
+The original board had J1 on the front and prevented CPC boot. The owner
+confirmed normal boot on the new board with J1 correctly fitted.
+[Back assembly drawing](assembly-back.svg).
 
 ## Open the USB console
 
@@ -258,9 +260,10 @@ on the real CPC**, including the 256-byte DB9 loopback. The exact installed
 firmware identity was not included in that report.
 A later 0.4.0 USB inspection confirmed Wi-Fi association/DHCP, PerryNet PING
 and synchronized network time. An initial CPC-only run failed; the owner then
-reported a connection and IP on NETTEST's first try there. **The earlier failure's
-cause, concurrent CPC/Wi-Fi data transfers and electrical measurements remain
-open.** The edge boot failure remains unresolved.
+reported a connection and IP on NETTEST's first try there. The cause of that
+intermittent failure remains open. On the new board NETTEST and DIAG passed,
+and PICO4EWN connected to a remote Telnet server over Wi-Fi and a local
+SPARCstation 20 over RS232. Electrical measurements remain open.
 See the [validation log](../../firmware/pico-w/VALIDATION.md).
 
 Further details: [firmware reference](../../firmware/pico-w/README.md)

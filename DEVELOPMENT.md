@@ -70,7 +70,7 @@ The inherited schematic/layout generators are also ported under `scripts`.
 Back up the edited native design before intentionally rebuilding it. Existing
 copper is not regenerated just to change branding or documentation.
 
-Version 1.0 retains the reported edge-connector boot fault and outstanding
-power/timing checks. ERC/DRC and software tests do not establish physical
-qualification. Record new board observations in the hardware and firmware
-validation logs, with the exact installed firmware identity.
+The owner confirmed CPC operation with the J1 edge socket fitted on the back.
+Power and bus timing measurements remain open. Record further board tests and
+the installed firmware identity in the [hardware validation log](docs/hardware/VALIDATION.md)
+and [firmware validation log](firmware/pico-w/VALIDATION.md).

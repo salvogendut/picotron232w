@@ -152,15 +152,15 @@ in SRAM, baud transitions nonblocking, and the core-0 timeout monitor/watchdog
 remain active. Association failures/timeouts tear down radio resources.
 
 0.1.0/0.2.0 passed USB serial loopback and 0.2.0 passed three passive scans.
-On 2026-11-28 the owner reports a stable MX4 boot with **0.2.0 bench**, but an
-edge-connector boot failure. That fault remains unresolved; the edge connection
-should remain unused pending inspection. Those boot observations alone did not
-prove active bus traffic. On 2026-11-29 the owner explicitly confirmed real CPC
-P and L passes, exercising register/baud control and 256-byte DB9 loopback;
+On 2026-11-28 the owner reported a stable MX4 boot with **0.2.0 bench**. The
+original board's front-mounted J1 prevented CPC boot via the edge connection.
+On 2026-11-29 the owner confirmed CPC P and L passes, exercising register/baud control and 256-byte DB9 loopback;
 the exact installed image was not supplied. A later 0.4.0 USB inspection
 confirmed association/DHCP, PerryNet PING and synchronized network time. The
 subsequent CPC-only run failed in a different location. The owner later reported
 a connection and IP on NETTEST's first try there; the earlier failure's cause is unknown.
-Concurrent CPC/radio traffic and power/timing margins remain unqualified.
+On the new board the owner confirmed normal boot with J1 on the back and
+completed a remote Telnet session. Sustained CPC/radio traffic
+and power/timing margins remain unqualified.
 See the [validation record](pico-w/VALIDATION.md). The general contract
 above remains the target for a complete networking-capable adapter.

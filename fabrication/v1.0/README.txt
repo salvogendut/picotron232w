@@ -22,6 +22,6 @@ J1 edge socket mounts on the back of the PCB; fit either J1 or J4.
 
 Project reference: https://github.com/salvogendut/picotron232w
 See the repository assembly drawings, BOM, validation and licensing records.
-ERC/DRC and drill comparison pass. This does not certify physical mating,
-power or bus timing. The inherited edge-connector boot fault remains open;
-MX4 is the path with reported functional tests.
+ERC/DRC and drill comparison pass. The original board had J1 on the front
+and prevented the CPC from booting. The owner confirmed normal CPC boot on
+the new board with J1 on the back. Power and bus timing measurements remain open.

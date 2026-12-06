@@ -1,8 +1,8 @@
 {
   "scope": "CPC BASIC ROM execution with production protocol; optional PerryNet callback harness, no RP2040/PIO/electrical simulation",
   "emulator_commit": "4f8453f7566d0d7dfec46f1974dabbf3dd6f4ab9",
-  "basic_sha256": "fbfce60f14212647b12681e8f7ba7e67ce326729da2754adfeeeed4bbfe9241c",
-  "disk_sha256": "402cc10422c422b6160f852088c8b2cfbc1701cdec23e859412956d383fa1974",
+  "basic_sha256": "df642c7a2d3d4392052f02ce6321bbd4c88a68ec5339c94449a209c6e8236828",
+  "disk_sha256": "c8d8257efeb1c07aa76f1b3f0bdb23bdb587e74e83e130ac5958320f43492812",
   "cases": [
     {
       "model": 464,
@@ -42,6 +42,21 @@
     {
       "model": 6128,
       "scenario": "network-timeout",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "network-silent-ping",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "network-lost-escape",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "scenario": "network-partial-ping",
       "result": "PASS"
     }
   ]

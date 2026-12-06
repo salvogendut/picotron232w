@@ -92,17 +92,44 @@ def case(emulator, binary, folder, model, scenario, baud=115200):
         wait('Ready')
         # Load headerless ASCII, save native tokens, discard and reload tokens.
         if scenario.startswith('network'):
-            send('LOAD"NETTEST.BAS"'); wait('Ready')
+            if scenario=='network':
+                send('RUN"NETTEST.BAS"')
+                wait('PASS: PerryNet HELLO + binary PING + CRC.')
+                wait('RS232 selected.'); wait('Ready')
+                # First shift crosses &8000. Also check the standard CCITT-FALSE vector.
+                send('HI=64:LO=0:V=0:GOSUB 3000:PRINT HEX$(HI,2);HEX$(LO,2)')
+                wait('48C4'); wait('Ready')
+                send('HI=255:LO=255:FOR J=1 TO 9:V=ASC(MID$("123456789",J,1)):GOSUB 3000:NEXT:PRINT HEX$(HI,2);HEX$(LO,2)')
+                wait('29B1'); wait('Ready')
+            else:
+                send('LOAD"NETTEST.BAS"'); wait('Ready')
             send('SAVE"TOKEN.BAS"'); wait('Ready')
             send('NEW'); wait('Ready')
+            token_start = cursor
             send('RUN"TOKEN.BAS"')
             if scenario in ('network-saved', 'network-retry', 'network-failed', 'network-timeout'):
                 wait('Y/N?', 90); send('n' if scenario=='network-saved' else 'y')
             wait('RS232 selected.', 90); wait('Ready')
-            output=transcript.decode('latin1')
-            assert re.search(''.join(re.escape(c)+'+' for c in 'PASS: PerryNet HELLO + binary PING + CRC.'), output), output
+            output=transcript[token_start:].decode('latin1')
             def matches(text):
                 return re.search(''.join(re.escape(c)+'+' for c in text),output) is not None
+            assert matches('Plain PING'),output
+            passed = matches('PASS: PerryNet HELLO + binary PING + CRC.')
+            if scenario=='network-partial-ping':
+                assert matches('ACK timeout: op=&70 seq= 2') and not passed,output
+                assert matches('RX wire bytes: 12  Partial frame bytes: 11  Ignored frames: 0'),output
+                assert matches('RX hex: 01 80 02 00 0E 00 00 50 65 72 72'),output
+                return {'model':model,'scenario':scenario,'result':'PASS'}
+            assert matches('Binary PING (00 C0 DB FF)'),output
+            if scenario in ('network-silent-ping','network-lost-escape'):
+                assert matches('ACK timeout: op=&70 seq= 3') and not passed,output
+                assert matches('RX hex: (none)'),output
+                if scenario=='network-silent-ping':
+                    assert matches('RX wire bytes: 0  Partial frame bytes: 0  Ignored frames: 0'),output
+                else:
+                    assert matches('Ignored frames: 1') and matches('Last ignored op=&80 seq= 0'),output
+                return {'model':model,'scenario':scenario,'result':'PASS'}
+            assert passed,output
             if scenario=='network': assert matches('No loaded SSID'),output
             else: assert matches('Loaded SSID: test-ap'),output
             if scenario=='network-retry':
@@ -182,7 +209,8 @@ def main():
                                          'wrong-reply', 'rx-timeout', 'mismatch', 'extra', 'restore-failure')]]
         if args.network:
             cases=[(model, 'network', 115200) for model in (464,664,6128)]
-            cases += [(6128, s, 115200) for s in ('network-saved','network-retry','network-failed','network-connected','network-timeout')]
+            cases += [(6128, s, 115200) for s in ('network-saved','network-retry','network-failed','network-connected','network-timeout',
+                                                  'network-silent-ping','network-lost-escape','network-partial-ping')]
         def run_one(item):
             i, (model, scenario, baud) = item
             try: result = case(emulator, binary, folder/str(i), model, scenario, baud)

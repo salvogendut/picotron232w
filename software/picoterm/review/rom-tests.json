@@ -1,0 +1,81 @@
+{
+  "scope": "CPC ROMs and the shipped DSK; production register and PerryNet framing code with a scripted network and serial peer; no PIO timing, RF or electrical validation",
+  "disk_sha256": "4a6e00618fdb568c1c0621fe4ed4c44209d90a2f705b387c68b69cb6ad16ed19",
+  "cases": [
+    {
+      "model": 464,
+      "case": "menu",
+      "result": "PASS"
+    },
+    {
+      "model": 664,
+      "case": "menu",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "menu",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "telnet",
+      "result": "PASS"
+    },
+    {
+      "model": 464,
+      "case": "telnet",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "ansi",
+      "result": "PASS"
+    },
+    {
+      "model": 664,
+      "case": "ansi",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "connect-fail",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "absent",
+      "result": "PASS"
+    },
+    {
+      "model": 464,
+      "case": "serial",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "serial",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "serial-mute",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "config",
+      "result": "PASS"
+    },
+    {
+      "model": 464,
+      "case": "config",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "serial-flow",
+      "result": "PASS"
+    }
+  ]
+}

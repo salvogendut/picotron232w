@@ -105,7 +105,11 @@ def main():
         data.decode('ascii')
         assert data.endswith(b'\x1a') and b'\n' not in data.replace(b'\r\n', b''), p
         assert len(p.stem) <= 8 and len(p.suffix) <= 4, p
-    for rel in ('firmware/pico-w', 'software/pico4ewenterm', 'fabrication/v1.0'):
+    for p in (ROOT / 'software').rglob('*.CFG'):
+        data = p.read_bytes()
+        data.decode('ascii')
+        assert data.endswith(b'\x1a') and b'\n' not in data.replace(b'\r\n', b''), p
+    for rel in ('firmware/pico-w', 'software/pico4ewenterm', 'software/picoterm', 'fabrication/v1.0'):
         folder = ROOT / rel
         manifest(folder, folder / 'SHA256SUMS', args.write)
     review = ROOT / 'docs/hardware/review/SHA256SUMS'

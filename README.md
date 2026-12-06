@@ -38,7 +38,7 @@ remain open.
 | Configure Wi-Fi and startup settings | [USB sysinst setup and live Status](firmware/pico-w/SETUP.md) |
 | Reach a DB9 device over Wi-Fi | [Development firmware and TCP bridge setup](firmware/pico-w/SETUP.md#wi-fi-to-rs232-bridge-development-build) |
 | Test from CPC BASIC | [DIAG.BAS / disk](software/diagnostics/README.md), [NETTEST.BAS / disk](software/nettest/README.md) |
-| Use a terminal on the CPC | [PICO4EWEN](software/pico4ewenterm/README.md): Wi-Fi/Telnet or onboard RS232 |
+| Use a terminal on the CPC | [PICOTERM](software/picoterm/README.md): 80-column ANSI/ASCII over Wi-Fi/Telnet or RS232; [PICO4EWEN](software/pico4ewenterm/README.md): Ewenterm port |
 | Build and verify | [Development guide](DEVELOPMENT.md), [firmware reference](firmware/pico-w/README.md) |
 
 ## USB setup and status

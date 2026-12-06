@@ -1,0 +1,67 @@
+{
+  "payload": "400 lines of 80 characters + CR LF (32400 bytes), scrolling the whole screen",
+  "disk_sha256": "4a6e00618fdb568c1c0621fe4ed4c44209d90a2f705b387c68b69cb6ad16ed19",
+  "results": [
+    {
+      "client": "PICOTERM 1.0",
+      "link": "Wi-Fi TCP",
+      "profile": "turbo",
+      "bytes": 32400,
+      "emulated_ms": 4620,
+      "bytes_per_second": 7013
+    },
+    {
+      "client": "PICOTERM 1.0",
+      "link": "Wi-Fi TCP",
+      "profile": "fast",
+      "bytes": 32400,
+      "emulated_ms": 6180,
+      "bytes_per_second": 5243
+    },
+    {
+      "client": "PICOTERM 1.0",
+      "link": "Wi-Fi TCP",
+      "profile": "safe",
+      "bytes": 32400,
+      "emulated_ms": 21980,
+      "bytes_per_second": 1474
+    },
+    {
+      "client": "PICO4EWEN 1.0.0",
+      "link": "Wi-Fi TCP",
+      "profile": "Safe",
+      "bytes": 32400,
+      "emulated_ms": 53960,
+      "bytes_per_second": 600
+    },
+    {
+      "client": "PICO4EWEN 1.0.0",
+      "link": "Wi-Fi TCP",
+      "profile": "Fast",
+      "bytes": 32400,
+      "emulated_ms": 38880,
+      "bytes_per_second": 833
+    },
+    {
+      "client": "PICOTERM 1.0",
+      "link": "RS232 115200 baud",
+      "profile": "auto (fast)",
+      "flow_control": "XON/XOFF",
+      "bytes": 32400,
+      "bytes_dropped": 0,
+      "emulated_ms": 5900,
+      "bytes_per_second": 5492
+    },
+    {
+      "client": "PICOTERM 1.0",
+      "link": "RS232 115200 baud",
+      "profile": "auto (fast)",
+      "flow_control": "none",
+      "bytes": 32400,
+      "bytes_dropped": 12353,
+      "emulated_ms": 3560,
+      "bytes_per_second": 5631
+    }
+  ],
+  "scope": "CPC 6128 ROMs in the 1984 emulator with its memory contention and interrupts, the production PerryNet framing code and a scripted peer. TCP: emulated time from the first to the last TCP_RECV that returned data. RS232: from the first byte on the line until the CPC has taken every byte from the board. The emulated board never misses a bus cycle, so the fast and turbo figures are upper bounds until measured on hardware."
+}

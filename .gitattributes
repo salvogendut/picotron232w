@@ -16,3 +16,7 @@ firmware/pico-w/licenses/*.txt -text whitespace=-blank-at-eol,-blank-at-eof,-spa
 software/pico4ewenterm/dist/*.BAS -text whitespace=cr-at-eol
 software/pico4ewenterm/dist/*.BIN -text
 software/pico4ewenterm/dist/*.DSK -text
+software/picoterm/dist/*.BAS -text whitespace=cr-at-eol
+software/picoterm/dist/*.CFG -text whitespace=cr-at-eol
+software/picoterm/dist/*.BIN -text
+software/picoterm/dist/*.DSK -text

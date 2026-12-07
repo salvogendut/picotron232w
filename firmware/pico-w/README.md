@@ -1,6 +1,7 @@
 # PICOTRON/232/W Pico W bring-up firmware — 1.0.0 experimental
 
-Flashable **RP2040 Pico W / Pico WH** firmware for PICOTRON/232/W 1.0.
+PICOTRON/232/W 1.0 firmware for the **RP2040 Pico W / Pico WH** and the
+[RS232-only Pico / Pico H](#plain-pico-rs232).
 Implements the ordinary USIfAC byte registers, DB9 RS232 and a USB diagnostic
 console. **1.0.0 is the first PICOTRON release**, carrying forward the predecessor
 0.5.0 `sysinst` setup, live Status view, saved startup preferences and
@@ -22,13 +23,11 @@ and IP on NETTEST's first try there. The earlier failure remains unexplained.
 On the new board the CPC booted with J1 mounted on the back. NETTEST, DIAG and
 PICO4EWN sessions over Wi-Fi and RS232 worked. Sustained concurrent traffic,
 bus timing and power measurements remain open. [New board tests](../../docs/hardware/VALIDATION.md#new-board-cpc-tests).
-The PerryNet socket backend has software tests; original burst/file-loader modes remain unimplemented. Do not use on A/B/C,
-plain Pico or Pico 2 W: the pin mapping and WAIT polarity are board-specific.
+The PerryNet socket backend has software tests; original burst/file-loader modes remain unimplemented. The carrier pin mapping and WAIT polarity are specific to this design. All images target RP2040.
 
 ## Which file to flash
 
-For a single procedure covering flashing, Minicom access, CPC diagnostics and
-Wi-Fi, use the [PICOTRON/232/W guide](../../docs/hardware/BRINGUP-GUIDE.md).
+For flashing, Minicom access, CPC diagnostics and Wi-Fi on a **Pico W / WH**, use the [PICOTRON/232/W guide](../../docs/hardware/BRINGUP-GUIDE.md).
 
 | Image | Startup behavior |
 | --- | --- |
@@ -63,6 +62,32 @@ GP1 as an output to imitate an LED test.
    `/OE=1`, `/WAIT_EN=1`. The CPC image has `requested=1`, the bench image 0. With no CPC,
    clock/reset/status input values are not a host test. Check rails/current,
    UART idle levels and absence of overheating before further testing.
+
+## Plain Pico RS232
+
+For an **RP2040 Raspberry Pi Pico or Pico H** in the PICOTRON carrier, use the
+[CPC image](dist/pico-rs232/picotron232_pico_cpc.uf2) for normal operation or the
+[bench image](dist/pico-rs232/picotron232_pico_bench.uf2) for a disarmed startup.
+
+1. Disconnect the carrier from the CPC and external power. Hold BOOTSEL while
+   connecting the Pico to USB, then copy the chosen UF2 to **RPI-RP2**.
+2. The green GP25 LED flashes three times. In Minicom, `status` identifies
+   `1.0.0-rs232.1 cpc` or `1.0.0-rs232.1 bench`. The CPC image requests bus
+   access when the CPC clock and reset permit. The bench image requires USB `arm`.
+3. DB9 starts at **115200 baud, 8N1** on a fresh module. In `sysinst`, press
+   **5** to choose a power-on baud rate, **S** to save, and **V** for live
+   status. **D** restores the serial default after confirmation. The plain Pico
+   always starts in RS232 mode and preserves any stored Pico W network profile.
+4. With power off, connect the carrier to the CPC. Run **DIAG**, then **P** to
+   check identity and baud control at `&FBD0` / `&FBD1`. For a terminal,
+   run **PICO4EWN**, press **T**, and select the baud for the serial peer.
+   [DIAG and optional DB9 loopback](../../software/diagnostics/README.md).
+
+The firmware answers local PerryNet HELLO, PING and offline status so existing
+CPC terminals can discover the board. HELLO reports zero network capabilities,
+channels and listeners. Network requests return `PN_UNSUPPORTED`. Select
+control 32 for the raw DB9 stream. USB console commands and CPC baud controls
+use the same serial path as the Pico W.
 
 ## USB console and DB9 bench test
 

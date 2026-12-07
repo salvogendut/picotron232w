@@ -5,6 +5,7 @@
 #include "lwip/dns.h"
 #include "lwip/ip4_addr.h"
 #include "wifi_diag.h"
+#include "wipe.h"
 
 #define MAX_APS 64
 typedef struct {
@@ -26,8 +27,7 @@ static bool quiet;
 void wifi_diag_quiet(bool value) { quiet=value; }
 
 void wifi_diag_erase(void *buffer, unsigned size) {
-    volatile unsigned char *p = buffer;
-    while (size--) *p++ = 0;
+    wipe_bytes(buffer, size);
 }
 
 __attribute__((weak)) void wifi_network_closing(void) { }

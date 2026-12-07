@@ -1,6 +1,7 @@
 # PICOTRON/232/W firmware and diagnostic guide
 
-For the **RP2040 Pico W or Pico WH on PICOTRON/232/W**, firmware **1.0.0**.
+For the **RP2040 Pico or Pico W** on the PICOTRON/232/W carrier. The plain Pico
+uses the RS232-only image. Wi-Fi instructions apply to the W/WH module.
 Use the host connector fitted to your board. **J1, the CPC edge socket, mounts
 on the back, opposite the Pico.** J4, the MX4 header, mounts on the front.
 The original board had J1 on the front and prevented CPC boot. The owner
@@ -64,23 +65,24 @@ ANSI terminal with **local echo OFF** before entering a password. See the
 
 ## Flash the firmware
 
-Use **[picotron232w_cpc.uf2](../../firmware/pico-w/dist/picotron232w_cpc.uf2)**:
+Choose the CPC firmware for the module fitted to the carrier.
 
-```text
-firmware/pico-w/dist/picotron232w_cpc.uf2
-```
+| RP2040 module | CPC firmware |
+| --- | --- |
+| Pico / Pico H | [picotron232_pico_cpc.uf2](../../firmware/pico-w/dist/pico-rs232/picotron232_pico_cpc.uf2) |
+| Pico W / Pico WH | [picotron232w_cpc.uf2](../../firmware/pico-w/dist/picotron232w_cpc.uf2) |
 
 1. Turn off the CPC and disconnect the carrier from the CPC, external power
    and USB. Flash with the carrier off the CPC bus.
 2. Hold **BOOTSEL** while connecting the Pico's USB cable to the PC. Release
    it when the **RPI-RP2** drive appears.
-3. Copy `picotron232w_cpc.uf2` onto that drive. The Pico reboots and its onboard LED
+3. Copy the matching UF2 onto that drive. The Pico reboots and its onboard LED
    flashes **three times**, then goes off.
-4. Reopen Minicom and send `status`. It should identify **`PICOTRON/232/W 1.0.0 cpc`**.
+4. Reopen Minicom and send `status`. Expect **`1.0.0-rs232.1 cpc`** on a plain Pico and **`1.0.0 cpc`** on a Pico W with the release image.
 
 The CPC image requests bus access automatically after the flashes. It arms
 when the CPC clock is present, reset released and I/O idle. The
-[bench image](../../firmware/pico-w/dist/picotron232w_bench.uf2) starts disarmed
+bench image for either module starts disarmed
 and requires USB `arm` after each power cycle.
 
 | Setup | Expected status |
@@ -122,10 +124,10 @@ It loads under Locomotive BASIC 1.0 and 1.1.
 | **S** | Read raw status; this alone cannot establish presence. |
 | **Q** | Quit. |
 
-Start with **P**. The new CPC firmware reports:
+Start with **P**. The plain Pico CPC image identifies itself as
 
 ```text
-REV:D;FW:0.3.0;IMAGE:cpc;DATA:FBD0;CTRL:FBD1
+REV:D;FW:1.0.0-rs232.1;IMAGE:cpc;DATA:FBD0;CTRL:FBD1
 ```
 
 A successful probe ends with:

@@ -5,9 +5,14 @@ automatic connection, the power-on RS232/Wi-Fi selection and the power-on
 DB9 baud. **V opens a live Status view**, showing the connected AP and IP
 alongside the current and saved configuration. No PC helper is required.
 
+On a **plain RP2040 Pico / Pico H**, `sysinst` configures the DB9 startup baud.
+**5** selects the rate, **S** saves, **V** shows live serial and CPC bus status,
+and **D** resets the serial settings with confirmation. Wi-Fi and bridge
+controls are available on the W/WH firmware. [Plain Pico downloads and flashing](README.md#plain-pico-rs232).
+
 ## Open setup
 
-Flash [picotron232w_cpc.uf2](dist/picotron232w_cpc.uf2) for the CPC, or
+For a Pico W, flash [picotron232w_cpc.uf2](dist/picotron232w_cpc.uf2) for the CPC, or
 [picotron232w_bench.uf2](dist/picotron232w_bench.uf2) for a disarmed bench setup, following
 the [flashing guide](../../docs/hardware/BRINGUP-GUIDE.md#flash-the-firmware).
 Both images contain the same setup UI. Existing 0.4.0 Wi-Fi settings survive

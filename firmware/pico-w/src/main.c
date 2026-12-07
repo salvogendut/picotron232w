@@ -1,4 +1,4 @@
-/* Experimental PICOTRON/232/W bring-up, RP2040 Pico W/WH only. See README. */
+/* Experimental PICOTRON/232/W bring-up, RP2040 Pico and Pico W. See README. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -6,7 +6,12 @@
 #include "pico/stdio_usb.h"
 #include "pico/multicore.h"
 #include "pico/bootrom.h"
+#include "version.h"
+#include "wipe.h"
+#if !PICOTRON_RS232_ONLY
 #include "pico/cyw43_arch.h"
+#include "wifi_diag.h"
+#endif
 #include "hardware/clocks.h"
 #include "hardware/irq.h"
 #include "hardware/pio.h"
@@ -17,8 +22,6 @@
 #include "pins.h"
 #include "protocol.h"
 #include "safety.h"
-#include "wifi_diag.h"
-#include "version.h"
 #include "perrynet.h"
 #include "pn_store.h"
 #include "sysinst.h"
@@ -36,8 +39,10 @@ static bool led_ok, watchdog_boot;
 #define FACTORY_RESET_MAGIC 0x50444652u
 static const char *factory_reset_notice;
 static uint32_t initial_actual_baud,initial_baud;
+#if !PICOTRON_RS232_ONLY
 static bool initial_wifi;
 static bool bridge_retry_paused;
+#endif
 static sysinst setup_ui;
 /* Atomically published on UART changes, not on every bus-service iteration. */
 static uint32_t live_baud,live_actual_baud,live_pending_baud;
@@ -229,6 +234,7 @@ static void service_route(void) {
 }
 /* The bus worker owns the UART in all modes. Core 0 waits for acknowledge
    before touching the rings and never reads the UART registers. */
+#if !PICOTRON_RS232_ONLY
 static void switch_bridge_uart(uint32_t request, enum serial_owner previous) {
     enum serial_owner owner = serial_owner_of(request);
     if (armed) stop_bus();
@@ -266,13 +272,19 @@ static void service_bridge_uart(bool connected) {
     if (!(uart_get_hw(uart0)->fr & UART_UARTFR_BUSY_BITS))
         bridge_store(&bridge_uart.drained_tail, bridge_load(&bridge_uart.to_uart.tail));
 }
+#endif
 static void service_console(void) {
     if (!mailbox.pending || transactions[0].phase || transactions[1].phase) return;
     __dmb();
     const char *line = mailbox.line;
     char *out = mailbox.result;
     size_t cap = sizeof mailbox.result;
+#if PICOTRON_RS232_ONLY
+    const char *stream = serial.wifi ? "local discovery" : "rs232";
+#else
     bool bridging = serial_owner_of(bridge_load(&bridge_uart.acknowledge)) != SERIAL_CPC;
+    const char *stream = bridging ? "tcp/rs232" : serial.wifi ? "wifi/perrynet" : "rs232";
+#endif
     if (!strcmp(line, "status")) {
         snprintf(out, cap,
             "PICOTRON/232/W " REV_D_VERSION " %s; ready=%u armed=%u requested=%u fault=%lu wd_boot=%u led=%u\r\n"
@@ -281,7 +293,7 @@ static void service_console(void) {
             "GPIO=%08lx (/RESET=%u /IORQ=%u READY=%u /WAIT_EN=%u /OE=%u)",
             REV_D_AUTOSTART ? "cpc" : "bench", worker_ready, armed, wanted,
             (unsigned long)fault, watchdog_boot, led_ok,
-            bridging ? "tcp/rs232" : serial.wifi ? "wifi/perrynet" : "rs232", (unsigned long)serial.baud, (unsigned long)serial.actual_baud,
+            stream, (unsigned long)serial.baud, (unsigned long)serial.actual_baud,
             (unsigned long)serial.pending_baud, (unsigned)queue_count(&serial.rx),
             (unsigned)queue_count(&serial.tx), (unsigned long)cycles[0], (unsigned long)cycles[1],
             (unsigned long)aborted, (unsigned long)resets,
@@ -290,12 +302,16 @@ static void service_console(void) {
             (unsigned long)serial.unsupported, (unsigned long)gpio_get_all(),
             gpio_get(PIN_RESET), gpio_get(PIN_IORQ), gpio_get(PIN_READY),
             gpio_get(PIN_WAIT), gpio_get(PIN_DISABLE));
+#if !PICOTRON_RS232_ONLY
     } else if (bridging) {
         snprintf(out, cap, "%s", !strcmp(line,"mode") ? "Mode: bridge (TCP to DB9)" :
                  "DB9 belongs to the TCP bridge. Disable it in sysinst first.");
+#endif
+    } else if (PICOTRON_RS232_ONLY && !strcmp(line, "mode wifi")) {
+        snprintf(out, cap, "Wi-Fi unavailable on the RS232-only Pico");
     } else if (!strcmp(line, "mode") || !strcmp(line, "mode rs232") || !strcmp(line, "mode wifi")) {
         if (strcmp(line, "mode")) protocol_select(&serial, !strcmp(line, "mode wifi"));
-        snprintf(out, cap, "Mode: %s", serial.wifi ? "wifi (PerryNet v1)" : "rs232 (DB9)");
+        snprintf(out, cap, "Mode: %s", serial.wifi ? (PICOTRON_RS232_ONLY ? "local discovery" : "wifi (PerryNet v1)") : "rs232 (DB9)");
     } else if (!strcmp(line, "clear")) {
         protocol_write(&serial, true, 1); snprintf(out, cap, "RX cleared");
     } else if (!strcmp(line, "reset")) {
@@ -335,15 +351,18 @@ static void worker(void) {
     serial.baud = initial_baud;
     serial.actual_baud = initial_actual_baud;
     bridge_store(&live_baud,serial.baud);bridge_store(&live_actual_baud,serial.actual_baud);
+#if !PICOTRON_RS232_ONLY
+    uint32_t bridge_generation = 0;
     if (initial_wifi) protocol_select(&serial, true);
+#endif
     bool reset_was_high = gpio_get(PIN_RESET);
     uint32_t last_clock = 0;
-    uint32_t bridge_generation = 0;
     safety_state local_monitor = {0};
     worker_ready = true;
     while (true) {
         uint32_t now = time_us_32(); heartbeat = now;
         bool reset_high = gpio_get(PIN_RESET);
+#if !PICOTRON_RS232_ONLY
         uint32_t request = bridge_load(&bridge_uart.request);
         if (request != bridge_generation) {
             switch_bridge_uart(request, serial_owner_of(bridge_generation));
@@ -360,6 +379,7 @@ static void worker(void) {
             service_console();
             continue;
         }
+#endif
         if (pio_interrupt_get(pio0, 6)) {
             pio_interrupt_clear(pio0, 6); last_clock = now;
         }
@@ -391,7 +411,10 @@ static bool safety_tick(repeating_timer_t *timer) {
     uint32_t reason = safety_poll(&monitor, now, armed, !gpio_get(PIN_WAIT),
                                   !gpio_get(PIN_DISABLE), heartbeat);
     if (reason) { force_safe(); wanted = false; if (!fault) fault = reason; }
-    bool diagnostic_healthy = !wifi_diag_busy || (int32_t)(wifi_diag_deadline - now) > 0;
+    bool diagnostic_healthy = true;
+#if !PICOTRON_RS232_ONLY
+    diagnostic_healthy = !wifi_diag_busy || (int32_t)(wifi_diag_deadline - now) > 0;
+#endif
     if (worker_ready && (uint32_t)(now - heartbeat) < 10000 && diagnostic_healthy) watchdog_update();
     spin_unlock_unsafe(safety_lock);
     return true;
@@ -413,6 +436,17 @@ static void safe_pins(void) {
     force_safe();
 }
 static bool startup_led(void) {
+#if PICOTRON_RS232_ONLY
+    gpio_init(PICO_DEFAULT_LED_PIN);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    for (unsigned i = 0; i < 3; ++i) {
+        gpio_put(PICO_DEFAULT_LED_PIN, true);
+        sleep_ms(200);
+        gpio_put(PICO_DEFAULT_LED_PIN, false);
+        sleep_ms(200);
+    }
+    return true;
+#else
     /* Reserve PIO0 before CYW43 allocation. This LED check uses no station/AP;
        saved PerryNet credentials may start association afterwards. */
     if (cyw43_arch_init()) return false;
@@ -426,6 +460,7 @@ static bool startup_led(void) {
     }
     cyw43_arch_deinit();
     return ok;
+#endif
 }
 static void setup_write(const char *text) {
     /* Prompts/ANSI updates have no newline. Bypass libc stream buffering. */
@@ -440,9 +475,10 @@ static uint8_t setup_save(const pn_settings *settings) {
     proposed.baud=pn_config.baud;
     uint8_t result=pn_settings_save(&proposed);
     if(result==PN_OK)pn_config=proposed;
-    wifi_diag_erase(&proposed,sizeof proposed);
+    wipe_bytes(&proposed,sizeof proposed);
     return result;
 }
+#if !PICOTRON_RS232_ONLY
 static uint8_t setup_join(const pn_settings *settings) {
     if(fault)return PN_IO_ERROR;
     bridge_retry_paused=false;
@@ -460,6 +496,7 @@ static bool setup_bridge(bool enable) {
     } else tcp_serial_disable();
     return true;
 }
+#endif
 static void setup_factory_reset(void) {
     uint32_t saved=spin_lock_blocking(safety_lock);
     wanted=false;
@@ -472,6 +509,7 @@ static void setup_factory_reset(void) {
 static void setup_status(sysinst_status *s) {
     memset(s,0,sizeof *s);
     s->reset_notice=factory_reset_notice;
+#if !PICOTRON_RS232_ONLY
     uint8_t net[28];pn_net_status(net);
     s->radio=wifi_diag_radio();s->connected=net[1]!=0;s->link=wifi_diag_link();
     memcpy(s->ssid,wifi_diag_ssid(),strlen(wifi_diag_ssid())+1);
@@ -479,14 +517,21 @@ static void setup_status(sysinst_status *s) {
     memcpy(s->ip,net+6,4);memcpy(s->gateway,net+10,4);memcpy(s->mask,net+14,4);
     memcpy(s->dns,net+18,4);memcpy(s->mac,net+22,6);
     if(s->connected)s->bssid_valid=cyw43_wifi_get_bssid(&cyw43_state,s->bssid)==0;
-    s->armed=armed;s->wanted=wanted;s->fault=fault;s->wifi=(bridge_load(&network.request)&1)!=0;
-    s->baud=bridge_load(&live_baud);s->actual_baud=bridge_load(&live_actual_baud);
-    s->pending_baud=bridge_load(&live_pending_baud);
     s->bridge=bridge_status;
     s->rx_dropped=bridge_load(&bridge_uart.rx_dropped);
     s->uart_errors=bridge_load(&bridge_uart.uart_errors);
+#endif
+    s->armed=armed;s->wanted=wanted;s->fault=fault;s->wifi=(bridge_load(&network.request)&1)!=0;
+    s->baud=bridge_load(&live_baud);s->actual_baud=bridge_load(&live_actual_baud);
+    s->pending_baud=bridge_load(&live_pending_baud);
 }
-static const sysinst_ops setup_ops={setup_write,setup_load,setup_save,setup_join,setup_status,setup_bridge,setup_factory_reset};
+static const sysinst_ops setup_ops={
+    .write=setup_write, .load=setup_load, .save=setup_save, .status=setup_status,
+    .factory_reset=setup_factory_reset,
+#if !PICOTRON_RS232_ONLY
+    .join=setup_join, .set_bridge=setup_bridge,
+#endif
+};
 int main(void) {
     safe_pins();
     if (clock_get_hz(clk_sys) != 125000000u) panic("PICOTRON/232/W requires 125 MHz sysclk");
@@ -509,8 +554,11 @@ int main(void) {
     if(factory_reset)factory_reset_notice=store_ok?"Factory defaults restored at startup.":
         "Factory reset incomplete. Check saved settings and retry D in setup.";
     setup_load(&pn_config);
-    initial_baud=pn_config.serial_baud;initial_wifi=pn_config.startup_mode==START_PERRYNET;
+    initial_baud=pn_config.serial_baud;
+#if !PICOTRON_RS232_ONLY
+    initial_wifi=pn_config.startup_mode==START_PERRYNET;
     if (pn_config.startup_mode==START_BRIDGE) tcp_serial_enable(pn_config.bridge_port, initial_baud);
+#endif
     initial_actual_baud=uart_set_baudrate(uart0,initial_baud);
     multicore_launch_core1(worker);
     while (!worker_ready) tight_loop_contents();
@@ -523,31 +571,43 @@ int main(void) {
     irq_set_priority(TIMER_IRQ_0 + alarm_pool_hardware_alarm_num(pool), 0);
     if (!alarm_pool_add_repeating_timer_us(pool, -100, safety_tick, NULL, &timer)) panic("safety timer");
     pn_init(&network);
-    wanted = REV_D_AUTOSTART && !watchdog_boot && led_ok && !bridge_status.enabled;
+    bool auto_arm = REV_D_AUTOSTART && !watchdog_boot && led_ok;
+#if !PICOTRON_RS232_ONLY
+    auto_arm = auto_arm && !bridge_status.enabled;
     if (!led_ok && bridge_status.enabled) tcp_serial_disable();
+#endif
+    wanted = auto_arm;
     puts("\r\nPICOTRON/232/W " REV_D_VERSION " experimental; type help. Three onboard flashes = startup complete.");
     char line[sizeof mailbox.line]; size_t used = 0; bool overflow = false, submitted = false;
     while (true) {
+#if !PICOTRON_RS232_ONLY
+        wifi_diag_quiet(setup_ui.active);
         wifi_diag_poll();
+#endif
         pn_poll();
+#if !PICOTRON_RS232_ONLY
         pn_bridge_poll(!bridge_retry_paused && !fault);
+#endif
         if (submitted && !mailbox.pending) {
             __dmb(); puts(mailbox.result); submitted = false;
         }
         if (setup_ui.active) {
-            if (!stdio_usb_connected()) {sysinst_close(&setup_ui);wifi_diag_quiet(false);}
-            else sysinst_poll(&setup_ui,pn_millis());
+            if (!stdio_usb_connected()) sysinst_close(&setup_ui);
+            else sysinst_poll(&setup_ui,to_ms_since_boot(get_absolute_time()));
         }
         int c = getchar_timeout_us(0);
         if (c == PICO_ERROR_TIMEOUT) { sleep_us(100); continue; }
-        if (setup_ui.active) {
-            sysinst_input(&setup_ui,c);wifi_diag_quiet(setup_ui.active);continue;
-        }
+        if (setup_ui.active) {sysinst_input(&setup_ui,c);continue;}
         if (c == '\r' || c == '\n') {
             if (!used && !overflow) continue;
             line[used] = 0; used = 0;
-            if (overflow) { overflow = false; wifi_diag_erase(line, sizeof line); puts("Line too long"); continue; }
+            if (overflow) { overflow = false; wipe_bytes(line, sizeof line); puts("Line too long"); continue; }
             if (!strcmp(line, "help")) {
+#if PICOTRON_RS232_ONLY
+                puts("RP2040 Pico: RS232 only. CPC ports FBD0/FBD1.\r\n"
+                     "help | sysinst | sysinst status | status | mode [rs232] | arm | disarm | "
+                     "baud N | tx 00 55 AA FF | rx | clear | reset | bootsel");
+#else
                 puts("help | sysinst | status | mode [rs232|wifi] | arm | disarm | baud N | tx 00 55 AA FF | rx | clear | reset | bootsel\r\n"
                      "wifi scan | wifi status | wifi join \"SSID\" \"PASSWORD\" | wifi join-open \"SSID\" | wifi off\r\n"
                      "arm enables experimental CPC bus when clock/reset permit; disarm is immediate.\r\n"
@@ -555,29 +615,36 @@ int main(void) {
                      "USB join is RAM-only; sysinst or PerryNet SETTINGS_SAVE persists credentials. Scan needs disarm and wifi off.\r\n"
                      "sysinst: ANSI 80x24 setup; turn local echo OFF before entering passwords.\r\n"
                      "sysinst status: live configuration, connected AP, IP/gateway/DNS; read-only.");
+#endif
             } else if (!strcmp(line, "sysinst") || !strcmp(line, "sysinst status")) {
                 bool show_status=!strcmp(line,"sysinst status");
-                wifi_diag_erase(line,sizeof line);
+                wipe_bytes(line,sizeof line);
                 if (submitted) puts("Busy; retry command");
                 else {
-                    wifi_diag_quiet(true);sysinst_open(&setup_ui,&setup_ops);
+                    sysinst_open(&setup_ui,&setup_ops);
                     if(show_status)sysinst_show_status(&setup_ui);
                 }
             } else if (!strncmp(line, "wifi", 4)) {
-                if (submitted) { wifi_diag_erase(line, sizeof line); puts("Busy; retry command"); continue; }
+#if PICOTRON_RS232_ONLY
+                puts("Wi-Fi unavailable on the RS232-only Pico");
+#else
+                if (submitted) { wipe_bytes(line, sizeof line); puts("Busy; retry command"); continue; }
                 uint32_t saved = spin_lock_blocking(safety_lock);
                 bool allowed = !armed && !wanted && !fault;
                 bool healthy = !fault;
                 spin_unlock(safety_lock, saved);
                 if (!strcmp(line, "wifi off")) bridge_retry_paused = true;
                 wifi_diag_command(line, allowed, healthy);
-                wifi_diag_erase(line, sizeof line);
+#endif
+                wipe_bytes(line, sizeof line);
             } else if (!strcmp(line, "arm") || !strcmp(line, "disarm") || !strcmp(line, "bootsel")) {
                 bool arm = !strcmp(line, "arm");
+#if !PICOTRON_RS232_ONLY
                 if (arm && (bridge_status.enabled ||
                             serial_owner_of(bridge_load(&bridge_uart.acknowledge)) != SERIAL_CPC)) {
                     puts("Disable the TCP bridge in sysinst before arming the CPC bus"); continue;
                 }
+#endif
                 uint32_t saved = spin_lock_blocking(safety_lock);
                 force_safe(); wanted = false;
                 if (arm) { fault = 0; } /* explicit request only; no automatic fault retry */

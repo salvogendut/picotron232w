@@ -21,11 +21,11 @@ VERSION = re.search(r'#define REV_D_VERSION "([^"]+)"',
                     (ROOT/'firmware/pico-w/src/version.h').read_text())[1]
 
 
-def build(emulator, target, network=False):
+def build(emulator, target, network=False, rs232_only=False):
     make = (emulator/'Makefile').read_text().replace('\\\n', ' ')
     objects = re.search(r'^am_1984_OBJECTS = (.*)$', make, re.M)[1].replace('$(OBJEXT)', 'o').split()
     objects = [str(emulator/p) for p in objects if '1984-usifac.' not in p]
-    extra = []
+    extra = ['-DPICOTRON_RS232_ONLY=1'] if rs232_only else []
     if network:
         fw = ROOT/'firmware/pico-w'
         extra = ['-DREV_D_NET_TEST', '-I'+str(fw/'tests/net_stubs'),
@@ -38,7 +38,7 @@ def build(emulator, target, network=False):
                     '-l:libSDL3.so.0', '-lcairo', '-lm', '-o', str(target)], check=True)
 
 
-def case(emulator, binary, folder, model, scenario, baud=115200):
+def case(emulator, binary, folder, model, scenario, baud=115200, version=VERSION):
     folder.mkdir()
     disk = folder/'DIAG.DSK'
     shutil.copyfile(ROOT/('software/nettest/NETTEST.DSK' if scenario.startswith('network') else 'software/diagnostics/DIAG.DSK'), disk)
@@ -168,7 +168,7 @@ def case(emulator, binary, folder, model, scenario, baud=115200):
             assert seen('PASS: compatible serial interface RECOGNIZED', output), output
             assert seen(f'Original baud restored and verified: {baud}', output)
             if scenario == 'old-firmware': assert seen('Firmware has no identity command', output)
-            else: assert seen(f'REV:D;FW:{VERSION};IMAGE:cpc;DATA:FBD0;CTRL:FBD1', output)
+            else: assert seen(f'REV:D;FW:{version};IMAGE:cpc;DATA:FBD0;CTRL:FBD1', output)
             send('l'); wait('Y/N?'); send('y'); wait('Test?', 60)
             output = transcript.decode('latin1')
             expected = {'mismatch': 'Mismatch: sent &55 received &54', 'rx-timeout': 'RX timeout at byte &00',
@@ -196,13 +196,19 @@ def main():
     parser.add_argument('emulator', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--quick', action='store_true')
-    parser.add_argument('--network', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--network', action='store_true')
+    mode.add_argument('--rs232-only', action='store_true', help='Test the plain Pico CPC firmware')
     args = parser.parse_args()
     emulator = args.emulator.resolve()
     with tempfile.TemporaryDirectory(prefix='rev-d-basic-') as temp:
         folder = Path(temp)
         binary = folder/'1984-test'
-        build(emulator, binary, args.network)
+        build(emulator, binary, args.network, args.rs232_only)
+        version = VERSION
+        if args.rs232_only:
+            header = (ROOT/'firmware/pico-w/src/version.h').read_text()
+            version = re.search(r'#define PICOTRON_RS232_VERSION "([^"]+)"', header)[1]
         cases = [(6128, 'working', 115200)] if args.quick else [
             (464, 'working', 115200), (664, 'working', 300), (6128, 'working', 9600),
             *[(6128, s, 115200) for s in ('working', 'old-firmware', 'absent', 'silent',
@@ -213,7 +219,7 @@ def main():
                                                   'network-silent-ping','network-lost-escape','network-partial-ping')]
         def run_one(item):
             i, (model, scenario, baud) = item
-            try: result = case(emulator, binary, folder/str(i), model, scenario, baud)
+            try: result = case(emulator, binary, folder/str(i), model, scenario, baud, version)
             except Exception:
                 failure = args.output.with_suffix(f'.{model}-{scenario}.failure.txt')
                 failure.parent.mkdir(parents=True, exist_ok=True)

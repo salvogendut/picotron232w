@@ -8,6 +8,15 @@ Current version **0.5.0 experimental** adds the USB `sysinst` setup and Status
 views. It has software validation; **no board was flashed for this change**.
 Earlier physical results below apply to their recorded firmware and scope.
 
+## Plain RP2040 Pico RS232 firmware · 2026-12-07
+
+Both `1.0.0-rs232.1` profiles passed the host protocol, bus safety, settings
+and UF2 checks. The linked images exclude the wireless driver and network
+stack. In CPC ROM emulation, all 12 DIAG cases and all 5 PICO4EWN serial
+cases passed, including bidirectional terminal traffic on the 464, 664 and
+6128. Physical plain-Pico startup, CPC bus timing and DB9 operation still
+need a bench test. [Images and board test](README.md#plain-pico-rs232).
+
 ## New board CPC tests — 2026-12-06
 
 The owner confirmed NETTEST and DIAG passed. PICO4EWN connected to a remote

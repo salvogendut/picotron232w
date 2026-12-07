@@ -14,12 +14,13 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 REPO=ROOT.parents[1]
 
-def build(emulator,binary):
+def build(emulator,binary,rs232_only=False):
     make=(emulator/'Makefile').read_text().replace('\\\n',' ')
     objects=re.search(r'^am_1984_OBJECTS = (.*)$',make,re.M)[1].replace('$(OBJEXT)','o').split()
     objects=[str(emulator/p) for p in objects if '1984-usifac.' not in p]
     fw=REPO/'firmware/pico-w/src'
-    subprocess.run(['cc','-std=c11','-O2','-I'+str(emulator/'src'),'-I'+str(fw),str(ROOT/'tests/rom_bridge.c'),str(fw/'protocol.c'),str(fw/'perrynet.c'),*objects,'-Wl,--wrap=kbd_read_row','-l:libSDL3.so.0','-lcairo','-lm','-o',str(binary)],check=True)
+    flags=['-DPICOTRON_RS232_ONLY=1'] if rs232_only else []
+    subprocess.run(['cc',*flags,'-std=c11','-O2','-I'+str(emulator/'src'),'-I'+str(fw),str(ROOT/'tests/rom_bridge.c'),str(fw/'protocol.c'),str(fw/'perrynet.c'),*objects,'-Wl,--wrap=kbd_read_row','-l:libSDL3.so.0','-lcairo','-lm','-o',str(binary)],check=True)
 
 def case(emulator,binary,folder,model,scenario):
     folder.mkdir();rom=emulator/'roms';config=folder/'config'
@@ -111,14 +112,19 @@ def case(emulator,binary,folder,model,scenario):
         log.close()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('emulator',type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('emulator',type=Path)
+    p.add_argument('--rs232-only',action='store_true',help='Use plain Pico discovery and test serial sessions')
+    p.add_argument('--output',type=Path)
+    args=p.parse_args()
     with tempfile.TemporaryDirectory(prefix='pico4-rom-') as td:
-        folder=Path(td);binary=folder/'1984-test';build(args.emulator,binary)
+        folder=Path(td);binary=folder/'1984-test';build(args.emulator,binary,args.rs232_only)
         cases=[(m,'connected') for m in (464,664,6128)]+[(6128,s) for s in ('retry','session','session-fast','connect-fail','absent')]
         cases += [(464,'serial'),(664,'serial'),(6128,'serial-fast'),(6128,'serial-offline'),(6128,'serial-fail')]
+        if args.rs232_only:cases=[item for item in cases if item[1].startswith('serial')]
         def one(item):
             i,(model,scenario)=item
             result=case(args.emulator,binary,folder/str(i),model,scenario);print(result,flush=True);return result
         with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(one,enumerate(cases)))
-    (ROOT/'review/rom-tests.json').write_text(json.dumps({'scope':'CPC ROMs and shipped DSK with production register/SLIP engine and controlled network callbacks; no PIO/RF/electrical validation','disk_sha256':hashlib.sha256((ROOT/'dist/PICO4EWN.DSK').read_bytes()).hexdigest(),'cases':results},indent=2)+'\n')
+    report=args.output or ROOT/'review'/('rom-rs232-tests.json' if args.rs232_only else 'rom-tests.json')
+    report.write_text(json.dumps({'scope':'CPC ROMs and shipped DSK with production register/SLIP engine and controlled network callbacks; no PIO/RF/electrical validation','disk_sha256':hashlib.sha256((ROOT/'dist/PICO4EWN.DSK').read_bytes()).hexdigest(),'cases':results},indent=2)+'\n')
 if __name__=='__main__':main()

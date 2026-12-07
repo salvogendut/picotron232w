@@ -8,8 +8,10 @@ static uint32_t generation;
 static uint8_t body[PN_PAYLOAD+8];
 static size_t length;
 static bool escaped,discard,active,ready;
+#if !PICOTRON_RS232_ONLY
 static bool uart_pending,uart_recovery;
 static uint32_t uart_due,uart_confirm;
+#endif
 pn_settings pn_config;
 uint16_t pn_u16(const uint8_t *p) { return (uint16_t)(p[0]|p[1]<<8); }
 uint32_t pn_u32(const uint8_t *p) { return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24; }
@@ -58,16 +60,30 @@ bool pn_serial_baud_supported(uint32_t baud) {
     return false;
 }
 static void defaults(void) { pn_settings_defaults(&pn_config); }
+#if !PICOTRON_RS232_ONLY
 static bool uart_rate(uint32_t baud) {
     static const uint32_t rates[]={300,600,1200,2400,4800,9600,19200,38400,57600,115200};
     for(unsigned i=0;i<sizeof rates/sizeof *rates;++i)if(baud==rates[i])return true;
     return false;
 }
+#endif
 static void dispatch(const pn_frame *f) {
     uint8_t out[64];
     switch(f->opcode) {
+    case 0x70:pn_ack(f->seq,f->channel,PN_OK,f->payload,f->length);break;
     case 1: /* HELLO, protocol feature flags, not a hardware UART description. */
-        out[0]=REV_D_VERSION_MAJOR;out[1]=REV_D_VERSION_MINOR;pn_put16(out+2,PN_PAYLOAD);out[4]=PN_CHANNELS;out[5]=PN_LISTENERS;
+        out[0]=REV_D_VERSION_MAJOR;out[1]=REV_D_VERSION_MINOR;pn_put16(out+2,PN_PAYLOAD);
+#if PICOTRON_RS232_ONLY
+        /* Local discovery lets CPC terminals reach their RS232 menu. */
+        out[4]=0;out[5]=0;pn_put32(out+6,0);
+        static const char name[]="PICOTRON Pico RS232";
+        memcpy(out+10,name,sizeof name);
+        pn_ack(f->seq,f->channel,PN_OK,out,10+sizeof name);break;
+    case 0x14: /* Wi-Fi status: radio off, disconnected, no addresses. */
+        memset(out,0,28);pn_ack(f->seq,f->channel,PN_OK,out,28);break;
+    default:pn_ack(f->seq,f->channel,PN_UNSUPPORTED,NULL,0);break;
+#else
+        out[4]=PN_CHANNELS;out[5]=PN_LISTENERS;
         pn_put32(out+6,0x7f);memcpy(out+10,"PerryNet Pico W",16);
         pn_ack(f->seq,f->channel,PN_OK,out,26);break;
     case 2:
@@ -102,8 +118,8 @@ static void dispatch(const pn_frame *f) {
             pn_config.baud=proposed.baud;uart_pending=true;uart_due=pn_millis()+100;
             uart_recovery=!(f->payload[4]&2) && pn_config.baud!=9600;
         }break;
-    case 0x70:pn_ack(f->seq,f->channel,PN_OK,f->payload,f->length);break;
     default:pn_net_command(f);break;
+#endif
     }
 }
 static void frame(void) {
@@ -112,31 +128,43 @@ static void frame(void) {
     if(n>PN_PAYLOAD || length!=n+8) {pn_ack(body[2],body[3],PN_BAD_LENGTH,NULL,0);return;}
     if(body[0]!=1 || pn_crc(body,n+6)!=pn_u16(body+n+6)) {pn_ack(body[2],body[3],PN_BAD_FRAME,NULL,0);return;}
     pn_frame f={body[1],body[2],body[3],(uint16_t)n,body+6};
+#if !PICOTRON_RS232_ONLY
     if(uart_recovery && !uart_pending)uart_recovery=false;
+#endif
     dispatch(&f);
 }
 void pn_init(network_bridge *bridge) {
     /* Force a first handshake even when core 1 already selected Wi-Fi at boot. */
     link=bridge;generation=~bridge_load(&link->request);active=false;ready=false;
-    defaults();(void)pn_settings_load(&pn_config);pn_config.baud=9600;pn_net_init();
+    defaults();(void)pn_settings_load(&pn_config);
+#if !PICOTRON_RS232_ONLY
+    pn_config.baud=9600;pn_net_init();
+#endif
 }
 void pn_poll(void) {
     uint32_t requested=bridge_load(&link->request);
     if(requested!=generation) {
-        active=false;pn_net_reset();
+        active=false;
+#if !PICOTRON_RS232_ONLY
+        pn_net_reset();uart_pending=uart_recovery=false;
+#endif
         bridge_clear(&link->to_net);bridge_clear(&link->from_net);
-        length=0;escaped=discard=false;uart_pending=uart_recovery=false;
+        length=0;escaped=discard=false;
         generation=requested;active=(requested&1)!=0;ready=active;
         bridge_store(&link->acknowledge,requested);
     }
     if(active && ready && pn_output_ready()) {ready=!pn_event(0,1,NULL,0);}
+#if !PICOTRON_RS232_ONLY
     pn_net_poll(active);
+#endif
     if(!active)return;
+#if !PICOTRON_RS232_ONLY
     uint32_t now=pn_millis();
     if(uart_pending && (int32_t)(now-uart_due)>=0) {uart_pending=false;uart_confirm=now;}
     if(uart_recovery && !uart_pending && (uint32_t)(now-uart_confirm)>=5000) {
         pn_config.baud=9600;uart_recovery=false;length=0;escaped=discard=false;ready=true;
     }
+#endif
     uint8_t value;
     /* Bounded work per USB/poll pass; stop before consuming a frame if no
        worst-case ACK fits. Every emitted frame is published atomically. */

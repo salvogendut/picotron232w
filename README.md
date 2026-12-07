@@ -5,7 +5,8 @@
 **PICOTRON/232/W by salvogendut 2026**
 
 A through-hole **RS232 and Wi-Fi interface for the Amstrad CPC**, powered by a
-Raspberry Pi Pico W / Pico WH. This is the standalone successor to Revision D
+Raspberry Pi Pico W / Pico WH. The original **RP2040 Pico / Pico H** can also
+run the **RS232-only** firmware on this carrier. This is the standalone successor to Revision D
 of Enhanced RS232 for CPC. All new development takes place in this repository.
 The [roadmap](ROADMAP.md) records planned network services and next steps.
 Version **1.0** carries forward the complete Revision D design and software,
@@ -33,8 +34,9 @@ remain open.
 | Open the design | [KiCad project](hardware/board/PICOTRON-232-W.kicad_pro), [schematic PDF](docs/hardware/schematic.pdf) |
 | Check placement and pin numbers | [Front assembly](docs/hardware/assembly-top.svg), [back assembly](docs/hardware/assembly-back.svg), [Pico pinout](docs/hardware/pico-pinmap.csv), [CPC/MX4 contacts](docs/hardware/connector-pinmap.csv) |
 | Fabrication files | [Version 1.0 Gerber/drill ZIP](fabrication/PICOTRON-232-W-1.0.zip), [manufacturing notes](fabrication/v1.0/README.txt) |
-| Flash for CPC use | [picotron232w_cpc.uf2](firmware/pico-w/dist/picotron232w_cpc.uf2), [flashing and diagnostic guide](docs/hardware/BRINGUP-GUIDE.md) |
-| Isolated bench testing | [picotron232w_bench.uf2](firmware/pico-w/dist/picotron232w_bench.uf2); bus starts disarmed |
+| Flash a Pico / Pico H for RS232 | [CPC firmware](firmware/pico-w/dist/pico-rs232/picotron232_pico_cpc.uf2), [disarmed bench firmware](firmware/pico-w/dist/pico-rs232/picotron232_pico_bench.uf2), [setup and first test](firmware/pico-w/README.md#plain-pico-rs232) |
+| Flash a Pico W / WH for CPC use | [picotron232w_cpc.uf2](firmware/pico-w/dist/picotron232w_cpc.uf2), [flashing and diagnostic guide](docs/hardware/BRINGUP-GUIDE.md) |
+| Isolated Pico W / WH bench testing | [picotron232w_bench.uf2](firmware/pico-w/dist/picotron232w_bench.uf2); bus starts disarmed |
 | Configure Wi-Fi and startup settings | [USB sysinst setup and live Status](firmware/pico-w/SETUP.md) |
 | Reach a DB9 device over Wi-Fi | [Development firmware and TCP bridge setup](firmware/pico-w/SETUP.md#wi-fi-to-rs232-bridge-development-build) |
 | Test from CPC BASIC | [DIAG.BAS / disk](software/diagnostics/README.md), [NETTEST.BAS / disk](software/nettest/README.md) |

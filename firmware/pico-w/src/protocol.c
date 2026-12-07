@@ -85,7 +85,7 @@ void protocol_write(protocol *p, bool control, uint8_t value) {
     else if (value == 31) reply(p, "\r\nREV:D;FW:" REV_D_VERSION ";IMAGE:" REV_D_IMAGE
                                ";DATA:FBD0;CTRL:FBD1\r\n");
     else if (value == 32 || value == 33) protocol_select(p, value == 33);
-    else if (value == 34) reply(p, p->wifi ? "\r\nMODE:WIFI;PROTO:PERRYNET:1\r\n" : "\r\nMODE:RS232\r\n");
+    else if (value == 34) reply(p, p->wifi ? (PICOTRON_RS232_ONLY ? "\r\nMODE:LOCAL;PROTO:PERRYNET:1\r\n" : "\r\nMODE:WIFI;PROTO:PERRYNET:1\r\n") : "\r\nMODE:RS232\r\n");
     else {
         ++p->unsupported;
         reply(p, value == 2 ? "\r\nERROR:BURST\r\n" :

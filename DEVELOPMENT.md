@@ -15,9 +15,18 @@ export PICO_TOOLCHAIN_PATH=/path/to/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-
 python3 firmware/pico-w/build.py --publish
 ```
 
+For the original RP2040 Pico or Pico H, build the serial-only CPC and bench
+profiles with the same toolchain. This build requires the SDK and TinyUSB.
+It writes `picotron232_pico_cpc.uf2` and `picotron232_pico_bench.uf2` to
+`firmware/pico-w/dist/pico-rs232/`.
+
+```sh
+python3 firmware/pico-w/build.py --board pico --publish
+```
+
 CMake, make, native C compiler and Python are required. Optional `CMAKE`,
 `PIOASM_DIR` and `PICOTOOL_DIR` select installed build helpers. The SDK can
-build its own helpers if a native C++ compiler is available. The two outputs
+build its own helpers if a native C++ compiler is available. The default Pico W outputs
 are `firmware/pico-w/dist/picotron232w_cpc.uf2` and
 `firmware/pico-w/dist/picotron232w_bench.uf2`.
 

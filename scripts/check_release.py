@@ -98,6 +98,7 @@ def main():
     validate_design()
     for name in ('bench', 'cpc'):
         assert (ROOT / f'firmware/pico-w/dist/picotron232w_{name}.uf2').is_file()
+        assert (ROOT / f'firmware/pico-w/dist/pico-rs232/picotron232_pico_{name}.uf2').is_file()
     assert not list((ROOT / 'software').rglob('USI4EWEN.*'))
     assert not list((ROOT / 'firmware/pico-w/dist').glob('rev_d*'))
     for p in (ROOT / 'software').rglob('*.BAS'):

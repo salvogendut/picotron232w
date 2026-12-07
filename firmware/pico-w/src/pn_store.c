@@ -2,6 +2,7 @@
    Append-only settings journal. Erasure occurs ONLY before the bus starts.
    A protected sector always retains the previous valid record on power loss. */
 #include "pn_store.h"
+#include "version.h"
 #include <string.h>
 static pn_settings saved;
 static bool valid,available;
@@ -52,6 +53,13 @@ bool pn_store_init(bool factory_reset) {
        settings. A power cut always leaves a complete record to boot from. */
     pn_settings defaults;
     pn_settings_defaults(&defaults);
+    if (PICOTRON_RS232_ONLY && valid) {
+        /* Only the serial setting belongs to this module. Keep the W profile
+           intact across an RS232 factory reset and a later firmware swap. */
+        uint32_t factory_baud=defaults.serial_baud;
+        defaults=saved;
+        defaults.serial_baud=factory_baud;
+    }
     if(pn_settings_save(&defaults)!=PN_OK)return false;
     return prepare_sector(PN_STORE_SECTOR-spare);
 }

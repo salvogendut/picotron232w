@@ -79,7 +79,7 @@ int main(void) {
     uint32_t epoch = p.route_epoch;
     protocol_write(&p, true, 33);
     assert(p.wifi && p.route_epoch == epoch+1 && !queue_count(&p.rx) && !queue_count(&p.tx));
-    protocol_write(&p, true, 34); expect("\r\nMODE:WIFI;PROTO:PERRYNET:1\r\n");
+    protocol_write(&p, true, 34); expect(PICOTRON_RS232_ONLY ? "\r\nMODE:LOCAL;PROTO:PERRYNET:1\r\n" : "\r\nMODE:WIFI;PROTO:PERRYNET:1\r\n");
     protocol_write(&p, true, 32); assert(!p.wifi && p.route_epoch == epoch+2);
     protocol_write(&p, true, 34); expect("\r\nMODE:RS232\r\n");
     protocol_write(&p, true, 33); protocol_reset(&p); assert(!p.wifi && p.route_epoch == epoch+4);

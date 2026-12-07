@@ -145,7 +145,9 @@ and the revision's circuit/firmware contract are retained.
   check the numbered drawing and actual cable/key orientation.
 - A1 is **Pico WH**, or an RP2040 Pico W with male headers, in two 1×20 female
   sockets, 17.78 mm apart. USB faces left/inward; the antenna faces the right
-  edge. Pico 2 W and a plain Pico are not qualified substitutions. The antenna
+  edge. An RP2040 Pico / Pico H uses the same socket with the
+  [RS232-only firmware](../../firmware/pico-w/README.md#plain-pico-rs232).
+  Physical checkout of the plain Pico is pending. The Pico W antenna
   has a 14 mm-wide board-edge recess extending at least 9 mm under its end,
   with a no-copper/no-via rule area on both layers. Keep supports and metal
   clear too. Check USB plug access with real parts.

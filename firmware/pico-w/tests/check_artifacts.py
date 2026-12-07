@@ -11,20 +11,28 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 repo = root.parents[1]
 build, nm = Path(sys.argv[1]), sys.argv[2]
+serial_only = sys.argv[3:] == ['pico']
+prefix = 'picotron232_pico' if serial_only else 'picotron232w'
 for variant in ('bench', 'cpc'):
-    stem = build / f'picotron232w_{variant}'
+    stem = build / f'{prefix}_{variant}'
     symbols = subprocess.check_output([nm, '-n', str(stem.with_suffix('.elf'))], text=True)
     addresses = {name: int(addr, 16) for addr, name in re.findall(r'^([0-9a-f]+) \w (\S+)$', symbols, re.M)}
     for name in ('worker', 'safety_tick', 'protocol_write', 'protocol_read', 'protocol_receive', 'uart_init', 'uart_deinit', 'pn_store_program'):
         assert 0x20000000 <= addresses[name] < 0x20040000, (name, hex(addresses[name]))
-    assert 0x10000000 <= addresses['w43439A0_7_95_49_00_combined'] < 0x10200000
+    if serial_only:
+        forbidden = ('cyw43_', 'w43439', 'lwip_', 'tcp_serial_', 'tcp_new', 'udp_new', 'pn_net_')
+        assert not any(name.startswith(forbidden) for name in addresses), 'network code in RS232 image'
+        flash_limit = addresses['__exidx_end']
+    else:
+        flash_limit = addresses['w43439A0_7_95_49_00_combined']
+        assert 0x10000000 <= flash_limit < 0x10200000
     assert addresses['__bss_end__'] < addresses['__HeapLimit']
     assert addresses['__flash_binary_end'] <= 0x101fe000, 'settings journal overlaps firmware'
     # copy_to_ram places only SDK reset/vector trampolines before the radio
     # blob in XIP. No application function may follow them in flash; core 1
     # runs with interrupts disabled and never reads the radio blob.
     flash_code = [(name,addr) for addr,kind,name in re.findall(r'^([0-9a-f]+) ([tT]) (\S+)$', symbols, re.M)
-                  if addresses['w43439A0_7_95_49_00_combined'] <= int(addr,16) < 0x10200000]
+                  if flash_limit <= int(addr,16) < 0x10200000 and name not in ('__exidx_start','__exidx_end')]
     assert not flash_code, flash_code
     data = stem.with_suffix('.uf2').read_bytes()
     assert len(data) % 512 == 0

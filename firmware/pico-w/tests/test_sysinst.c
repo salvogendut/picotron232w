@@ -5,6 +5,7 @@
 #include "sysinst.h"
 #include "pn_store.h"
 #include "protocol.h"
+#include "version.h"
 
 static uint8_t flash[8192];
 static unsigned programs,erases,joins,status_calls,program_limit=256;
@@ -171,7 +172,70 @@ static void test_factory_reset(void) {
     failed_erase_offset=-1;assert(pn_store_init(false));load(&saved);check_defaults(&saved);
     for(unsigned i=0;i<PN_STORE_SECTOR;++i)assert(flash[i]==0xff);
 }
+static void check_local_reply(network_bridge *bridge, uint8_t opcode, uint8_t status,
+                              const uint8_t *expected, size_t expected_size) {
+    uint8_t byte, reply[128];
+    size_t size=0;
+    assert(pn_send(opcode,42,0,NULL,0));
+    while (bridge_read(&bridge->from_net,&byte))
+        assert(bridge_write(&bridge->to_net,&byte,1));
+    pn_poll();
+    while (bridge_read(&bridge->from_net,&byte)) {
+        assert(size<sizeof reply);
+        reply[size++]=byte;
+    }
+    assert(pn_ack(42,0,status,expected,expected_size));
+    assert(bridge_count(&bridge->from_net)==size);
+    for (size_t i=0;i<size;++i)
+        assert(bridge_read(&bridge->from_net,&byte) && byte==reply[i]);
+}
+static void test_rs232_discovery(void) {
+    network_bridge bridge={0};
+    legacy_record();
+    pn_init(&bridge);
+    bridge.request=1;
+    pn_poll();
+    bridge_clear(&bridge.from_net); /* Consume the route's initial READY event. */
+    const uint8_t hello[]="\x01\x00\x00\x02\x00\x00\x00\x00\x00\x00" "PICOTRON Pico RS232";
+    const uint8_t offline[28]={0};
+    check_local_reply(&bridge,1,PN_OK,hello,sizeof hello);
+    check_local_reply(&bridge,0x14,PN_OK,offline,sizeof offline);
+    check_local_reply(&bridge,0x10,PN_UNSUPPORTED,NULL,0); /* saved Wi-Fi profile */
+    check_local_reply(&bridge,0x12,PN_UNSUPPORTED,NULL,0); /* join */
+    check_local_reply(&bridge,0x30,PN_UNSUPPORTED,NULL,0); /* TCP open */
+    puts("RS232 discovery: PASS (local HELLO, offline status, network requests unsupported)");
+}
+static void test_rs232_setup(void) {
+    pn_settings original, saved;
+    legacy_record();
+    load(&original);
+    original.startup_mode=START_BRIDGE;
+    original.bridge_port=3600;
+    original.auto_join=false;
+    assert(pn_settings_save(&original)==PN_OK);
+    open_ui();
+    check_frame("rs232.1");
+    assert(strstr(output,"RS232 only") && !strstr(output,"[B] Enable") && !strstr(output,"Old AP"));
+    for (const char *shortcut="123467BJOF"; *shortcut; ++shortcut) key(*shortcut);
+    assert(!ui.dirty && joins==0 && !bridge_on);
+    input("53S");
+    assert(!ui.dirty && pn_settings_load(&saved) && saved.serial_baud==9600);
+    key('V');
+    check_frame("Status");
+    assert(strstr(output,"Saved power-on: RS232 / DB9, 9600") && !strstr(output,"SSID"));
+    input("BDY");
+    assert(reset_ok && pn_settings_load(&saved) && saved.serial_baud==115200);
+    assert(saved.startup_mode==START_BRIDGE && saved.bridge_port==3600 && !saved.auto_join);
+    assert(saved.baud==original.baud && !strcmp(saved.ssid,original.ssid));
+    assert(!strcmp(saved.password,original.password));
+    puts("RS232 setup: PASS (baud, status, disabled network actions, preserved Pico W settings)");
+}
 int main(void) {
+    if (PICOTRON_RS232_ONLY) {
+        test_rs232_discovery();
+        test_rs232_setup();
+        return 0;
+    }
     pn_settings saved;
     empty_store();open_ui();
     check_frame("(c) salvogendut 2026");

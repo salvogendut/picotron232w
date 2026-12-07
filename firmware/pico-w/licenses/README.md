@@ -1,7 +1,7 @@
 # Binary redistribution notices
 
-The UF2 files link the Raspberry Pi Pico SDK, TinyUSB, lwIP, printf/runtime routines
-and CYW43 driver/resources. Source dependencies and exact revisions are listed
+Both module builds link the Raspberry Pi Pico SDK, TinyUSB and runtime routines.
+The Pico W images additionally link lwIP and the CYW43 driver/resources. Source dependencies and exact revisions are listed
 in the firmware README and verified by `build.py`; they are not vendored here.
 
 - `pico-sdk.txt`: Raspberry Pi SDK BSD-3-Clause notice.

@@ -4,6 +4,12 @@ Current release: **PICOTRON/232/W 1.0 / firmware 1.0.0**. See the
 [new release checks](../RELEASE-1.0.md). Dated records below retain
 the board and firmware details available for each observation.
 
+## Plain RP2040 Pico
+
+On 2026-12-07 the owner confirmed that the RS232-only firmware worked on a
+physical Raspberry Pi Pico (non-W). The report did not specify the UF2
+profile, baud rate or individual tests.
+
 ## New board CPC tests
 
 On 2026-12-06 the owner identified why the original board prevented CPC boot

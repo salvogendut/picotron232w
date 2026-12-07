@@ -147,7 +147,8 @@ and the revision's circuit/firmware contract are retained.
   sockets, 17.78 mm apart. USB faces left/inward; the antenna faces the right
   edge. An RP2040 Pico / Pico H uses the same socket with the
   [RS232-only firmware](../../firmware/pico-w/README.md#plain-pico-rs232).
-  Physical checkout of the plain Pico is pending. The Pico W antenna
+  The owner confirmed operation on a [physical plain Pico](VALIDATION.md#plain-rp2040-pico).
+  The Pico W antenna
   has a 14 mm-wide board-edge recess extending at least 9 mm under its end,
   with a no-copper/no-via rule area on both layers. Keep supports and metal
   clear too. Check USB plug access with real parts.

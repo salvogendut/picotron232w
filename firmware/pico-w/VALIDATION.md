@@ -14,8 +14,8 @@ Both `1.0.0-rs232.1` profiles passed the host protocol, bus safety, settings
 and UF2 checks. The linked images exclude the wireless driver and network
 stack. In CPC ROM emulation, all 12 DIAG cases and all 5 PICO4EWN serial
 cases passed, including bidirectional terminal traffic on the 464, 664 and
-6128. Physical plain-Pico startup, CPC bus timing and DB9 operation still
-need a bench test. [Images and board test](README.md#plain-pico-rs232).
+6128. The owner also confirmed operation on a physical non-W Pico.
+[Hardware test record](../../docs/hardware/VALIDATION.md#plain-rp2040-pico).
 
 ## New board CPC tests — 2026-12-06
 

@@ -114,9 +114,9 @@ retain those safety distinctions. Pico 2 / RP2350 support is outside this scope.
   preferences without erasing credentials needed if a Pico W is fitted later.
 - [x] Check that BASIC diagnostics and PICO4EWEN's RS232 terminal work with
   the plain-Pico build, including terminal startup when Wi-Fi is unavailable.
-- [ ] Validate both module builds on real hardware: startup flashes, USB
-  setup/save/reload, CPC detection, DB9 loopback, and an external serial peer.
-  No carrier changes are expected, but plain-Pico operation remains unqualified
-  until tested.
+- [x] Confirm the RS232-only firmware runs on a physical non-W Pico.
+  [Owner's hardware result](docs/hardware/VALIDATION.md#plain-rp2040-pico).
+- [ ] Record per-module bench results for startup flashes, USB setup/save/reload,
+  CPC detection, DB9 loopback and an external serial peer.
 - [x] Document module selection, matching downloads, flashing, and supported
   features so users can choose the correct firmware before installation.

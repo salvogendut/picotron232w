@@ -1,14 +1,14 @@
 {
   "payload": "400 lines of 80 characters + CR LF (32400 bytes), scrolling the whole screen",
-  "disk_sha256": "4a6e00618fdb568c1c0621fe4ed4c44209d90a2f705b387c68b69cb6ad16ed19",
+  "disk_sha256": "6554edbe576fc53362811ec34040bcc3c8912bdc6dbb687ea9d35a1c81eaceb4",
   "results": [
     {
       "client": "PICOTERM 1.0",
       "link": "Wi-Fi TCP",
       "profile": "turbo",
       "bytes": 32400,
-      "emulated_ms": 4620,
-      "bytes_per_second": 7013
+      "emulated_ms": 4600,
+      "bytes_per_second": 7043
     },
     {
       "client": "PICOTERM 1.0",
@@ -58,9 +58,9 @@
       "profile": "auto (fast)",
       "flow_control": "none",
       "bytes": 32400,
-      "bytes_dropped": 12353,
+      "bytes_dropped": 12391,
       "emulated_ms": 3560,
-      "bytes_per_second": 5631
+      "bytes_per_second": 5621
     }
   ],
   "scope": "CPC 6128 ROMs in the 1984 emulator with its memory contention and interrupts, the production PerryNet framing code and a scripted peer. TCP: emulated time from the first to the last TCP_RECV that returned data. RS232: from the first byte on the line until the CPC has taken every byte from the board. The emulated board never misses a bus cycle, so the fast and turbo figures are upper bounds until measured on hardware."

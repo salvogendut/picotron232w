@@ -67,6 +67,10 @@ pr_ptr:      defw 0
 pr_len:      defw 0
 pr_tmo:      defw 0
 pr_tries:    defb 0
+pr_once:     defb 0
+join_start:  defw 0
+join_profile: defb 0
+join_secs:   defb 0
 tx_hdr:      defs 6,0
 tx_crc:      defw 0
 board_ok:    defb 0
@@ -465,7 +469,17 @@ msg_anykey:      defb "  Press a key.",0
 msg_bad_port:    defb "Use host or host:port (port 1-65535).",0
 msg_need_board:  defb "The board is not answering; S retries.",0
 msg_no_speed:    defb "The board did not confirm the RS232 speed.",0
-msg_joining:     defb "Joining Wi-Fi (up to 40 s)... ESC stops waiting",0
+msg_joining:     defb "Joining Wi-Fi... ",0
+msg_joining_end: defb " s (up to 35). ESC stops waiting",0
+msg_join_up:     defb "Wi-Fi is already connected: no join is needed.",0
+msg_join_nossid: defb "No saved network: set up Wi-Fi with sysinst first.",0
+msg_join_refused: defb "Join refused: ",0
+msg_join_stopped: defb "Stopped waiting: the board may still join (S refreshes).",0
+msg_join_nonet:  defb "Join failed: the saved network was not found.",0
+msg_join_fail:   defb "Join failed: wrong password, driver error or timeout.",0
+msg_join_off:    defb "Join failed: the board switched the radio off.",0
+msg_join_timeout: defb "Not connected after 35 s.",0
+msg_join_silent: defb "The board did not answer for 20 s.",0
 msg_s_pre:       defb 13,10,"*** ",0
 msg_s_closed:    defb "Connection closed - press a key ***",0
 msg_s_lost:      defb "Connection lost - press a key ***",0

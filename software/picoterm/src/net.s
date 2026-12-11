@@ -19,6 +19,7 @@ PN_OK          equ 0
 PN_BAD_FRAME   equ 1
 PN_BAD_LENGTH  equ 3
 PN_BAD_CHANNEL equ 4
+PN_BAD_ARGUMENT equ 11
 
 OP_HELLO    equ #01
 OP_JOIN     equ #12
@@ -645,13 +646,25 @@ pn_event:
 
 ; pn_request: A = opcode, HL = payload, BC = length, DE = timeout ticks,
 ; channel in pn_ch, reply into (rx_buf). Retries damaged frames and
-; timeouts (pn_request1: no retries). Results as pn_wait.
-pn_request1:
+; timeouts (pn_request1: no retries; pn_command: damaged frames only, as a
+; command whose reply was slow or lost may already have run). Results as
+; pn_wait.
+pn_command:
     push af
     ld a,1
+    ld (pr_once),a
+    jr pr_three
+pn_request1:
+    push af
+    xor a
+    ld (pr_once),a
+    inc a
     jr pr_start
 pn_request:
     push af
+    xor a
+    ld (pr_once),a
+pr_three:
     ld a,3
 pr_start:
     ld (pr_tries),a
@@ -678,6 +691,14 @@ pr_start:
 .failed:
     cp 1
     jr z,.give_up               ; cancelled
+    or a
+    jr nz,.retry                ; the board reported a damaged frame
+    ld a,(pr_once)
+    or a
+    jr z,.retry
+    call note_error
+    xor a                       ; timeout
+    jr .give_up
 .retry:
     call note_error
     ld a,(pr_tries)
@@ -750,15 +771,19 @@ pn_hello:
     ret
 
 ; pn_status: WIFI_STATUS into wifi_info. Carry set on success.
+; pn_status_slow: up to 20 s for the reply, as NETTEST allows. The board
+; answers nothing while its radio driver is busy: starting the radio for a
+; join, or retrying the saved network by itself every 10 s.
+pn_status_slow:
+    call status_setup
+    ld de,6000
+    call pn_command
+    jr status_done
 pn_status:
-    call use_rxb
-    xor a
-    ld (pn_ch),a
-    ld a,OP_STATUS
-    ld hl,0
-    ld bc,0
+    call status_setup
     ld de,150
     call pn_request
+status_done:
     ret nc
     or a
     jr nz,.fail
@@ -770,6 +795,14 @@ pn_status:
     ret
 .fail:
     and a
+    ret
+status_setup:
+    call use_rxb
+    xor a
+    ld (pn_ch),a
+    ld a,OP_STATUS
+    ld hl,0
+    ld bc,0
     ret
 
 ; ping_test: one PING with a 128-byte pattern that includes 00, C0, DB and

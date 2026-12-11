@@ -25,7 +25,13 @@ static network_bridge bridge;
 static uint32_t epoch, ms;
 static const char *scenario = "connected";
 static const char *feed_path, *sent_path, *screen_path, *cmd_path;
-static bool linked, opened, close_pending, closed_sent;
+static bool linked, opened, close_pending, closed_sent, joining, join_failed;
+static uint32_t join_at;
+/* Core 0 busy in the radio driver: the real firmware answers nothing until
+   it returns (cyw43 start-up, or its own retry of the saved network). */
+static bool stalled, stall_done;
+static uint32_t stall_until;
+static uint8_t stall_seq, stall_ch, stall_out[28];
 static unsigned recvs, opens;
 static uint32_t baud_started, first_data_ms, last_data_ms;
 static unsigned long bytes_served, uart_overruns;
@@ -201,7 +207,7 @@ static void screen_poll(CPC *cpc) {
 uint32_t pn_millis(void) { return ms; }
 bool pn_settings_load(pn_settings *s) { strcpy(s->ssid, "test-ap"); return true; }
 uint8_t pn_settings_save(const pn_settings *s) { (void)s; return PN_OK; }
-void pn_net_init(void) { linked = strcmp(scenario, "offline") != 0; }
+void pn_net_init(void) { linked = strncmp(scenario, "offline", 7) != 0; }
 void pn_net_reset(void) { opened = false; close_pending = false; }
 void pn_net_poll(bool active) { (void)active; }
 void pn_net_command(const pn_frame *f) {
@@ -210,7 +216,20 @@ void pn_net_command(const pn_frame *f) {
     uint8_t status = PN_OK;
     switch (f->opcode) {
     case 0x14:
-        out[0] = linked ? 3 : 0; out[1] = linked;
+        if (joining && ms - join_at >= 3000) {
+            joining = false;
+            join_failed = strstr(scenario, "nonet") != NULL;
+            linked = !join_failed;
+            fprintf(stderr, "PT_TEST WIFI_%s\n", linked ? "UP" : "NONET");
+        }
+        if (joining) fprintf(stderr, "PT_TEST WIFI_STATUS joining\n");
+        out[0] = linked ? 3 : joining ? 0 : join_failed ? 1 : 6; out[1] = linked;
+        if (strstr(scenario, "stall") && joining && !stall_done && ms - join_at >= 1000) {
+            stall_done = stalled = true; stall_until = ms + 2500;
+            stall_seq = f->seq; stall_ch = f->channel; memcpy(stall_out, out, 28);
+            fprintf(stderr, "PT_TEST CORE0_STALL\n");
+            return;
+        }
         if (linked) {
             pn_put32(out + 2, (uint32_t)-55);
             out[6] = 192; out[7] = 0; out[8] = 2; out[9] = 20;
@@ -219,8 +238,9 @@ void pn_net_command(const pn_frame *f) {
             out[18] = 192; out[19] = 0; out[20] = 2; out[21] = 1;
         }
         n = 28; break;
-    case 0x12:
-        linked = true; fprintf(stderr, "PT_TEST WIFI_JOIN\n"); break;
+    case 0x12:      /* as the firmware: answered at once, joined later */
+        linked = join_failed = false; joining = true; join_at = ms;
+        fprintf(stderr, "PT_TEST WIFI_JOIN\n"); break;
     case 0x30: {
         assert(f->length == f->payload[0] + 4u);
         unsigned port = pn_u16(f->payload + 1 + f->payload[0]);
@@ -278,11 +298,18 @@ static unsigned peer_skid;
 /* Wi-Fi route: CPC writes to the network side and replies back, at once.
    The real board turns a request round in well under a millisecond; doing
    it per emulated frame would add 20 ms to every PerryNet exchange. */
+static bool core0_busy(void) {
+    if (!stalled) return false;
+    if (ms < stall_until) return true;
+    stalled = false;
+    if (!pn_ack(stall_seq, stall_ch, PN_OK, stall_out, 28)) abort();
+    return false;
+}
 static void pump(void) {
     uint8_t b;
     if (!board.wifi || bridge_load(&bridge.acknowledge) != bridge_load(&bridge.request)) return;
     while (queue_get(&board.tx, &b)) { assert(bridge_write(&bridge.to_net, &b, 1)); }
-    pn_poll();
+    if (!core0_busy()) pn_poll();
     while (queue_count(&board.rx) < QUEUE_SIZE && bridge_read(&bridge.from_net, &b)) protocol_receive(&board, b);
 }
 
@@ -315,7 +342,7 @@ void usifac_poll(USIfAC *u) {
         bridge_store(&bridge.request, (epoch << 1) | board.wifi);
         uart_ready = false; peer_paused = false;
     }
-    pn_poll();
+    if (!core0_busy()) pn_poll();
     uint8_t b;
     if (!board.wifi) {
         if (board.pending_baud) {
@@ -376,7 +403,7 @@ void usifac_write(USIfAC *u, u8 lo, u8 value) {
         epoch = board.route_epoch;
         bridge_store(&bridge.request, (epoch << 1) | board.wifi);
         uart_ready = false; peer_paused = false;
-        pn_poll();
+        if (!core0_busy()) pn_poll();
         pump();
     }
 }

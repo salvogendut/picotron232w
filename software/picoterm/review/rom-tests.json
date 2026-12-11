@@ -1,6 +1,6 @@
 {
   "scope": "CPC ROMs and the shipped DSK; production register and PerryNet framing code with a scripted network and serial peer; no PIO timing, RF or electrical validation",
-  "disk_sha256": "4a6e00618fdb568c1c0621fe4ed4c44209d90a2f705b387c68b69cb6ad16ed19",
+  "disk_sha256": "6554edbe576fc53362811ec34040bcc3c8912bdc6dbb687ea9d35a1c81eaceb4",
   "cases": [
     {
       "model": 464,
@@ -40,6 +40,16 @@
     {
       "model": 6128,
       "case": "connect-fail",
+      "result": "PASS"
+    },
+    {
+      "model": 6128,
+      "case": "rejoin",
+      "result": "PASS"
+    },
+    {
+      "model": 464,
+      "case": "rejoin-fail",
       "result": "PASS"
     },
     {

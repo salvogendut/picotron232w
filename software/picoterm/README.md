@@ -42,7 +42,7 @@ The main menu then shows the board's status:
 | Key at the main menu | Action |
 | --- | --- |
 | C | Connect. With Wi-Fi it asks for a host name or IP address, optionally `:port` (default 23, Telnet), filled in with the last host. With RS232 it opens the serial terminal. |
-| R | Join Wi-Fi again with the board's saved credentials (up to 40 s; ESC stops waiting) |
+| R | Join Wi-Fi again with the board's saved credentials, as NETTEST's retry does: a working link is left alone; otherwise the board is asked to join once and its status is read every second until it connects, reports a failure, or 35 s pass. Each reply may take up to 20 s, because the board answers nothing while its radio driver is busy. Runs at the safe bus pace; ESC stops waiting. |
 | S | Find the board again and refresh its status |
 | O | Configuration and colours |
 | Q | Quit to BASIC. The board goes back to its RS232 stream. |
@@ -163,14 +163,14 @@ was measured with the same harness and payload.
 
 | Client and bus pacing | Wi-Fi TCP, bytes per second |
 | --- | --- |
-| PICOTERM turbo | 7,013 |
+| PICOTERM turbo | 7,043 |
 | PICOTERM fast | 5,243 |
 | PICOTERM safe | 1,474 |
 | PICO4EWEN 1.0.0 Fast | 833 |
 | PICO4EWEN 1.0.0 Safe | 600 |
 
 RS232 at 115200 baud with auto (fast) pacing and XON/XOFF: 5,492 bytes per
-second and nothing lost. Without flow control, 12,353 of the 32,400 bytes
+second and nothing lost. Without flow control, 12,391 of the 32,400 bytes
 were dropped.
 
 The emulated board never misses a bus cycle, so the fast and turbo figures
@@ -200,7 +200,7 @@ fast.
 
 ```sh
 python3 build.py                        # needs RASM; set RASM=/path/to/rasm if not on PATH
-python3 tests/test_rom.py /path/to/1984    # 15 cases on 464/664/6128 ROMs
+python3 tests/test_rom.py /path/to/1984    # 17 cases on 464/664/6128 ROMs
 python3 tests/test_rom.py /path/to/1984 --bench
 ```
 
@@ -223,6 +223,8 @@ and serial peer ([tests/rom_bridge.c](tests/rom_bridge.c)). The cases cover:
 - An ANSI screen-operations check.
 - Configuration, colours and settings saved and reloaded.
 - RS232 at 9600, and 115200 with XON/XOFF.
+- Rejoining Wi-Fi, with the board joining in the background as the firmware
+  does and going silent for 2.5 s in the middle, and a join that fails.
 - Connection failure, an absent board, and a board that ignores the speed
   change.
 

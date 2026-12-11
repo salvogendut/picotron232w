@@ -495,6 +495,34 @@ def connect_fail(m, model):
     m.quit()
 
 
+def rejoin(m, model):
+    m.start()
+    m.wait_screen('Wi-Fi    radio off')
+    m.type('r')
+    m.wait_log('PT_TEST WIFI_JOIN')
+    m.wait_screen('Wi-Fi    connected  IP 192.0.2.20  signal -55 dBm', 30)
+    m.wait_screen('Bus      fast (auto)')       # the safe pace was only for the join
+    log = m.logtext()
+    assert log.count('PT_TEST WIFI_STATUS joining') >= 2, 'the join must be watched\n' + log
+    assert 'PT_TEST CORE0_STALL' in log, log            # a 2.5 s silence is waited out
+    m.type('r')                         # a working link is left alone
+    m.wait_screen('Wi-Fi is already connected: no join is needed.')
+    m.type(' ')
+    m.quit()
+    log = m.logtext()
+    assert log.count('PT_TEST WIFI_JOIN') == 1, log
+
+
+def rejoin_fail(m, model):
+    m.start()
+    m.wait_screen('Wi-Fi    radio off')
+    m.type('r')
+    m.wait_screen('Join failed: the saved network was not found.', 30)
+    m.type(' ')
+    m.wait_screen('Wi-Fi    network not found')
+    m.quit()
+
+
 def absent(m, model):
     m.start()
     m.wait_screen('no reply: check the card', 30)
@@ -569,10 +597,11 @@ LINES = b''.join(b'L%05d The quick brown fox jumps over the lazy dog. 0123456789
                  for i in range(400))
 
 CASES = {'menu': menu, 'telnet': telnet, 'ansi': ansi, 'config': config, 'connect-fail': connect_fail,
-         'absent': absent, 'serial': serial, 'serial-mute': serial_mute, 'serial-flow': serial_flow}
+         'rejoin': rejoin, 'rejoin-fail': rejoin_fail, 'absent': absent, 'serial': serial,
+         'serial-mute': serial_mute, 'serial-flow': serial_flow}
 
 
-SCENARIO = {'config': 'connect-fail'}
+SCENARIO = {'config': 'connect-fail', 'rejoin': 'offline-stall', 'rejoin-fail': 'offline-nonet'}
 
 
 def run_case(emulator, binary, folder, model, name):
@@ -704,7 +733,7 @@ def main():
             return
         cases = [(model, 'menu') for model in (464, 664, 6128)]
         cases += [(6128, 'telnet'), (464, 'telnet'), (6128, 'ansi'), (664, 'ansi'), (6128, 'connect-fail'),
-                  (6128, 'absent'), (464, 'serial'), (6128, 'serial'), (6128, 'serial-mute'),
+                  (6128, 'rejoin'), (464, 'rejoin-fail'), (6128, 'absent'), (464, 'serial'), (6128, 'serial'), (6128, 'serial-mute'),
                   (6128, 'config'), (464, 'config'), (6128, 'serial-flow')]
         if args.only:
             wanted = set(args.only.split(','))

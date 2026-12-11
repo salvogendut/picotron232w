@@ -672,6 +672,7 @@ act_connect:
     ld hl,msg_bad_port
 show_wait:
     call ui_msg
+key_wait:
     ld hl,msg_anykey
     call ui_text
     call ui_eol
@@ -691,27 +692,150 @@ act_rs232:
     call rs232_session
     jp pn_select_wifi
 
+; act_rejoin: the retry NETTEST makes, at the safe pace: the board's radio
+; driver is busy throughout. A working link is left alone; else the board is
+; asked to join its saved network and watched until it does.
 act_rejoin:
     ld a,(board_ok)
     or a
     jr z,need_board
-    ld hl,msg_joining
-    call ui_message
+    ld a,(profile)
+    ld (join_profile),a
+    xor a
+    ld (profile),a
+    call apply_profile
+    ld a,1
+    ld (pn_cancel),a            ; ESC stops waiting
+    call rejoin
+    push af
+    push de
+    push hl
+    xor a
+    ld (pn_cancel),a
+    ld a,(join_profile)
+    ld (profile),a
+    call apply_profile
+    pop hl
+    pop de
+    pop af
+    ret c                       ; joined: the menu shows the address
+    push de
+    call ui_msg
+    pop hl
+    ld a,h
+    or l
+    call nz,ui_text
+    jp key_wait
+
+; rejoin: one WIFI_CONNECT, then WIFI_STATUS a second after each answer
+; until the board is connected, reports a final state (1 no network, 4
+; failed, 6 radio off) or 35 s pass. Each reply may take 20 s. The firmware
+; answers the request at once and joins in the background, so its answer
+; says only that the join has started. Carry set when connected; else HL =
+; message and DE = more text or 0.
+rejoin:
+    call pn_status_slow
+    jp nc,.nostatus
+    ld a,(wifi_info+1)          ; connected
+    or a
+    ld hl,msg_join_up
+    ld de,0
+    ret nz                      ; carry clear
+    xor a
+    ld (join_secs),a
+    call join_progress
     call use_rxb
     xor a
     ld (pn_ch),a
-    ld a,1
-    ld (pn_cancel),a
     ld a,OP_JOIN
     ld hl,0
     ld bc,0
-    ld de,12000                 ; 40 s
-    call pn_request1
-    push af
-    xor a
-    ld (pn_cancel),a
-    pop af
-    jp pn_status
+    ld de,6000                  ; 20 s: the radio restarts first
+    call pn_command             ; a repeat would restart the join
+    jr c,.answered
+    cp 1
+    jr z,.stopped
+    jr .started                 ; answer lost: the status will tell
+.answered:
+    or a
+    jr z,.started
+    ld hl,msg_join_nossid
+    ld de,0
+    cp PN_BAD_ARGUMENT
+    ret z                       ; carry clear
+    call status_name
+    ex de,hl
+    ld hl,msg_join_refused
+    and a
+    ret
+.started:
+    call KL_TIME_PLEASE
+    ld (join_start),hl
+.poll:
+    call pn_status_slow
+    jr nc,.stopped
+    ld a,(wifi_info+1)
+    or a
+    scf
+    ret nz
+    ld a,(wifi_info)
+    ld hl,msg_join_nonet
+    cp 1
+    jr z,.failed
+    ld hl,msg_join_fail
+    cp 4
+    jr z,.failed
+    ld hl,msg_join_off
+    cp 6
+    jr z,.failed
+    call KL_TIME_PLEASE
+    ld de,(join_start)
+    or a
+    sbc hl,de                   ; ticks since the join started
+    ld bc,300
+    ld a,#FF
+.secs:
+    inc a
+    or a
+    sbc hl,bc
+    jr nc,.secs
+    ld (join_secs),a
+    ld hl,msg_join_timeout
+    cp 35
+    jr nc,.failed
+    call join_progress
+    ld hl,300
+    call set_timeout
+.wait:
+    call idle_check
+    jr c,.wait
+    or a
+    jr z,.poll
+.stopped:                       ; A = 1 ESC, else no reply
+    ld hl,msg_join_stopped
+    cp 1
+    jr z,.failed
+.silent:
+    ld hl,msg_join_silent
+.failed:
+    ld de,0
+    and a
+    ret
+.nostatus:
+    ld hl,msg_cancelled
+    cp 1
+    jr z,.failed
+    jr .silent
+
+; join_progress: seconds waited so far, on the message line.
+join_progress:
+    ld hl,msg_joining
+    call ui_msg
+    ld a,(join_secs)
+    call ui_dec8
+    ld hl,msg_joining_end
+    call ui_text
+    jp ui_eol
 
 act_refresh:
     call board_start

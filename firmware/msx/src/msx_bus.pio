@@ -1,0 +1,55 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; PICOTRON/232/W MSX I/O bus. Three state machines on one PIO block:
+;
+;   msx_read     answers I/O reads. The address goes out through the RX FIFO,
+;                two chained DMA channels fetch the matching 32-bit port-table
+;                entry (bits 0-7 data, bit 8 "drive") and put it in the TX FIFO.
+;                No CPU is involved, so the reply is ready about 0.2 us after
+;                /IORQ+/RD fall. The Z80 samples data about 0.7 us after that.
+;   msx_rnotify  reports each read address to core 1, but only once the read
+;                cycle has ended, so core 1 never changes an entry while the
+;                same read is still being served.
+;   msx_write    captures address and data of each I/O write for core 1.
+;
+; GPIO: D0-D7 GP4-11, A0-A7 GP12-19, IORD GP20, IOWR GP21, BUS_DIR GP26.
+; The GPIO numbers in 'wait' are absolute and must match pins.h.
+
+.program msx_read
+.side_set 1 opt                 ; side-set pin BUS_DIR; unchanged when omitted
+.wrap_target
+top:
+    wait 1 gpio 20 side 1       ; previous cycle over; U1 MSX -> Pico, /BUSDIR released
+    wait 0 gpio 20              ; /IORQ and /RD low: an I/O read has started
+    mov isr, null
+    in x, 22                    ; X = port table address >> 10 (set at start-up)
+    in pins, 8                  ; A0-A7
+    in null, 2                  ; ISR = table + 4 * address
+    push block                  ; DMA channel A turns this into a fetch
+    pull block                  ; DMA channel B returns the table entry
+    out pins, 8                 ; latch the data on GP4-11 (still inputs)
+    out y, 1                    ; drive flag
+    jmp !y top                  ; not one of our ports
+    jmp pin top                 ; read already over (jmp pin = IORD): never drive late
+    mov osr, ~null side 0       ; U1 turns toward the MSX first, /BUSDIR low
+    out pindirs, 8              ; then the Pico drives D0-D7 (U1's B side is input now)
+    wait 1 gpio 20              ; hold until the Z80 ends the read
+    mov osr, null
+    out pindirs, 8              ; the Pico lets go first; 'top' turns U1 back
+.wrap
+
+.program msx_rnotify
+.wrap_target
+    wait 1 gpio 20
+    wait 0 gpio 20
+    in pins, 8                  ; A0-A7
+    wait 1 gpio 20              ; report only after the cycle ended
+    push block
+.wrap
+
+.program msx_write
+.wrap_target
+    wait 1 gpio 21
+    wait 0 gpio 21 [7]          ; data is valid before /WR falls; settle anyway
+    in pins, 16                 ; GP4-19: bits 0-7 data, bits 8-15 address
+    push block
+.wrap

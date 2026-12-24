@@ -1,0 +1,27 @@
+PICOTRON/232/W MSX cartridge firmware
+
+This firmware is licensed under the GNU General Public License, version 3 or
+(at your option) any later version. The complete license is in
+licenses/GPL-3.0.txt.
+
+src/esp.c implements the command protocol of ESP8266-UNAPI-Firmware 1.6,
+Copyright (c) 2019 - 2026 Oduvaldo Pavan Junior, which is licensed under the
+GNU Lesser General Public License, version 2.1 or later
+(https://github.com/ducasp/ESP8266-UNAPI-Firmware). Its commands, replies,
+parameter checks and error codes are followed closely so that the ESP UNAPI
+BIOS and driver run unmodified. As LGPL-2.1 section 3 allows, that adapted
+work is conveyed here under the GNU GPL version 3 or later.
+
+Additional permission under GNU GPL version 3 section 7:
+For this firmware, permission is granted to combine and link it with the
+Raspberry Pi Pico SDK, CYW43 host driver and CYW43 radio firmware resources,
+including their versions pinned by build.py, and to convey the resulting
+firmware under the GNU GPL together with the respective notices and terms of
+those components. This permission does not relicense those components or
+remove their applicable conditions.
+
+The UF2 files link the Pico SDK, TinyUSB and the Arm GNU runtime; the Pico W
+and Pico 2 W images also link lwIP and the CYW43 driver and radio firmware.
+Their notices are in the licenses directory; keep them with redistributed
+binaries. The CYW43 terms allow its use on Raspberry Pi semiconductor devices
+only; these images are for Pico W and Pico 2 W modules.

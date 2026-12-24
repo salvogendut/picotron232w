@@ -99,6 +99,8 @@ def main():
     for name in ('bench', 'cpc'):
         assert (ROOT / f'firmware/pico-w/dist/picotron232w_{name}.uf2').is_file()
         assert (ROOT / f'firmware/pico-w/dist/pico-rs232/picotron232_pico_{name}.uf2').is_file()
+    for board in ('pico', 'pico_w', 'pico2', 'pico2_w'):
+        assert (ROOT / f'firmware/msx/dist/picotron232w_msx_{board}.uf2').is_file()
     assert not list((ROOT / 'software').rglob('USI4EWEN.*'))
     assert not list((ROOT / 'firmware/pico-w/dist').glob('rev_d*'))
     for p in (ROOT / 'software').rglob('*.BAS'):
@@ -110,7 +112,7 @@ def main():
         data = p.read_bytes()
         data.decode('ascii')
         assert data.endswith(b'\x1a') and b'\n' not in data.replace(b'\r\n', b''), p
-    for rel in ('firmware/pico-w', 'software/pico4ewenterm', 'software/picoterm', 'fabrication/v1.0'):
+    for rel in ('firmware/pico-w', 'firmware/msx', 'software/pico4ewenterm', 'software/picoterm', 'fabrication/v1.0'):
         folder = ROOT / rel
         manifest(folder, folder / 'SHA256SUMS', args.write)
     review = ROOT / 'docs/hardware/review/SHA256SUMS'

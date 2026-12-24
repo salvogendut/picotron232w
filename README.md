@@ -53,6 +53,14 @@ Fit one host connector, edge or MX4.
 | --- | --- | --- |
 | [![MSX cartridge, component side](docs/msx/msx-3d.png)](docs/msx/msx-3d.png) | [![MSX cartridge, back](docs/msx/msx-back-3d.png)](docs/msx/msx-back-3d.png) | [![MSX cartridge, top view](docs/msx/msx-top.png)](docs/msx/msx-top.png) |
 
+> [!WARNING]
+> **Untested on real hardware.** The MSX cartridge, its firmware and the MSX
+> software for it (MSX PICOTERM) have never been built or run on a real MSX.
+> They are provided as is, without warranty of any kind. We decline any
+> responsibility for malfunctions, data loss, or damage to your MSX, the
+> cartridge, the Pico or anything connected to them. Build and use them at
+> your own risk.
+
 **PICOTRON/232/W MSX 0.1** puts the Pico W, the DB9 and Wi-Fi on an MSX
 cartridge:
 
@@ -71,7 +79,7 @@ has not run on an MSX.
 [BOM](docs/msx/BOM.csv) · [accessories](docs/msx/assembly-accessories.csv) ·
 [KiCad project](hardware/msx/PICOTRON-232-W-MSX.kicad_pro) ·
 [Gerber/drill ZIP 0.1 (unreviewed)](fabrication/PICOTRON-232-W-MSX-0.1.zip) ·
-[firmware](firmware/msx/README.md)
+[firmware](firmware/msx/README.md) · [MSX PICOTERM](software/picoterm-msx/README.md)
 
 ## Photos from the CPC bench
 

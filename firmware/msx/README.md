@@ -13,6 +13,14 @@ UF2 file per Pico module:
 The builds without Wi-Fi leave 06h/07h and F2h undecoded, so the ESP UNAPI
 BIOS finds no device and stays out of the way.
 
+> [!WARNING]
+> **Untested on real hardware.** The MSX cartridge, its firmware and the MSX
+> software for it (MSX PICOTERM) have never been built or run on a real MSX.
+> They are provided as is, without warranty of any kind. We decline any
+> responsibility for malfunctions, data loss, or damage to your MSX, the
+> cartridge, the Pico or anything connected to them. Build and use them at
+> your own risk.
+
 **Status: built and host-tested, not yet run on an MSX.** No card has been
 made yet. The protocol, the 16550 model, the settings store and the PIO bus
 programs pass the tests below. Bus timing has been checked on a model only, and

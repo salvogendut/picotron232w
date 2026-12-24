@@ -1,0 +1,24 @@
+Reference,Quantity,Value,Suggested part,Footprint,Notes
+A1,1,Raspberry Pi Pico W / WH,Raspberry Pi Pico WH (or Pico 2 WH),PICOTRON:Pico_W_Socketed,"Module with male headers in 2 x 1x20 female sockets, 8.5 mm; USB left, antenna over the right-edge recess."
+C1 C2,2,100uF / 10V low ESR,Panasonic EEU-FR1A101,PICOTRON:CP_Radial_D5.0mm_P2.00mm,"Low ESR, D5 x H11 mm, 2 mm pitch."
+C3 C4 C5 C6 C7 C8,6,100nF,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,"Ceramic X7R, 5 mm pitch; decoupling U1, U2, U3, U4, U5, U6"
+C9 C10 C11 C12,4,220nF / 25V X7R,,PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm,"MAX3232 charge pump; ceramic X7R, 5 mm pitch."
+D1,1,1N5819,Vishay 1N5819,PICOTRON:D_DO-41_SOD81_P10.16mm_Horizontal,Band (cathode) toward VSYS.
+D2,1,3V3 POWER,,PICOTRON:LED_D3.0mm,3 mm green LED.
+D3,1,DB9 TX,,PICOTRON:LED_D3.0mm,3 mm red LED.
+D4,1,DB9 RX,,PICOTRON:LED_D3.0mm,3 mm green LED.
+D5,1,WI-FI (WHITE),,PICOTRON:LED_D3.0mm,"3 mm white LED, driven from GP28 through R4."
+J1,1,MSX CARTRIDGE EDGE,PCB edge contacts,PICOTRON:MSX_Cartridge_Edge_50,Order hard gold (ENIG minimum) with a 30-45 degree bevel; 1.6 mm board.
+J2,1,DB9 MALE / DCE,"DE-9 male, right angle, board-edge, housed",PICOTRON:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm,Wired DCE as on PICOTRON/232/W.
+JP1,1,SLOT 5V / FEED,,PICOTRON:PinHeader_1x02_P2.54mm_Vertical,Header + shunt; fitted = Pico powered from the slot.
+JP2,1,/WR / FLASH /WE,,PICOTRON:PinHeader_1x02_P2.54mm_Vertical,Header + shunt; fitted = U6 flash writable (leave open).
+Q1,1,2N3904,onsemi 2N3904 (TO-92),PICOTRON:TO-92_Inline,Open-collector /WAIT driver.
+R1 R2 R5 R6 R7,5,10k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,"Axial 0.25 W, 7.62 mm pitch."
+R3 R8 R9 R10,4,2.2k,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,"Axial 0.25 W, 7.62 mm pitch."
+R4,1,68,,PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,"Axial 0.25 W, 7.62 mm pitch."
+SW1,1,PICO RESET,,PICOTRON:SW_PUSH_6mm,Pico RUN reset; 6 mm tactile.
+U1 U2,2,SN74LVC245AN,Texas Instruments SN74LVC245AN,PICOTRON:DIP-20_W7.62mm,Genuine TI LVC only (relabelled LS245s fail); DIP socket recommended.
+U3,1,SN74LVC244AN,Texas Instruments SN74LVC244AN,PICOTRON:DIP-20_W7.62mm,Genuine TI LVC only; bank 2 inputs are hard grounded (open-drain /BUSDIR).
+U4,1,74HCT32N,"74HCT32 (TI SN74HCT32N, Nexperia 74HCT32N)",PICOTRON:DIP-14_W7.62mm,Runs from slot 5V; HC is not a substitute (TTL input levels needed).
+U5,1,MAX3232EPE+ / SP3232EEP,Analog Devices MAX3232EPE+ or MaxLinear SP3232EEP-L,PICOTRON:DIP-16_W7.62mm,3.3V part: MAX232 is not a substitute; socket it.
+U6,1,"SST39SF010A (UNAPI ROM, optional)",Microchip SST39SF010A-70-4C-PHE,PICOTRON:DIP-32_W15.24mm,Optional; 32-pin 600 mil socket; SST39SF020A/040 also fit.

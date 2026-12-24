@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "filename": "PICOTRON-232-W-MSX.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.2,
+        "min_via_diameter": 0.6,
+        "min_through_hole_diameter": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_copper_edge_clearance": 0.3
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.3,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12.0,
+        "wire_width": 6.0
+      },
+      {
+        "name": "Power",
+        "clearance": 0.2,
+        "track_width": 0.65,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12.0,
+        "wire_width": 6.0
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "/SLOT_5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SLOT_FEED"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/PICO_VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/+3V3_IO"
+      }
+    ]
+  }
+}

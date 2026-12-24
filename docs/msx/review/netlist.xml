@@ -1,0 +1,2295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>hardware/msx/PICOTRON-232-W-MSX.kicad_sch</source>
+    <date>2026-12-24T00:12:10</date>
+    <tool>Eeschema 10.0.8-1.fc45app1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>PICOTRON/232/W MSX by salvogendut 2026</title>
+        <company>salvogendut</company>
+        <rev>0.1</rev>
+        <date>2026-12-23</date>
+        <source>PICOTRON-232-W-MSX.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="A1">
+      <value>Raspberry Pi Pico W / WH</value>
+      <footprint>PICOTRON:Pico_W_Socketed</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:Pico_W_Socketed</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Pico_W_RP2040" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3992d6d-3ece-5c9f-85f9-a209fac37e2a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>100uF / 10V low ESR</value>
+      <footprint>PICOTRON:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C_Polarized" description="Polarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>af14e753-2c93-5db5-80d9-1c85f69a88f4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100uF / 10V low ESR</value>
+      <footprint>PICOTRON:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C_Polarized" description="Polarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fefb4ccf-f50d-5b02-a258-2dcc2e3c17d9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100nF / U1</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d3e9ae19-2ae4-5049-87de-26f47bc92249</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100nF / U2</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fbcad4f6-7592-5da0-82eb-601a0993d57b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100nF / U3</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>06866dce-e93d-57ac-b339-c53f32c97294</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF / U4</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb88fccd-6572-50ed-9d46-2b68fdedc646</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100nF / U5</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44e27b34-c543-50a9-a7fe-87800c36e779</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100nF / U6</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05fa2d39-1492-5fa8-8120-03815c9e98c0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>220nF / 25V X7R</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca36fe1b-a492-5f84-89d4-bc528b609937</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>220nF / 25V X7R</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de77faf3-49d1-5b46-80ee-d62f3e58b5dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>220nF / 25V X7R</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>723c12aa-e3bb-534c-8aca-a0f6eb58bdf5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>220nF / 25V X7R</value>
+      <footprint>PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>405a228e-0983-5873-8b26-6c39a7508921</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>1N5819</value>
+      <footprint>PICOTRON:D_DO-41_SOD81_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:D_DO-41_SOD81_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_D_Schottky" description="Schottky diode"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94edbe6e-2a0d-5ebe-9255-64219aa10a9b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>3V3 POWER</value>
+      <footprint>PICOTRON:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>131f0597-65bc-5acd-b53c-d4bf988107f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>DB9 TX</value>
+      <footprint>PICOTRON:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bcf73057-a3ac-53c2-a389-280735cda779</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>DB9 RX</value>
+      <footprint>PICOTRON:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1aea49ac-0d6e-5fdb-8927-8542505a17e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>WI-FI (WHITE)</value>
+      <footprint>PICOTRON:LED_D3.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:LED_D3.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_LED" description="Light emitting diode"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>410b4e6d-5f5c-5a9b-8ea2-e4f02f77a0fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>MSX CARTRIDGE EDGE</value>
+      <footprint>PICOTRON:MSX_Cartridge_Edge_50</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:MSX_Cartridge_Edge_50</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="MSX_Edge_50" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2eee6872-d3bf-5a09-a284-ac480826db0f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+            <pin num="50"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>DB9 MALE / DCE</value>
+      <footprint>PICOTRON:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="DB9_Male" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e769b65-82b9-5d20-8afd-e4d9140c2c1f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="0"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>SLOT 5V / FEED</value>
+      <footprint>PICOTRON:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="JP1_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61ca5970-c9ef-5ee8-9754-9831e3ef0a58</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP2">
+      <value>/WR / FLASH /WE</value>
+      <footprint>PICOTRON:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="JP2_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7531819-caa8-5fb3-8ae6-a87f26867cf2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>2N3904</value>
+      <footprint>PICOTRON:TO-92_Inline</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:TO-92_Inline</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Transistor_BJT_2N3904" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="NPN Transistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5bfd498-32af-5d63-a965-d01d7221a2fc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>10k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1be746ce-5e90-5f93-93ab-d150a1c0dc21</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab3e2f02-fb76-563d-9992-f38b3bc244c9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>2.2k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef8d5bc4-1f48-58e6-800a-915415eb7ff7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>68</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c4615d9-0188-5b96-85d0-3f6be3fbd6e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2ee4f91-45ee-55f8-893e-ff6d85b09c1f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9796356b-6cc1-58b9-9872-87df3eeb2704</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60d2391d-151b-5bcf-bc30-fa39379bf8a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>2.2k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d7903e89-455e-5580-992d-bdd66684854f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>2.2k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1bc6dba-c065-58d5-a378-3f6ba2341e87</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>2.2k</value>
+      <footprint>PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Device_R" description="Resistor"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32afde02-3e22-5b35-a844-a089897a5429</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>PICO RESET</value>
+      <footprint>PICOTRON:SW_PUSH_6mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:SW_PUSH_6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="Switch_SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>70d55720-4416-5590-bf56-a92ed2144b44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>GND</value>
+      <footprint>PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="TP1_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b84f5dcd-23f4-5736-956a-79b0cf35045c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>BUS_DIR</value>
+      <footprint>PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="TP2_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc8a595c-2468-5a9a-b21b-e6a39c913983</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>WAIT_EN</value>
+      <footprint>PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="TP3_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dac26353-d58f-55d3-8e89-9983fd520f57</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>WAIT_n</value>
+      <footprint>PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="TP4_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36b469c9-8361-5e15-b472-1773007663e2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>CLOCK</value>
+      <footprint>PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="TP5_Header" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88c0c2f4-f80a-58c6-a781-1cec6c972de7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>SN74LVC245AN</value>
+      <footprint>PICOTRON:DIP-20_W7.62mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DIP-20_W7.62mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="SN74LVC245AN" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77dc3b43-a258-50b7-b093-d846f0a04455</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>SN74LVC245AN</value>
+      <footprint>PICOTRON:DIP-20_W7.62mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DIP-20_W7.62mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="SN74LVC245AN" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>104f4e4e-9203-58db-88ab-39241deec6c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>SN74LVC244AN</value>
+      <footprint>PICOTRON:DIP-20_W7.62mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DIP-20_W7.62mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="SN74LVC244AN" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd2bf08d-52e5-5208-837a-e78cef3c1065</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>74HCT32N</value>
+      <footprint>PICOTRON:DIP-14_W7.62mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DIP-14_W7.62mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="74HCT32" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f10fbbd6-f6e3-5c55-b67a-33cf42a31909</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>MAX3232EPE+ / SP3232EEP</value>
+      <footprint>PICOTRON:DIP-16_W7.62mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DIP-16_W7.62mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="MAX3232_DIP" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee45709a-b1a6-5baa-bc6e-050291f22277</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>SST39SF010A (UNAPI ROM, optional)</value>
+      <footprint>PICOTRON:DIP-32_W15.24mm</footprint>
+      <fields>
+        <field name="Footprint">PICOTRON:DIP-32_W15.24mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PICOTRON" part="SST39SF010A" description=""/>
+      <property name="Sheetname" value="PICOTRON-232-W-MSX"/>
+      <property name="Sheetfile" value="PICOTRON-232-W-MSX.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61f18bb5-08fd-5c7c-8da2-8374170126d0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="PICOTRON" part="74HCT32">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74HCT32</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1B" type="input"/>
+        <pin num="3" name="1Y" type="output"/>
+        <pin num="4" name="2A" type="input"/>
+        <pin num="5" name="2B" type="input"/>
+        <pin num="6" name="2Y" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="3Y" type="output"/>
+        <pin num="9" name="3A" type="input"/>
+        <pin num="10" name="3B" type="input"/>
+        <pin num="11" name="4Y" type="output"/>
+        <pin num="12" name="4A" type="input"/>
+        <pin num="13" name="4B" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="DB9_Male">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DB9_Male</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="0" name="SHIELD" type="passive"/>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Device_C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Device_C_Polarized">
+      <description>Polarized capacitor</description>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Device_D_Schottky">
+      <description>Schottky diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Device_LED">
+      <description>Light emitting diode</description>
+      <footprints>
+        <fp>LED*</fp>
+        <fp>LED_SMD:*</fp>
+        <fp>LED_THT:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Light emitting diode</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Device_R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="JP1_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">JP1_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SLOT_5V" type="passive"/>
+        <pin num="2" name="FEED" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="JP2_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">JP2_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="/WR" type="passive"/>
+        <pin num="2" name="FLASH_/WE" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="MAX3232_DIP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MAX3232_DIP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="C1+" type="passive"/>
+        <pin num="2" name="V+" type="passive"/>
+        <pin num="3" name="C1-" type="passive"/>
+        <pin num="4" name="C2+" type="passive"/>
+        <pin num="5" name="C2-" type="passive"/>
+        <pin num="6" name="V-" type="passive"/>
+        <pin num="7" name="T2OUT" type="output"/>
+        <pin num="8" name="R2IN" type="input"/>
+        <pin num="9" name="R2OUT" type="output"/>
+        <pin num="10" name="T2IN" type="input"/>
+        <pin num="11" name="T1IN" type="input"/>
+        <pin num="12" name="R1OUT" type="output"/>
+        <pin num="13" name="R1IN" type="input"/>
+        <pin num="14" name="T1OUT" type="output"/>
+        <pin num="15" name="GND" type="power_in"/>
+        <pin num="16" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="MSX_Edge_50">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MSX_Edge_50</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~{CS1}" type="passive"/>
+        <pin num="2" name="~{CS2}" type="passive"/>
+        <pin num="3" name="~{CS12}" type="passive"/>
+        <pin num="4" name="~{SLTSL}" type="passive"/>
+        <pin num="5" name="RSV" type="passive"/>
+        <pin num="6" name="~{RFSH}" type="passive"/>
+        <pin num="7" name="~{WAIT}" type="passive"/>
+        <pin num="8" name="~{INT}" type="passive"/>
+        <pin num="9" name="~{M1}" type="passive"/>
+        <pin num="10" name="~{BUSDIR}" type="passive"/>
+        <pin num="11" name="~{IORQ}" type="passive"/>
+        <pin num="12" name="~{MERQ}" type="passive"/>
+        <pin num="13" name="~{WR}" type="passive"/>
+        <pin num="14" name="~{RD}" type="passive"/>
+        <pin num="15" name="~{RESET}" type="passive"/>
+        <pin num="16" name="RSV" type="passive"/>
+        <pin num="17" name="A9" type="passive"/>
+        <pin num="18" name="A15" type="passive"/>
+        <pin num="19" name="A11" type="passive"/>
+        <pin num="20" name="A10" type="passive"/>
+        <pin num="21" name="A7" type="passive"/>
+        <pin num="22" name="A6" type="passive"/>
+        <pin num="23" name="A12" type="passive"/>
+        <pin num="24" name="A8" type="passive"/>
+        <pin num="25" name="A14" type="passive"/>
+        <pin num="26" name="A13" type="passive"/>
+        <pin num="27" name="A1" type="passive"/>
+        <pin num="28" name="A0" type="passive"/>
+        <pin num="29" name="A3" type="passive"/>
+        <pin num="30" name="A2" type="passive"/>
+        <pin num="31" name="A5" type="passive"/>
+        <pin num="32" name="A4" type="passive"/>
+        <pin num="33" name="D1" type="passive"/>
+        <pin num="34" name="D0" type="passive"/>
+        <pin num="35" name="D3" type="passive"/>
+        <pin num="36" name="D2" type="passive"/>
+        <pin num="37" name="D5" type="passive"/>
+        <pin num="38" name="D4" type="passive"/>
+        <pin num="39" name="D7" type="passive"/>
+        <pin num="40" name="D6" type="passive"/>
+        <pin num="41" name="GND" type="passive"/>
+        <pin num="42" name="CLOCK" type="passive"/>
+        <pin num="43" name="GND" type="passive"/>
+        <pin num="44" name="SW1" type="passive"/>
+        <pin num="45" name="+5V" type="passive"/>
+        <pin num="46" name="SW2" type="passive"/>
+        <pin num="47" name="+5V" type="passive"/>
+        <pin num="48" name="+12V" type="passive"/>
+        <pin num="49" name="SOUNDIN" type="passive"/>
+        <pin num="50" name="-12V" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Pico_W_RP2040">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Pico_W_RP2040</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GP0_/_UART_TX" type="bidirectional"/>
+        <pin num="2" name="GP1_/_UART_RX" type="bidirectional"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="GP2_/_UART_CTS" type="bidirectional"/>
+        <pin num="5" name="GP3_/_UART_RTS" type="bidirectional"/>
+        <pin num="6" name="GP4_/_D0" type="bidirectional"/>
+        <pin num="7" name="GP5_/_D1" type="bidirectional"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="GP6_/_D2" type="bidirectional"/>
+        <pin num="10" name="GP7_/_D3" type="bidirectional"/>
+        <pin num="11" name="GP8_/_D4" type="bidirectional"/>
+        <pin num="12" name="GP9_/_D5" type="bidirectional"/>
+        <pin num="13" name="GND" type="power_in"/>
+        <pin num="14" name="GP10_/_D6" type="bidirectional"/>
+        <pin num="15" name="GP11_/_D7" type="bidirectional"/>
+        <pin num="16" name="GP12_/_A0" type="bidirectional"/>
+        <pin num="17" name="GP13_/_A1" type="bidirectional"/>
+        <pin num="18" name="GND" type="power_in"/>
+        <pin num="19" name="GP14_/_A2" type="bidirectional"/>
+        <pin num="20" name="GP15_/_A3" type="bidirectional"/>
+        <pin num="21" name="GP16_/_A4" type="bidirectional"/>
+        <pin num="22" name="GP17_/_A5" type="bidirectional"/>
+        <pin num="23" name="GND" type="power_in"/>
+        <pin num="24" name="GP18_/_A6" type="bidirectional"/>
+        <pin num="25" name="GP19_/_A7" type="bidirectional"/>
+        <pin num="26" name="GP20_/_IORD_n" type="bidirectional"/>
+        <pin num="27" name="GP21_/_IOWR_n" type="bidirectional"/>
+        <pin num="28" name="GND" type="power_in"/>
+        <pin num="29" name="GP22_/_RESET_n" type="bidirectional"/>
+        <pin num="30" name="RUN" type="bidirectional"/>
+        <pin num="31" name="GP26_/_BUS_DIR" type="bidirectional"/>
+        <pin num="32" name="GP27_/_WAIT_EN" type="bidirectional"/>
+        <pin num="33" name="AGND" type="power_in"/>
+        <pin num="34" name="GP28_/_WIFI_LED" type="bidirectional"/>
+        <pin num="35" name="ADC_VREF" type="input"/>
+        <pin num="36" name="3V3_OUT" type="power_out"/>
+        <pin num="37" name="3V3_EN" type="input"/>
+        <pin num="38" name="GND" type="power_in"/>
+        <pin num="39" name="VSYS" type="power_in"/>
+        <pin num="40" name="VBUS_/_USB_ONLY" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="SN74LVC244AN">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC244AN</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1OE_n" type="input"/>
+        <pin num="2" name="A0" type="input"/>
+        <pin num="3" name="Y7" type="output"/>
+        <pin num="4" name="A1" type="input"/>
+        <pin num="5" name="Y6" type="output"/>
+        <pin num="6" name="A2" type="input"/>
+        <pin num="7" name="Y5" type="output"/>
+        <pin num="8" name="A3" type="input"/>
+        <pin num="9" name="Y4" type="output"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="A4" type="input"/>
+        <pin num="12" name="Y3" type="output"/>
+        <pin num="13" name="A5" type="input"/>
+        <pin num="14" name="Y2" type="output"/>
+        <pin num="15" name="A6" type="input"/>
+        <pin num="16" name="Y1" type="output"/>
+        <pin num="17" name="A7" type="input"/>
+        <pin num="18" name="Y0" type="output"/>
+        <pin num="19" name="2OE_n" type="input"/>
+        <pin num="20" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="SN74LVC245AN">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC245AN</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DIR_/_A_to_B" type="input"/>
+        <pin num="2" name="A0" type="bidirectional"/>
+        <pin num="3" name="A1" type="bidirectional"/>
+        <pin num="4" name="A2" type="bidirectional"/>
+        <pin num="5" name="A3" type="bidirectional"/>
+        <pin num="6" name="A4" type="bidirectional"/>
+        <pin num="7" name="A5" type="bidirectional"/>
+        <pin num="8" name="A6" type="bidirectional"/>
+        <pin num="9" name="A7" type="bidirectional"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="B7" type="bidirectional"/>
+        <pin num="12" name="B6" type="bidirectional"/>
+        <pin num="13" name="B5" type="bidirectional"/>
+        <pin num="14" name="B4" type="bidirectional"/>
+        <pin num="15" name="B3" type="bidirectional"/>
+        <pin num="16" name="B2" type="bidirectional"/>
+        <pin num="17" name="B1" type="bidirectional"/>
+        <pin num="18" name="B0" type="bidirectional"/>
+        <pin num="19" name="OE_n" type="input"/>
+        <pin num="20" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="SST39SF010A">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SST39SF010A</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="NC_/_A18" type="passive"/>
+        <pin num="2" name="A16" type="input"/>
+        <pin num="3" name="A15" type="input"/>
+        <pin num="4" name="A12" type="input"/>
+        <pin num="5" name="A7" type="input"/>
+        <pin num="6" name="A6" type="input"/>
+        <pin num="7" name="A5" type="input"/>
+        <pin num="8" name="A4" type="input"/>
+        <pin num="9" name="A3" type="input"/>
+        <pin num="10" name="A2" type="input"/>
+        <pin num="11" name="A1" type="input"/>
+        <pin num="12" name="A0" type="input"/>
+        <pin num="13" name="DQ0" type="bidirectional"/>
+        <pin num="14" name="DQ1" type="bidirectional"/>
+        <pin num="15" name="DQ2" type="bidirectional"/>
+        <pin num="16" name="VSS" type="power_in"/>
+        <pin num="17" name="DQ3" type="bidirectional"/>
+        <pin num="18" name="DQ4" type="bidirectional"/>
+        <pin num="19" name="DQ5" type="bidirectional"/>
+        <pin num="20" name="DQ6" type="bidirectional"/>
+        <pin num="21" name="DQ7" type="bidirectional"/>
+        <pin num="22" name="CE_n" type="input"/>
+        <pin num="23" name="A10" type="input"/>
+        <pin num="24" name="OE_n" type="input"/>
+        <pin num="25" name="A11" type="input"/>
+        <pin num="26" name="A9" type="input"/>
+        <pin num="27" name="A8" type="input"/>
+        <pin num="28" name="A13" type="input"/>
+        <pin num="29" name="A14" type="input"/>
+        <pin num="30" name="NC_/_A17" type="passive"/>
+        <pin num="31" name="WE_n" type="input"/>
+        <pin num="32" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Switch_SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="TP1_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TP1_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="TP2_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TP2_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BUS_DIR" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="TP3_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TP3_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="WAIT_EN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="TP4_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TP4_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="WAIT_n" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="TP5_Header">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TP5_Header</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CLOCK" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PICOTRON" part="Transistor_BJT_2N3904">
+      <description>0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92</description>
+      <docs>https://www.onsemi.com/pub/Collateral/2N3903-D.PDF</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">2N3904</field>
+        <field name="Footprint">Package_TO_SOT_THT:TO-92_Inline</field>
+        <field name="Datasheet">https://www.onsemi.com/pub/Collateral/2N3903-D.PDF</field>
+        <field name="Description">0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92</field>
+        <field name="Sim.Device">NPN</field>
+        <field name="Sim.Pins">1=E 2=B 3=C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="E" type="passive"/>
+        <pin num="2" name="B" type="input"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="PICOTRON">
+      <uri>${KIPRJMOD}/lib/PICOTRON.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3_IO" class="Power,Default">
+      <node ref="A1" pin="36" pinfunction="3V3_OUT_36" pintype="power_out"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="VCC_20" pintype="power_in"/>
+      <node ref="U2" pin="1" pinfunction="DIR_/_A_to_B_1" pintype="input"/>
+      <node ref="U2" pin="20" pinfunction="VCC_20" pintype="power_in"/>
+      <node ref="U3" pin="20" pinfunction="VCC_20" pintype="power_in"/>
+      <node ref="U5" pin="16" pinfunction="VCC_16" pintype="power_in"/>
+    </net>
+    <net code="2" name="/A0" class="Default">
+      <node ref="J1" pin="28" pinfunction="A0_28" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="A0_2" pintype="bidirectional"/>
+      <node ref="U6" pin="12" pinfunction="A0_12" pintype="input"/>
+    </net>
+    <net code="3" name="/A1" class="Default">
+      <node ref="J1" pin="27" pinfunction="A1_27" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="A1_3" pintype="bidirectional"/>
+      <node ref="U6" pin="11" pinfunction="A1_11" pintype="input"/>
+    </net>
+    <net code="4" name="/A2" class="Default">
+      <node ref="J1" pin="30" pinfunction="A2_30" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="A2_4" pintype="bidirectional"/>
+      <node ref="U6" pin="10" pinfunction="A2_10" pintype="input"/>
+    </net>
+    <net code="5" name="/A3" class="Default">
+      <node ref="J1" pin="29" pinfunction="A3_29" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="A3_5" pintype="bidirectional"/>
+      <node ref="U6" pin="9" pinfunction="A3_9" pintype="input"/>
+    </net>
+    <net code="6" name="/A4" class="Default">
+      <node ref="J1" pin="32" pinfunction="A4_32" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="A4_6" pintype="bidirectional"/>
+      <node ref="U6" pin="8" pinfunction="A4_8" pintype="input"/>
+    </net>
+    <net code="7" name="/A5" class="Default">
+      <node ref="J1" pin="31" pinfunction="A5_31" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="A5_7" pintype="bidirectional"/>
+      <node ref="U6" pin="7" pinfunction="A5_7" pintype="input"/>
+    </net>
+    <net code="8" name="/A6" class="Default">
+      <node ref="J1" pin="22" pinfunction="A6_22" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="A6_8" pintype="bidirectional"/>
+      <node ref="U6" pin="6" pinfunction="A6_6" pintype="input"/>
+    </net>
+    <net code="9" name="/A7" class="Default">
+      <node ref="J1" pin="21" pinfunction="A7_21" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="A7_9" pintype="bidirectional"/>
+      <node ref="U6" pin="5" pinfunction="A7_5" pintype="input"/>
+    </net>
+    <net code="10" name="/A8" class="Default">
+      <node ref="J1" pin="24" pinfunction="A8_24" pintype="passive"/>
+      <node ref="U6" pin="27" pinfunction="A8_27" pintype="input"/>
+    </net>
+    <net code="11" name="/A9" class="Default">
+      <node ref="J1" pin="17" pinfunction="A9_17" pintype="passive"/>
+      <node ref="U6" pin="26" pinfunction="A9_26" pintype="input"/>
+    </net>
+    <net code="12" name="/A10" class="Default">
+      <node ref="J1" pin="20" pinfunction="A10_20" pintype="passive"/>
+      <node ref="U6" pin="23" pinfunction="A10_23" pintype="input"/>
+    </net>
+    <net code="13" name="/A11" class="Default">
+      <node ref="J1" pin="19" pinfunction="A11_19" pintype="passive"/>
+      <node ref="U6" pin="25" pinfunction="A11_25" pintype="input"/>
+    </net>
+    <net code="14" name="/A12" class="Default">
+      <node ref="J1" pin="23" pinfunction="A12_23" pintype="passive"/>
+      <node ref="U6" pin="4" pinfunction="A12_4" pintype="input"/>
+    </net>
+    <net code="15" name="/A13" class="Default">
+      <node ref="J1" pin="26" pinfunction="A13_26" pintype="passive"/>
+      <node ref="U6" pin="28" pinfunction="A13_28" pintype="input"/>
+    </net>
+    <net code="16" name="/A14" class="Default">
+      <node ref="J1" pin="25" pinfunction="A14_25" pintype="passive"/>
+      <node ref="U6" pin="29" pinfunction="A14_29" pintype="input"/>
+    </net>
+    <net code="17" name="/A15" class="Default">
+      <node ref="J1" pin="18" pinfunction="A15_18" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="A15_3" pintype="input"/>
+    </net>
+    <net code="18" name="/BUSDIR_n" class="Default">
+      <node ref="J1" pin="10" pinfunction="~{BUSDIR}_10" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="Y4_9" pintype="output"/>
+    </net>
+    <net code="19" name="/BUS_DIR" class="Default">
+      <node ref="A1" pin="31" pinfunction="GP26_/_BUS_DIR_31" pintype="bidirectional"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="BUS_DIR_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="DIR_/_A_to_B_1" pintype="input"/>
+      <node ref="U3" pin="19" pinfunction="2OE_n_19" pintype="input"/>
+    </net>
+    <net code="20" name="/C1_MINUS" class="Default">
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="C1-_3" pintype="passive"/>
+    </net>
+    <net code="21" name="/C1_PLUS" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="C1+_1" pintype="passive"/>
+    </net>
+    <net code="22" name="/C2_MINUS" class="Default">
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="C2-_5" pintype="passive"/>
+    </net>
+    <net code="23" name="/C2_PLUS" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="C2+_4" pintype="passive"/>
+    </net>
+    <net code="24" name="/CLOCK" class="Default">
+      <node ref="J1" pin="42" pinfunction="CLOCK_42" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="CLOCK_1" pintype="passive"/>
+    </net>
+    <net code="25" name="/D0" class="Default">
+      <node ref="J1" pin="34" pinfunction="D0_34" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="A0_2" pintype="bidirectional"/>
+      <node ref="U6" pin="13" pinfunction="DQ0_13" pintype="bidirectional"/>
+    </net>
+    <net code="26" name="/D1" class="Default">
+      <node ref="J1" pin="33" pinfunction="D1_33" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="A1_3" pintype="bidirectional"/>
+      <node ref="U6" pin="14" pinfunction="DQ1_14" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="/D2" class="Default">
+      <node ref="J1" pin="36" pinfunction="D2_36" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="A2_4" pintype="bidirectional"/>
+      <node ref="U6" pin="15" pinfunction="DQ2_15" pintype="bidirectional"/>
+    </net>
+    <net code="28" name="/D3" class="Default">
+      <node ref="J1" pin="35" pinfunction="D3_35" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="A3_5" pintype="bidirectional"/>
+      <node ref="U6" pin="17" pinfunction="DQ3_17" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="/D4" class="Default">
+      <node ref="J1" pin="38" pinfunction="D4_38" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="A4_6" pintype="bidirectional"/>
+      <node ref="U6" pin="18" pinfunction="DQ4_18" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="/D5" class="Default">
+      <node ref="J1" pin="37" pinfunction="D5_37" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="A5_7" pintype="bidirectional"/>
+      <node ref="U6" pin="19" pinfunction="DQ5_19" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="/D6" class="Default">
+      <node ref="J1" pin="40" pinfunction="D6_40" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="A6_8" pintype="bidirectional"/>
+      <node ref="U6" pin="20" pinfunction="DQ6_20" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="/D7" class="Default">
+      <node ref="J1" pin="39" pinfunction="D7_39" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="A7_9" pintype="bidirectional"/>
+      <node ref="U6" pin="21" pinfunction="DQ7_21" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="/FLASH_WE_n" class="Default">
+      <node ref="JP2" pin="2" pinfunction="FLASH_/WE_2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U6" pin="31" pinfunction="WE_n_31" pintype="input"/>
+    </net>
+    <net code="34" name="/GND" class="Default">
+      <node ref="A1" pin="13" pinfunction="GND_13" pintype="power_in"/>
+      <node ref="A1" pin="18" pinfunction="GND_18" pintype="power_in"/>
+      <node ref="A1" pin="23" pinfunction="GND_23" pintype="power_in"/>
+      <node ref="A1" pin="28" pinfunction="GND_28" pintype="power_in"/>
+      <node ref="A1" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="A1" pin="33" pinfunction="AGND_33" pintype="power_in"/>
+      <node ref="A1" pin="38" pinfunction="GND_38" pintype="power_in"/>
+      <node ref="A1" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J1" pin="41" pinfunction="GND_41" pintype="passive"/>
+      <node ref="J1" pin="43" pinfunction="GND_43" pintype="passive"/>
+      <node ref="J2" pin="0" pinfunction="SHIELD_0" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="E_1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U1" pin="19" pinfunction="OE_n_19" pintype="input"/>
+      <node ref="U2" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U2" pin="19" pinfunction="OE_n_19" pintype="input"/>
+      <node ref="U3" pin="1" pinfunction="1OE_n_1" pintype="input"/>
+      <node ref="U3" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U3" pin="11" pinfunction="A4_11" pintype="input"/>
+      <node ref="U3" pin="13" pinfunction="A5_13" pintype="input"/>
+      <node ref="U3" pin="15" pinfunction="A6_15" pintype="input"/>
+      <node ref="U3" pin="17" pinfunction="A7_17" pintype="input"/>
+      <node ref="U3" pin="8" pinfunction="A3_8" pintype="input"/>
+      <node ref="U4" pin="10" pinfunction="3B_10" pintype="input"/>
+      <node ref="U4" pin="12" pinfunction="4A_12" pintype="input"/>
+      <node ref="U4" pin="13" pinfunction="4B_13" pintype="input"/>
+      <node ref="U4" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U4" pin="9" pinfunction="3A_9" pintype="input"/>
+      <node ref="U5" pin="15" pinfunction="GND_15" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="NC_/_A18_1" pintype="passive"/>
+      <node ref="U6" pin="16" pinfunction="VSS_16" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="A16_2" pintype="input"/>
+      <node ref="U6" pin="30" pinfunction="NC_/_A17_30" pintype="passive"/>
+    </net>
+    <net code="35" name="/IORD_3V3_n" class="Default">
+      <node ref="A1" pin="26" pinfunction="GP20_/_IORD_n_26" pintype="bidirectional"/>
+      <node ref="U3" pin="18" pinfunction="Y0_18" pintype="output"/>
+    </net>
+    <net code="36" name="/IORD_n" class="Default">
+      <node ref="U3" pin="2" pinfunction="A0_2" pintype="input"/>
+      <node ref="U4" pin="3" pinfunction="1Y_3" pintype="output"/>
+    </net>
+    <net code="37" name="/IORQ_n" class="Default">
+      <node ref="J1" pin="11" pinfunction="~{IORQ}_11" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="1A_1" pintype="input"/>
+      <node ref="U4" pin="4" pinfunction="2A_4" pintype="input"/>
+    </net>
+    <net code="38" name="/IOWR_3V3_n" class="Default">
+      <node ref="A1" pin="27" pinfunction="GP21_/_IOWR_n_27" pintype="bidirectional"/>
+      <node ref="U3" pin="16" pinfunction="Y1_16" pintype="output"/>
+    </net>
+    <net code="39" name="/IOWR_n" class="Default">
+      <node ref="U3" pin="4" pinfunction="A1_4" pintype="input"/>
+      <node ref="U4" pin="6" pinfunction="2Y_6" pintype="output"/>
+    </net>
+    <net code="40" name="/LED_PWR_A" class="Default">
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="41" name="/LED_RX_A" class="Default">
+      <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+    </net>
+    <net code="42" name="/LED_TX_A" class="Default">
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="43" name="/LED_WIFI_A" class="Default">
+      <node ref="D5" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+    </net>
+    <net code="44" name="/MSX_RESET_n" class="Default">
+      <node ref="J1" pin="15" pinfunction="~{RESET}_15" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="A2_6" pintype="input"/>
+    </net>
+    <net code="45" name="/PA0" class="Default">
+      <node ref="A1" pin="16" pinfunction="GP12_/_A0_16" pintype="bidirectional"/>
+      <node ref="U2" pin="18" pinfunction="B0_18" pintype="bidirectional"/>
+    </net>
+    <net code="46" name="/PA1" class="Default">
+      <node ref="A1" pin="17" pinfunction="GP13_/_A1_17" pintype="bidirectional"/>
+      <node ref="U2" pin="17" pinfunction="B1_17" pintype="bidirectional"/>
+    </net>
+    <net code="47" name="/PA2" class="Default">
+      <node ref="A1" pin="19" pinfunction="GP14_/_A2_19" pintype="bidirectional"/>
+      <node ref="U2" pin="16" pinfunction="B2_16" pintype="bidirectional"/>
+    </net>
+    <net code="48" name="/PA3" class="Default">
+      <node ref="A1" pin="20" pinfunction="GP15_/_A3_20" pintype="bidirectional"/>
+      <node ref="U2" pin="15" pinfunction="B3_15" pintype="bidirectional"/>
+    </net>
+    <net code="49" name="/PA4" class="Default">
+      <node ref="A1" pin="21" pinfunction="GP16_/_A4_21" pintype="bidirectional"/>
+      <node ref="U2" pin="14" pinfunction="B4_14" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="/PA5" class="Default">
+      <node ref="A1" pin="22" pinfunction="GP17_/_A5_22" pintype="bidirectional"/>
+      <node ref="U2" pin="13" pinfunction="B5_13" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="/PA6" class="Default">
+      <node ref="A1" pin="24" pinfunction="GP18_/_A6_24" pintype="bidirectional"/>
+      <node ref="U2" pin="12" pinfunction="B6_12" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="/PA7" class="Default">
+      <node ref="A1" pin="25" pinfunction="GP19_/_A7_25" pintype="bidirectional"/>
+      <node ref="U2" pin="11" pinfunction="B7_11" pintype="bidirectional"/>
+    </net>
+    <net code="53" name="/PD0" class="Default">
+      <node ref="A1" pin="6" pinfunction="GP4_/_D0_6" pintype="bidirectional"/>
+      <node ref="U1" pin="18" pinfunction="B0_18" pintype="bidirectional"/>
+    </net>
+    <net code="54" name="/PD1" class="Default">
+      <node ref="A1" pin="7" pinfunction="GP5_/_D1_7" pintype="bidirectional"/>
+      <node ref="U1" pin="17" pinfunction="B1_17" pintype="bidirectional"/>
+    </net>
+    <net code="55" name="/PD2" class="Default">
+      <node ref="A1" pin="9" pinfunction="GP6_/_D2_9" pintype="bidirectional"/>
+      <node ref="U1" pin="16" pinfunction="B2_16" pintype="bidirectional"/>
+    </net>
+    <net code="56" name="/PD3" class="Default">
+      <node ref="A1" pin="10" pinfunction="GP7_/_D3_10" pintype="bidirectional"/>
+      <node ref="U1" pin="15" pinfunction="B3_15" pintype="bidirectional"/>
+    </net>
+    <net code="57" name="/PD4" class="Default">
+      <node ref="A1" pin="11" pinfunction="GP8_/_D4_11" pintype="bidirectional"/>
+      <node ref="U1" pin="14" pinfunction="B4_14" pintype="bidirectional"/>
+    </net>
+    <net code="58" name="/PD5" class="Default">
+      <node ref="A1" pin="12" pinfunction="GP9_/_D5_12" pintype="bidirectional"/>
+      <node ref="U1" pin="13" pinfunction="B5_13" pintype="bidirectional"/>
+    </net>
+    <net code="59" name="/PD6" class="Default">
+      <node ref="A1" pin="14" pinfunction="GP10_/_D6_14" pintype="bidirectional"/>
+      <node ref="U1" pin="12" pinfunction="B6_12" pintype="bidirectional"/>
+    </net>
+    <net code="60" name="/PD7" class="Default">
+      <node ref="A1" pin="15" pinfunction="GP11_/_D7_15" pintype="bidirectional"/>
+      <node ref="U1" pin="11" pinfunction="B7_11" pintype="bidirectional"/>
+    </net>
+    <net code="61" name="/PICO_CTS" class="Default">
+      <node ref="A1" pin="4" pinfunction="GP2_/_UART_CTS_4" pintype="bidirectional"/>
+      <node ref="U5" pin="9" pinfunction="R2OUT_9" pintype="output"/>
+    </net>
+    <net code="62" name="/PICO_RTS" class="Default">
+      <node ref="A1" pin="5" pinfunction="GP3_/_UART_RTS_5" pintype="bidirectional"/>
+      <node ref="U5" pin="10" pinfunction="T2IN_10" pintype="input"/>
+    </net>
+    <net code="63" name="/PICO_RUN" class="Default">
+      <node ref="A1" pin="30" pinfunction="RUN_30" pintype="bidirectional"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="64" name="/PICO_RX" class="Default">
+      <node ref="A1" pin="2" pinfunction="GP1_/_UART_RX_2" pintype="bidirectional"/>
+      <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U5" pin="12" pinfunction="R1OUT_12" pintype="output"/>
+    </net>
+    <net code="65" name="/PICO_TX" class="Default">
+      <node ref="A1" pin="1" pinfunction="GP0_/_UART_TX_1" pintype="bidirectional"/>
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U5" pin="11" pinfunction="T1IN_11" pintype="input"/>
+    </net>
+    <net code="66" name="/PICO_VSYS" class="Power,Default">
+      <node ref="A1" pin="39" pinfunction="VSYS_39" pintype="power_in"/>
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+    </net>
+    <net code="67" name="/Q1_B" class="Default">
+      <node ref="Q1" pin="2" pinfunction="B_2" pintype="input"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="68" name="/RD_n" class="Default">
+      <node ref="J1" pin="14" pinfunction="~{RD}_14" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="1B_2" pintype="input"/>
+      <node ref="U6" pin="24" pinfunction="OE_n_24" pintype="input"/>
+    </net>
+    <net code="69" name="/RESET_3V3_n" class="Default">
+      <node ref="A1" pin="29" pinfunction="GP22_/_RESET_n_29" pintype="bidirectional"/>
+      <node ref="U3" pin="14" pinfunction="Y2_14" pintype="output"/>
+    </net>
+    <net code="70" name="/RS232_CTS" class="Default">
+      <node ref="J2" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="U5" pin="8" pinfunction="R2IN_8" pintype="input"/>
+    </net>
+    <net code="71" name="/RS232_RTS" class="Default">
+      <node ref="J2" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="U5" pin="7" pinfunction="T2OUT_7" pintype="output"/>
+    </net>
+    <net code="72" name="/RS232_RX" class="Default">
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U5" pin="13" pinfunction="R1IN_13" pintype="input"/>
+    </net>
+    <net code="73" name="/RS232_TX" class="Default">
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U5" pin="14" pinfunction="T1OUT_14" pintype="output"/>
+    </net>
+    <net code="74" name="/SLOT_5V" class="Power,Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="J1" pin="45" pinfunction="+5V_45" pintype="passive"/>
+      <node ref="J1" pin="47" pinfunction="+5V_47" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="SLOT_5V_1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+      <node ref="U6" pin="32" pinfunction="VDD_32" pintype="power_in"/>
+    </net>
+    <net code="75" name="/SLOT_FEED" class="Power,Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="FEED_2" pintype="passive"/>
+    </net>
+    <net code="76" name="/SLTSL_n" class="Default">
+      <node ref="J1" pin="4" pinfunction="~{SLTSL}_4" pintype="passive"/>
+      <node ref="U6" pin="22" pinfunction="CE_n_22" pintype="input"/>
+    </net>
+    <net code="77" name="/VMINUS" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="U5" pin="6" pinfunction="V-_6" pintype="passive"/>
+    </net>
+    <net code="78" name="/VPLUS" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="V+_2" pintype="passive"/>
+    </net>
+    <net code="79" name="/WAIT_EN" class="Default">
+      <node ref="A1" pin="32" pinfunction="GP27_/_WAIT_EN_32" pintype="bidirectional"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="WAIT_EN_1" pintype="passive"/>
+    </net>
+    <net code="80" name="/WAIT_n" class="Default">
+      <node ref="J1" pin="7" pinfunction="~{WAIT}_7" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="WAIT_n_1" pintype="passive"/>
+    </net>
+    <net code="81" name="/WIFI_LED" class="Default">
+      <node ref="A1" pin="34" pinfunction="GP28_/_WIFI_LED_34" pintype="bidirectional"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="82" name="/WR_n" class="Default">
+      <node ref="J1" pin="13" pinfunction="~{WR}_13" pintype="passive"/>
+      <node ref="JP2" pin="1" pinfunction="/WR_1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="2B_5" pintype="input"/>
+    </net>
+    <net code="83" name="unconnected-(A1-3V3_EN-Pad37)" class="Default">
+      <node ref="A1" pin="37" pinfunction="3V3_EN_37" pintype="input+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(A1-ADC_VREF-Pad35)" class="Default">
+      <node ref="A1" pin="35" pinfunction="ADC_VREF_35" pintype="input+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(A1-VBUS_{slash}_USB_ONLY-Pad40)" class="Default">
+      <node ref="A1" pin="40" pinfunction="VBUS_/_USB_ONLY_40" pintype="power_in+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(J1-+12V-Pad48)" class="Default">
+      <node ref="J1" pin="48" pinfunction="+12V_48" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(J1--12V-Pad50)" class="Default">
+      <node ref="J1" pin="50" pinfunction="-12V_50" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(J1-RSV-Pad5)" class="Default">
+      <node ref="J1" pin="5" pinfunction="RSV_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(J1-RSV-Pad16)" class="Default">
+      <node ref="J1" pin="16" pinfunction="RSV_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(J1-SOUNDIN-Pad49)" class="Default">
+      <node ref="J1" pin="49" pinfunction="SOUNDIN_49" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(J1-SW1-Pad44)" class="Default">
+      <node ref="J1" pin="44" pinfunction="SW1_44" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(J1-SW2-Pad46)" class="Default">
+      <node ref="J1" pin="46" pinfunction="SW2_46" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(J1-~{CS1}-Pad1)" class="Default">
+      <node ref="J1" pin="1" pinfunction="~{CS1}_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(J1-~{CS2}-Pad2)" class="Default">
+      <node ref="J1" pin="2" pinfunction="~{CS2}_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(J1-~{CS12}-Pad3)" class="Default">
+      <node ref="J1" pin="3" pinfunction="~{CS12}_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(J1-~{INT}-Pad8)" class="Default">
+      <node ref="J1" pin="8" pinfunction="~{INT}_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(J1-~{M1}-Pad9)" class="Default">
+      <node ref="J1" pin="9" pinfunction="~{M1}_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(J1-~{MERQ}-Pad12)" class="Default">
+      <node ref="J1" pin="12" pinfunction="~{MERQ}_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(J1-~{RFSH}-Pad6)" class="Default">
+      <node ref="J1" pin="6" pinfunction="~{RFSH}_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(J2-Pad1)" class="Default">
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(J2-Pad4)" class="Default">
+      <node ref="J2" pin="4" pinfunction="4_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(J2-Pad6)" class="Default">
+      <node ref="J2" pin="6" pinfunction="6_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(J2-Pad9)" class="Default">
+      <node ref="J2" pin="9" pinfunction="9_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U3-Y3-Pad12)" class="Default">
+      <node ref="U3" pin="12" pinfunction="Y3_12" pintype="output+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U3-Y5-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="Y5_7" pintype="output+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U3-Y6-Pad5)" class="Default">
+      <node ref="U3" pin="5" pinfunction="Y6_5" pintype="output+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U3-Y7-Pad3)" class="Default">
+      <node ref="U3" pin="3" pinfunction="Y7_3" pintype="output+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U4-3Y-Pad8)" class="Default">
+      <node ref="U4" pin="8" pinfunction="3Y_8" pintype="output+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U4-4Y-Pad11)" class="Default">
+      <node ref="U4" pin="11" pinfunction="4Y_11" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

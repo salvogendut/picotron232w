@@ -1,0 +1,106 @@
+{
+  "picoterm_com_sha256": "8838c7d97b032f844be803918d054cf3e88bb1af4972e03cf530e9ae22515660",
+  "machine": "Philips NMS 8250 (MSX2, 50 Hz), Nextor 2.1 SunriseIDE, openMSXnet UNAPINET",
+  "speed": {
+    "flood_bytes": 81012,
+    "flood_jiffies_50hz": 218,
+    "bytes_per_second": 18581
+  },
+  "cases": [
+    {
+      "case": "Main menu without network",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Connect without UNAPI explains",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Configuration page",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Settings saved",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "RS232 menu and missing UART",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Quit restores DOS, settings reload",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "UNAPI found through the RAM helper",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Host prompt filled with the last host",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Telnet by host name: negotiation and banner",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Keys",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Typing with the server echoing",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "ANSI page",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Scrolling 100 lines",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Flood of 81012 bytes (18581 bytes/s)",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Session bar",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Host closes",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Connection refused",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Raw TCP",
+      "result": "PASS",
+      "failed": []
+    },
+    {
+      "case": "Hang up",
+      "result": "PASS",
+      "failed": []
+    }
+  ]
+}

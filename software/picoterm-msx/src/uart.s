@@ -21,7 +21,11 @@ FLOW_NONE equ 0
 FLOW_XON  equ 1
 FLOW_RTS  equ 2
 
-RS_ROUND equ 2                  ; drains of 256 bytes per pass
+RS_ROUND equ 16                 ; drains of 256 bytes per pass: up to 4 KB,
+                                ; all of RXBUF. With 512 bytes, a flood at
+                                ; 115200 baud outran the screen flushes,
+                                ; and RTS/CTS left the line idle a third
+                                ; of the time.
 
 ; uart_ports: the register ports for cfg_port into ur_data, ur_lsr, ur_msr,
 ; ur_mcr. A = base.

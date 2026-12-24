@@ -1,7 +1,7 @@
 ; session.s - terminal sessions over the TCP/IP UNAPI and the 16550.
 ;
-; Each pass of a session loop reads what has arrived (up to 1 KB from TCP,
-; 512 bytes from the UART), renders it into the RAM rows, flushes them to
+; Each pass of a session loop reads what has arrived (up to 4 KB from TCP
+; or the UART), renders it into the RAM rows, flushes them to
 ; VRAM once, then handles the keyboard and sends what was typed. Scrolling
 ; costs no VRAM work until the flush, so a block of many lines is copied
 ; to the screen only once.

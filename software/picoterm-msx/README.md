@@ -17,9 +17,10 @@ pointers, and each pass copies the changed rows to VRAM in one block.
 > cartridge, the Pico or anything connected to them. Build and use them at
 > your own risk.
 
-So far PICOTERM MSX has run only in the openMSX emulator, with the
-openMSXnet TCP/IP bridge (see [Build and test](#build-and-test)). Its RS232
-side has not run anywhere, because openMSX has no 16550.
+Its TCP side is tested in the openMSX emulator with the openMSXnet TCP/IP
+bridge, and its RS232 side in the [1983](https://github.com/salvogendut/1983)
+emulator, whose PICOTRON MSX card emulates the cartridge's 16550 (see
+[Build and test](#build-and-test)).
 
 ## What you need
 
@@ -86,8 +87,9 @@ save last until you quit.
 | I | Theme | **white**, green, amber, MSX blue, paper. "custom" appears after F or G. |
 | F / G | Text / background colour | The MSX colours 1–15, by number and name. The two are never set the same. |
 
-**Flow control.** The cartridge's receive queue holds 4 KB. When a drain
-finds it backing up, PICOTERM holds the other end: it sends XOFF (and XON
+**Flow control.** The cartridge's receive queue holds 4 KB, and each pass
+of the session reads up to 4 KB of it. When a pass finds a full 4 KB
+waiting, PICOTERM holds the other end: it sends XOFF (and XON
 once the queue is short again), or, with RTS/CTS, it drops RTS. With
 XON/XOFF, an XOFF from the other end holds your typing until its XON. With
 RTS/CTS, typing waits while CTS is off.
@@ -172,8 +174,11 @@ renders them at about **18,500 bytes per second**: faster than a
 own copying takes about 30% of that time; PICOTERM's drawing loop takes
 about the same. [Last test results](review/openmsx-tests.json).
 
-The PICOTRON cartridge's ESP UNAPI BIOS has not been measured. Its speed,
-and the 16550 path, will set what a real MSX reaches.
+Over RS232, 1983's PICOTRON MSX card on the same machine delivers 1,000
+lines of 75 bytes at 115200 baud to PICOTERM at the line's own rate
+(11,396 bytes per second, against 11,520 at most), without losing a byte,
+with RTS/CTS or with no flow control. A real 16550 and the cartridge's ESP
+UNAPI BIOS have not been measured.
 
 ## Build and test
 
@@ -205,7 +210,12 @@ Telnet and raw TCP hosts run on localhost. The cases cover:
 - scrolling and the speed flood;
 - the session bar, a host closing, a refused connection, and raw TCP.
 
-openMSX has no 16550, so the RS232 path is not tested.
+openMSX has no 16550, so those tests do not cover RS232. The RS232 path
+was tested by hand in [1983](https://github.com/salvogendut/1983) with
+`--picotron`, a scripted host on its PTY (`/tmp/1983-picotron`) and
+`LINK=1` in PICOTERM.CFG: the 16550 found at 80h and at 20h, keys and
+echo, an ANSI page with a cursor-position report, and the speed flood
+with RTS/CTS and with no flow control. XON/XOFF has not been tested.
 
 | Address | Use |
 | --- | --- |

@@ -325,6 +325,25 @@ def bom():
         w.writerow([' '.join(refs), len(refs), value, part, foot, notes])
     (DOC / 'BOM.csv').write_text(out.getvalue())
 
+def accessories():
+    """Parts the BOM does not list: sockets, shunts and connector hardware (as docs/hardware)."""
+    import csv, io
+    out = io.StringIO(); w = csv.writer(out, lineterminator='\n')
+    w.writerow(['Item', 'Quantity', 'Constraint'])
+    w.writerows([
+        ['Pico W socket strip', 2, '1x20 female; 2.54mm; 17.78mm row spacing; model height 8.5mm'],
+        ['1x20 male header', 2, 'Only for a Pico W / Pico 2 W bought without headers; solder to the Pico'],
+        ['DIP20 socket', 3, 'Optional U1/U2/U3; 7.62mm row spacing'],
+        ['DIP14 socket', 1, 'Optional U4; 7.62mm row spacing'],
+        ['DIP16 socket', 1, 'Recommended for U5; 7.62mm row spacing; makes a MAX3232/SP3232 swap easy'],
+        ['DIP32 socket', 1, 'Recommended for U6 if fitted; 15.24mm (wide) row spacing; program the SST39SF010A '
+                            'before fitting: ESPUNAPI_IO.rom at 0x4000-0x7FFF and the rest erased (FFh)'],
+        ['2.54mm jumper shunt', 2, 'JP1 fitted = Pico powered from the slot; JP2 leave open '
+                                   '(fit only to rewrite U6 in place); omitted from renders'],
+        ['DB9 jack screws or board locks', 2, '4-40 UNC; only if the DB9 comes without them'],
+    ])
+    (DOC / 'assembly-accessories.csv').write_text(out.getvalue())
+
 def build():
     d.schematic()
     sch = HW / (NAME + '.kicad_sch')
@@ -338,7 +357,7 @@ def build():
     sch.write_text(dump(tree) + '\n')
     for tab in ('sym-lib-table', 'fp-lib-table'):
         f = HW / tab; f.write_text(f.read_text().replace('PICOTRON/232/W', 'PICOTRON/232/W MSX'))
-    footprints(); project(); bom()
+    footprints(); project(); bom(); accessories()
     (HW / 'placement.json').write_text(json.dumps({'_board_top': T, **{r: list(v) for r, v in positions.items()}}, indent=2) + '\n')
     print(TITLE + ':', len(positions), 'footprints')
 

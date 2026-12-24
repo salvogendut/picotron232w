@@ -105,7 +105,7 @@ reviewed the layout, and the MSX firmware is not written yet. Order gold
 fingers with a bevelled edge.
 
 [Design notes](docs/msx/README.md) · [schematic PDF](docs/msx/schematic.pdf) ·
-[BOM](docs/msx/BOM.csv) · [KiCad project](hardware/msx/PICOTRON-232-W-MSX.kicad_pro) ·
+[BOM](docs/msx/BOM.csv) · [accessories](docs/msx/assembly-accessories.csv) · [KiCad project](hardware/msx/PICOTRON-232-W-MSX.kicad_pro) ·
 [Gerber/drill ZIP 0.1 (unreviewed)](fabrication/PICOTRON-232-W-MSX-0.1.zip) ·
 [manufacturing notes](fabrication/msx-0.1/README.txt)
 

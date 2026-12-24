@@ -15,9 +15,11 @@ has been fabricated or measured yet, and the MSX firmware is not written. The
 CPC board and its firmware are unchanged.
 
 - [KiCad project](../../hardware/msx/PICOTRON-232-W-MSX.kicad_pro), [schematic PDF](schematic.pdf), [BOM](BOM.csv)
+- [Gerber/drill ZIP 0.1](../../fabrication/PICOTRON-232-W-MSX-0.1.zip) and [manufacturing notes](../../fabrication/msx-0.1/README.txt): unreviewed, for a prototype order only
 - Generators: [`msx_design.py`](../../scripts/msx_design.py) (schematic, library, placement, BOM),
   [`msx_layout.py`](../../scripts/msx_layout.py) (board, routing hand-off, ground planes),
-  [`msx_render.py`](../../scripts/msx_render.py) (renders)
+  [`msx_render.py`](../../scripts/msx_render.py) (renders),
+  [`msx_fabrication.py`](../../scripts/msx_fabrication.py) (Gerbers, drills, zip, drill/outline check)
 
 ## What it does
 
@@ -170,6 +172,7 @@ Run on KiCad 10.0.8 with Freerouting 2.5.0.
 | Freerouting | complete: 184 connections, 0 unrouted | [routed.ses](review/routed.ses) |
 | DRC, before the finish step | thermal spokes starved on 10 GND pads | [drc-pre.rpt](review/drc-pre.rpt) |
 | DRC, final, with schematic parity | **0 violations, 0 unconnected pads, 0 footprint errors** | [drc.rpt](review/drc.rpt) |
+| Gerbers and drills | 398 plated and 2 non-plated holes match the PCB pads and vias; outline closed, same vertices as the PCB | [`msx_fabrication.py`](../../scripts/msx_fabrication.py) |
 
 The routed board has 1710 track segments and 155 vias. Signal tracks are
 0.2–0.3 mm and power tracks 0.65 mm, with 0.25 mm routing clearance against a
@@ -210,6 +213,7 @@ $P scripts/msx_layout.py finish docs/msx/review/drc-pre.rpt
 $K pcb drc --schematic-parity hardware/msx/PICOTRON-232-W-MSX.kicad_pcb --output docs/msx/review/drc.rpt
 $K sch export pdf hardware/msx/PICOTRON-232-W-MSX.kicad_sch --output docs/msx/schematic.pdf
 python3 scripts/msx_render.py
+python3 scripts/msx_fabrication.py
 ```
 
 Freerouting's result can differ from run to run. The checked-in board is the

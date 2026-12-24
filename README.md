@@ -42,6 +42,7 @@ remain open.
 | Test from CPC BASIC | [DIAG.BAS / disk](software/diagnostics/README.md), [NETTEST.BAS / disk](software/nettest/README.md) |
 | Use a terminal on the CPC | [PICOTERM](software/picoterm/README.md): 80-column ANSI/ASCII over Wi-Fi/Telnet or RS232; [PICO4EWEN](software/pico4ewenterm/README.md): Ewenterm port |
 | Build and verify | [Development guide](DEVELOPMENT.md), [firmware reference](firmware/pico-w/README.md) |
+| See the MSX cartridge version (design study, unbuilt) | [MSX section](#msx-cartridge-design-study), [design notes](docs/msx/README.md) |
 
 ## USB setup and status
 
@@ -77,6 +78,36 @@ These are renders of the native board. Fit one host connector. Optional DIP
 sockets and the JP3 shunt are omitted; dimensions and mating fit still need
 checks with the purchased parts. Custom models and local KiCad libraries are
 included; standard models come from the KiCad 10 library.
+
+## MSX cartridge (design study)
+
+| Component side | Back | Top |
+| --- | --- | --- |
+| [![MSX cartridge, component side](docs/msx/msx-3d.png)](docs/msx/msx-3d.png) | [![MSX cartridge, back](docs/msx/msx-back-3d.png)](docs/msx/msx-back-3d.png) | [![MSX cartridge, top view](docs/msx/msx-top.png)](docs/msx/msx-top.png) |
+
+**PICOTRON/232/W MSX 0.1** puts the same Pico W, DB9 RS232 port and Wi-Fi on an
+MSX cartridge. It is laid out like the MSXhdmi cartridge: Pico across the top,
+interface chips in a row above the contacts, signal names printed beside the
+fingers.
+
+- **Wi-Fi through Oduvaldo Pavan Junior's ESP UNAPI.** The Pico W presents the
+  ESP interface of the SM-X/OCM machines at I/O ports 06h/07h (plus F2h). His
+  BIOS and RAM driver, and the UNAPI programs that use them (HGET, TELNET,
+  SNTP, MSXHUB and others), should run unmodified.
+- **RS232 as a 16550 UART** at 80h, register-compatible with the msx-ram-serial
+  card, so its FOSSIL driver and the software built on it work unchanged.
+- **Optional ROM:** an SST39SF010A holds the 16 KB UNAPI BIOS. It is
+  write-protected unless JP2 is fitted.
+
+**Status: unbuilt.** ERC and DRC are clean, the board is routed and the
+Gerbers pass a drill and outline check. No board has been made, nobody has
+reviewed the layout, and the MSX firmware is not written yet. Order gold
+fingers with a bevelled edge.
+
+[Design notes](docs/msx/README.md) · [schematic PDF](docs/msx/schematic.pdf) ·
+[BOM](docs/msx/BOM.csv) · [KiCad project](hardware/msx/PICOTRON-232-W-MSX.kicad_pro) ·
+[Gerber/drill ZIP 0.1 (unreviewed)](fabrication/PICOTRON-232-W-MSX-0.1.zip) ·
+[manufacturing notes](fabrication/msx-0.1/README.txt)
 
 ## Photos from the CPC bench
 

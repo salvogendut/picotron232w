@@ -14,12 +14,14 @@ The builds without Wi-Fi leave 06h/07h and F2h undecoded, so the ESP UNAPI
 BIOS finds no device and stays out of the way.
 
 > [!WARNING]
-> **Untested on real hardware.** The MSX cartridge, its firmware and the MSX
-> software for it (MSX PICOTERM) have never been built or run on a real MSX.
-> They are provided as is, without warranty of any kind. We decline any
-> responsibility for malfunctions, data loss, or damage to your MSX, the
-> cartridge, the Pico or anything connected to them. Build and use them at
-> your own risk.
+> **The cartridge is untested on real hardware.** The MSX cartridge and its
+> firmware have never been built or run on a real MSX. Of the MSX software,
+> only MSX PICOTERM's Telnet side has run on a real machine: a OneChipBook,
+> through its built-in ESP-01S Wi-Fi module and UNAPI firmware. Its RS232
+> side has run only in an emulator. All of it is provided as is, without
+> warranty of any kind. We decline any responsibility for malfunctions, data
+> loss, or damage to your MSX, the cartridge, the Pico or anything connected
+> to them. Build and use them at your own risk.
 
 **Status: built and host-tested, not yet run on an MSX.** No card has been
 made yet. The protocol, the 16550 model, the settings store and the PIO bus

@@ -69,7 +69,7 @@ last until you quit.
 | | Format (RS232) | 8N1, no RTS/CTS. The board fixes this. |
 | P | Bus pacing | **auto** (fast or safe), safe, fast, turbo (see [Turbo](#turbo-and-board-firmware-100)) |
 | E | Emulation | **ANSI** or ASCII |
-| L | Local echo | **auto** (on for raw TCP, off when a Telnet server echoes and for RS232), on, off |
+| L | Local echo | **auto** (on for Telnet unless the server echoes; off for raw TCP and RS232), on, off |
 | N | Return sends | **auto** (CR+LF for TCP, CR for RS232), CR, CR+LF |
 | K | DEL sends | **127** or 8 |
 | I | Theme | **white**, green, amber, CPC blue, paper. "custom" appears after F, G or H. |

@@ -1,4 +1,4 @@
-# PICOTRON/232/W C128 — design study 0.1
+# PICOTRON/232/W C128 — untested prototype 0.1
 
 A Commodore 128 expansion-port version of PICOTRON/232/W: a Raspberry Pi Pico
 on a cartridge board, with the same DB9 RS232 port and, on a Pico W or
@@ -12,18 +12,20 @@ chip. Its line goes either to the DB9 or to a Hayes-style Wi-Fi modem inside the
 [![Top view](c128-top.png)](c128-top.png)
 
 > [!WARNING]
-> **The cartridge is untested on real hardware.** The C128 cartridge, its
+> **The cartridge is an untested prototype.** The C128 cartridge, its
 > firmware and its software have never been built or run on a real C128 or
 > C64. All of it is provided as is, without warranty of any kind. We decline
 > any responsibility for malfunctions, data loss, or damage to your C128 or
 > C64, the cartridge, the Pico or anything connected to them. Build and use
 > them at your own risk.
 
-**Status: unbuilt design study.** Scripts generate the schematic and a routed
+**Status: untested prototype.** Scripts generate the schematic and a routed
 two-layer PCB, and KiCad ERC/DRC check them ([results](#checks)). Nothing has
-been fabricated or measured. The [firmware](../../firmware/c128/README.md)
-builds for Pico, Pico W, Pico 2 and Pico 2 W and passes its host tests and
-PIO bus model. It has not run on a C128. The CPC and MSX boards are unchanged.
+been fabricated or measured. The 0.1 silkscreen, schematic and manufacturing
+notes still call this revision a design study. The
+[firmware](../../firmware/c128/README.md) builds for Pico, Pico W, Pico 2 and
+Pico 2 W and passes its host tests and PIO bus model. It has not run on a
+C128. The CPC and MSX boards are unchanged.
 
 - [KiCad project](../../hardware/c128/PICOTRON-232-W-C128.kicad_pro), [schematic PDF](schematic.pdf), [BOM](BOM.csv),
   [sockets, shunts and DB9 hardware](assembly-accessories.csv)

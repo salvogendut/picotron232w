@@ -7,8 +7,9 @@
 An **RS232 and Wi-Fi interface for the Amstrad CPC**, built around a Raspberry
 Pi Pico W / WH. A plain Pico / Pico H runs the RS232-only firmware on the same
 board. The 110 × 100 mm through-hole carrier has a MAX3232 DB9 port and
-alternative CPC edge and MX4 connectors. [MSX](#msx-cartridge) and
-[Commodore 128](#commodore-128-cartridge) cartridge versions are in design.
+alternative CPC edge and MX4 connectors. An [MSX cartridge](#msx-cartridge) is
+in design, and a [Commodore 128 cartridge](#commodore-128-cartridge) is an
+untested prototype.
 
 **Status:** built and working. NETTEST and DIAG pass, and PICO4EWN has reached
 a remote Telnet server over Wi-Fi and a Sun SPARCstation 20 over the DB9. Bus
@@ -90,7 +91,7 @@ has not run on an MSX.
 | [![C128 cartridge, component side](docs/c128/c128-3d.png)](docs/c128/c128-3d.png) | [![C128 cartridge, back](docs/c128/c128-back-3d.png)](docs/c128/c128-back-3d.png) | [![C128 cartridge, top view](docs/c128/c128-top.png)](docs/c128/c128-top.png) |
 
 > [!WARNING]
-> **The cartridge is untested on real hardware.** The C128 cartridge, its
+> **The C128 cartridge is an untested prototype.** The cartridge, its
 > firmware and PICOTERM-128 have never been built or run on a real C128.
 > PICOTERM-128 has run only in the [1986](https://github.com/salvogendut/1986)
 > emulator, whose PICOTRON/232/W card models the cartridge. All of it is
@@ -109,8 +110,8 @@ expansion-port cartridge:
 - **PICOTERM-128:** an 80-column Telnet and RS232 terminal for CP/M 3 on the
   VDC display.
 
-**Status: unbuilt design study.** ERC and DRC are clean and the board is
-routed, but no board has been made or reviewed. Check the edge contact
+**Status: untested prototype.** ERC and DRC are clean and the board is
+routed, but no board has been made, reviewed or tested. Check the edge contact
 orientation against a real C128 before you power a card. The
 [firmware](firmware/c128/README.md) builds for Pico W, Pico 2 W and, RS232
 only, Pico and Pico 2. It passes its host tests and PIO bus model but has not

@@ -10,7 +10,7 @@ terminal engine. It runs on the C128's Z80 and draws on the VDC 80-column
 display.
 
 > [!WARNING]
-> **Untested on real hardware.** The C128 cartridge, its firmware and
+> **Untested prototype.** The C128 cartridge, its firmware and
 > PICOTERM-128 have never been built or run on a real C128. PICOTERM-128 has
 > run only in the [1986](https://github.com/salvogendut/1986) emulator,
 > whose PICOTRON/232/W card models the cartridge. All of it is provided as

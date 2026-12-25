@@ -11,17 +11,18 @@ One UF2 file per Pico module:
 | Pico 2 (no Wi-Fi) | `picotron232w_c128_pico2.uf2` | the same, on RP2350 |
 
 > [!WARNING]
-> **The cartridge is untested on real hardware.** The C128 cartridge, its
+> **The cartridge is an untested prototype.** The C128 cartridge, its
 > firmware and its software have never been built or run on a real C128 or
 > C64. All of it is provided as is, without warranty of any kind. We decline
 > any responsibility for malfunctions, data loss, or damage to your C128 or
 > C64, the cartridge, the Pico or anything connected to them. Build and use
 > them at your own risk.
 
-**Status: built and host-tested, not yet run on a C128.** No card has been
-made yet. The 6551 model, the modem, the settings store and the PIO bus
-programs pass the tests below. Bus timing has been checked on a model only;
-nothing has been measured on a C128. Treat the first card as a bring-up board.
+**Status: untested prototype.** The firmware builds and passes its host tests
+but has not run on a C128, and no card has been made yet. The 6551 model, the
+modem, the settings store and the PIO bus programs pass the tests below. Bus
+timing has been checked on a model only; nothing has been measured on a C128.
+Treat the first card as a bring-up board.
 
 > **Flash only these files onto the C128 card's Pico.** The CPC and MSX
 > firmware use the same GPIOs for other jobs and would fight the C128 data

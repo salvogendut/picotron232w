@@ -1,0 +1,8 @@
+Item,Quantity,Constraint
+Pico W socket strip,2,1x20 female; 2.54mm; 17.78mm row spacing; model height 8.5mm
+1x20 male header,2,Only for a Pico W / Pico 2 W bought without headers; solder to the Pico
+DIP20 socket,2,Optional U1/U2; 7.62mm row spacing
+DIP16 socket,2,Optional U3; recommended for U4 (makes a MAX3232/SP3232 swap easy)
+2.54mm jumper shunt,3,JP1 fitted = Pico powered from the port; JP2 on 1-2 (I/O1); JP3 on 1-2 (/NMI); omitted from renders
+DB9 jack screws or board locks,2,4-40 UNC; only if the DB9 comes without them
+Cable strain relief,1,The card has no shell or mounting holes: support the DB9 cable so it does not lever the edge connector

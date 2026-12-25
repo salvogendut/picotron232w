@@ -1,0 +1,788 @@
+[
+  {
+    "ref": "J1",
+    "key": "C128_Expansion_Edge_44",
+    "value": "C64/C128 EXPANSION EDGE",
+    "foot": "PICOTRON:C128_Expansion_Edge_44",
+    "x": 38.1,
+    "y": 132.08,
+    "nets": {
+      "1": "GND",
+      "22": "GND",
+      "A": "GND",
+      "Z": "GND",
+      "2": "SLOT_5V",
+      "3": "SLOT_5V",
+      "4": "IRQ_n",
+      "5": "R_W",
+      "7": "IO1_n",
+      "10": "IO2_n",
+      "C": "C128_RESET_n",
+      "D": "NMI_n",
+      "E": "PHI2",
+      "14": "D7",
+      "15": "D6",
+      "16": "D5",
+      "17": "D4",
+      "18": "D3",
+      "19": "D2",
+      "20": "D1",
+      "21": "D0",
+      "Y": "A0",
+      "X": "A1",
+      "W": "A2",
+      "V": "A3",
+      "U": "A4"
+    },
+    "angle": 0,
+    "uuid": "82e86a7a-bff5-516d-b3e9-3da96f6631a7"
+  },
+  {
+    "ref": "A1",
+    "key": "Pico_W_RP2040",
+    "value": "Raspberry Pi Pico W / WH",
+    "foot": "PICOTRON:Pico_W_Socketed",
+    "x": 279.4,
+    "y": 81.28,
+    "nets": {
+      "3": "GND",
+      "8": "GND",
+      "13": "GND",
+      "18": "GND",
+      "23": "GND",
+      "28": "GND",
+      "33": "GND",
+      "38": "GND",
+      "1": "PICO_TX",
+      "2": "PICO_RX",
+      "4": "PICO_CTS",
+      "5": "PICO_RTS",
+      "6": "PD0",
+      "7": "PD1",
+      "9": "PD2",
+      "10": "PD3",
+      "11": "PD4",
+      "12": "PD5",
+      "14": "PD6",
+      "15": "PD7",
+      "16": "PA0",
+      "17": "PA1",
+      "19": "PA2",
+      "20": "PA3",
+      "21": "PA4",
+      "22": "PHI2_3V3",
+      "24": "IOWR_3V3_n",
+      "25": "IORD_3V3_n",
+      "26": "RESET_3V3_n",
+      "27": "BUS_DIR",
+      "29": "INT_EN",
+      "30": "PICO_RUN",
+      "31": "SPARE26",
+      "32": "SPARE27",
+      "34": "WIFI_LED",
+      "36": "+3V3_IO",
+      "39": "PICO_VSYS"
+    },
+    "angle": 0,
+    "uuid": "8aca6e27-99cd-5d6f-a7ee-34b1fadba9b4"
+  },
+  {
+    "ref": "U1",
+    "key": "SN74LVC245AN",
+    "value": "SN74LVC245AN",
+    "foot": "PICOTRON:DIP-20_W7.62mm",
+    "x": 160.02,
+    "y": 63.5,
+    "nets": {
+      "1": "BUS_DIR",
+      "10": "GND",
+      "19": "GND",
+      "20": "+3V3_IO",
+      "2": "PD0",
+      "3": "PD1",
+      "4": "PD2",
+      "5": "PD3",
+      "6": "PD4",
+      "7": "PD5",
+      "8": "PD6",
+      "9": "PD7",
+      "18": "D0",
+      "17": "D1",
+      "16": "D2",
+      "15": "D3",
+      "14": "D4",
+      "13": "D5",
+      "12": "D6",
+      "11": "D7"
+    },
+    "angle": 0,
+    "uuid": "15d1a398-cc11-5702-a616-6b204b8631b3"
+  },
+  {
+    "ref": "U2",
+    "key": "SN74LVC244AN",
+    "value": "SN74LVC244AN",
+    "foot": "PICOTRON:DIP-20_W7.62mm",
+    "x": 160.02,
+    "y": 127.0,
+    "nets": {
+      "1": "GND",
+      "19": "GND",
+      "10": "GND",
+      "20": "+3V3_IO",
+      "2": "A1",
+      "18": "PA1",
+      "4": "A2",
+      "16": "PA2",
+      "6": "A3",
+      "14": "PA3",
+      "8": "A4",
+      "12": "PA4",
+      "11": "PHI2",
+      "9": "PHI2_3V3",
+      "13": "IOWR_n",
+      "7": "IOWR_3V3_n",
+      "15": "IORD_n",
+      "5": "IORD_3V3_n",
+      "17": "A0",
+      "3": "PA0"
+    },
+    "angle": 0,
+    "uuid": "998dc72d-9d91-5762-952e-b97657c609ff"
+  },
+  {
+    "ref": "U3",
+    "key": "74HCT138",
+    "value": "74HCT138N",
+    "foot": "PICOTRON:DIP-16_W7.62mm",
+    "x": 160.02,
+    "y": 190.5,
+    "nets": {
+      "1": "R_W",
+      "2": "GND",
+      "3": "GND",
+      "4": "IOSEL_n",
+      "5": "GND",
+      "6": "PHI2",
+      "8": "GND",
+      "14": "IORD_n",
+      "15": "IOWR_n",
+      "16": "SLOT_5V"
+    },
+    "angle": 0,
+    "uuid": "32a4a50d-5817-50bc-95a3-27a6c427a1bd"
+  },
+  {
+    "ref": "JP2",
+    "key": "JP2_Header",
+    "value": "/IO1 $DE00 / SELECT / /IO2 $DF00",
+    "foot": "PICOTRON:PinHeader_1x03_P2.54mm_Vertical",
+    "x": 215.9,
+    "y": 177.8,
+    "nets": {
+      "1": "IO1_n",
+      "2": "IOSEL_n",
+      "3": "IO2_n"
+    },
+    "angle": 0,
+    "uuid": "19bf3374-8618-5967-b926-cea2bac72665"
+  },
+  {
+    "ref": "R8",
+    "key": "Device_R",
+    "value": "10k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 215.9,
+    "y": 203.2,
+    "nets": {
+      "1": "IOSEL_n",
+      "2": "SLOT_5V"
+    },
+    "angle": 0,
+    "uuid": "8be76970-5d1e-59e5-bb8f-6c744637af4c"
+  },
+  {
+    "ref": "Q1",
+    "key": "Transistor_BJT_2N3904",
+    "value": "2N3904",
+    "foot": "PICOTRON:TO-92_Inline",
+    "x": 254.0,
+    "y": 228.6,
+    "nets": {
+      "1": "GND",
+      "2": "Q1_B",
+      "3": "INT_OC"
+    },
+    "angle": 0,
+    "uuid": "b2cf9c2a-4cb1-5e99-8101-012440f94648"
+  },
+  {
+    "ref": "R3",
+    "key": "Device_R",
+    "value": "2.2k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 226.06,
+    "y": 228.6,
+    "nets": {
+      "1": "INT_EN",
+      "2": "Q1_B"
+    },
+    "angle": 0,
+    "uuid": "c0d02839-cc08-571d-b2e4-9a65486d8f32"
+  },
+  {
+    "ref": "R2",
+    "key": "Device_R",
+    "value": "10k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 226.06,
+    "y": 254.0,
+    "nets": {
+      "1": "INT_EN",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "cbf8110d-50c0-5603-9653-91e1e2994400"
+  },
+  {
+    "ref": "JP3",
+    "key": "JP3_Header",
+    "value": "/NMI (SwiftLink) / INT / /IRQ",
+    "foot": "PICOTRON:PinHeader_1x03_P2.54mm_Vertical",
+    "x": 279.4,
+    "y": 228.6,
+    "nets": {
+      "1": "NMI_n",
+      "2": "INT_OC",
+      "3": "IRQ_n"
+    },
+    "angle": 0,
+    "uuid": "86476a31-532f-5738-b2c2-3a00bf74a9a0"
+  },
+  {
+    "ref": "R1",
+    "key": "Device_R",
+    "value": "10k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 226.06,
+    "y": 152.4,
+    "nets": {
+      "1": "BUS_DIR",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "98da3bd4-e48a-59e2-9fbf-ef4540b857fc"
+  },
+  {
+    "ref": "R6",
+    "key": "Device_R",
+    "value": "4.7k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 226.06,
+    "y": 279.4,
+    "nets": {
+      "1": "C128_RESET_n",
+      "2": "RESET_3V3_n"
+    },
+    "angle": 0,
+    "uuid": "ac6d3a27-98aa-5560-bff5-85df50b5b2d9"
+  },
+  {
+    "ref": "R7",
+    "key": "Device_R",
+    "value": "10k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 226.06,
+    "y": 304.8,
+    "nets": {
+      "1": "RESET_3V3_n",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "f69a1608-b453-5290-b6ff-cb7729f045e6"
+  },
+  {
+    "ref": "JP1",
+    "key": "JP1_Header",
+    "value": "SLOT 5V / FEED",
+    "foot": "PICOTRON:PinHeader_1x02_P2.54mm_Vertical",
+    "x": 48.26,
+    "y": 264.16,
+    "nets": {
+      "1": "SLOT_5V",
+      "2": "SLOT_FEED"
+    },
+    "angle": 0,
+    "uuid": "062883d9-1674-5606-8728-3858f2b39eb7"
+  },
+  {
+    "ref": "D1",
+    "key": "Device_D_Schottky",
+    "value": "1N5819",
+    "foot": "PICOTRON:D_DO-41_SOD81_P10.16mm_Horizontal",
+    "x": 101.6,
+    "y": 264.16,
+    "nets": {
+      "1": "PICO_VSYS",
+      "2": "SLOT_FEED"
+    },
+    "angle": 0,
+    "uuid": "50d50956-9550-519f-811d-a3b781aa9525"
+  },
+  {
+    "ref": "C1",
+    "key": "Device_C_Polarized",
+    "value": "100uF / 10V low ESR",
+    "foot": "PICOTRON:CP_Radial_D5.0mm_P2.00mm",
+    "x": 101.6,
+    "y": 299.72,
+    "nets": {
+      "1": "PICO_VSYS",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "845a4d43-7602-517c-9b35-e5393b8804fe"
+  },
+  {
+    "ref": "C2",
+    "key": "Device_C_Polarized",
+    "value": "100uF / 10V low ESR",
+    "foot": "PICOTRON:CP_Radial_D5.0mm_P2.00mm",
+    "x": 127.0,
+    "y": 299.72,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "44739668-71b1-5b1d-b4e4-541d760369eb"
+  },
+  {
+    "ref": "SW1",
+    "key": "Switch_SW_Push",
+    "value": "PICO RESET",
+    "foot": "PICOTRON:SW_PUSH_6mm",
+    "x": 50.8,
+    "y": 304.8,
+    "nets": {
+      "1": "PICO_RUN",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "d87b722b-2c5f-50e8-8956-e976f983f058"
+  },
+  {
+    "ref": "U4",
+    "key": "MAX3232_DIP",
+    "value": "MAX3232EPE+ / SP3232EEP",
+    "foot": "PICOTRON:DIP-16_W7.62mm",
+    "x": 525.78,
+    "y": 81.28,
+    "nets": {
+      "1": "C1_PLUS",
+      "2": "VPLUS",
+      "3": "C1_MINUS",
+      "4": "C2_PLUS",
+      "5": "C2_MINUS",
+      "6": "VMINUS",
+      "7": "RS232_RTS",
+      "8": "RS232_CTS",
+      "9": "PICO_CTS",
+      "10": "PICO_RTS",
+      "11": "PICO_TX",
+      "12": "PICO_RX",
+      "13": "RS232_RX",
+      "14": "RS232_TX",
+      "15": "GND",
+      "16": "+3V3_IO"
+    },
+    "angle": 0,
+    "uuid": "7300925e-e382-5e74-b52a-db43260f61f7"
+  },
+  {
+    "ref": "C9",
+    "key": "Device_C",
+    "value": "220nF / 25V X7R",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 485.14,
+    "y": 132.08,
+    "nets": {
+      "1": "C1_PLUS",
+      "2": "C1_MINUS"
+    },
+    "angle": 0,
+    "uuid": "476a92b8-4ba2-5627-9817-fbfba80f4b4e"
+  },
+  {
+    "ref": "C10",
+    "key": "Device_C",
+    "value": "220nF / 25V X7R",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 510.54,
+    "y": 132.08,
+    "nets": {
+      "1": "C2_PLUS",
+      "2": "C2_MINUS"
+    },
+    "angle": 0,
+    "uuid": "b9083999-9883-56e5-8a30-d810bfce0741"
+  },
+  {
+    "ref": "C11",
+    "key": "Device_C",
+    "value": "220nF / 25V X7R",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 535.94,
+    "y": 132.08,
+    "nets": {
+      "1": "VPLUS",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "57c15c2c-8a06-5a5b-ba24-15116803c910"
+  },
+  {
+    "ref": "C12",
+    "key": "Device_C",
+    "value": "220nF / 25V X7R",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 561.34,
+    "y": 132.08,
+    "nets": {
+      "1": "VMINUS",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "2f4dd22f-9144-5a9e-80e9-17216a1e3ec3"
+  },
+  {
+    "ref": "J2",
+    "key": "DB9_Male",
+    "value": "DB9 MALE / DCE",
+    "foot": "PICOTRON:DSUB-9_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset4.94mm_Housed_MountingHolesOffset7.48mm",
+    "x": 566.42,
+    "y": 60.96,
+    "nets": {
+      "0": "GND",
+      "2": "RS232_TX",
+      "3": "RS232_RX",
+      "5": "GND",
+      "7": "RS232_CTS",
+      "8": "RS232_RTS"
+    },
+    "angle": 0,
+    "uuid": "b628669d-0d24-5796-9562-7e5f057ec862"
+  },
+  {
+    "ref": "C3",
+    "key": "Device_C",
+    "value": "100nF / U1",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 360.68,
+    "y": 340.36,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "4abd4e8f-6691-52cd-881b-60f006eb903d"
+  },
+  {
+    "ref": "C4",
+    "key": "Device_C",
+    "value": "100nF / U2",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 386.08,
+    "y": 340.36,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "04ed163b-2853-582d-9a67-1f62ade30a66"
+  },
+  {
+    "ref": "C5",
+    "key": "Device_C",
+    "value": "100nF / U3",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 411.48,
+    "y": 340.36,
+    "nets": {
+      "1": "SLOT_5V",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "bf804cd9-26fa-5ffa-ae31-de0097c5a7df"
+  },
+  {
+    "ref": "C7",
+    "key": "Device_C",
+    "value": "100nF / U4",
+    "foot": "PICOTRON:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "x": 436.88,
+    "y": 340.36,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "GND"
+    },
+    "angle": 0,
+    "uuid": "5e9b5e69-2576-513f-af51-8d380fd883ed"
+  },
+  {
+    "ref": "R5",
+    "key": "Device_R",
+    "value": "10k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 226.06,
+    "y": 330.2,
+    "nets": {
+      "1": "PICO_TX",
+      "2": "+3V3_IO"
+    },
+    "angle": 0,
+    "uuid": "ed5fecb0-0f5b-5a2d-8153-f13e1f4b48cf"
+  },
+  {
+    "ref": "R4",
+    "key": "Device_R",
+    "value": "68",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 330.2,
+    "y": 248.92,
+    "nets": {
+      "1": "WIFI_LED",
+      "2": "LED_WIFI_A"
+    },
+    "angle": 0,
+    "uuid": "8ada52e0-d1d7-5726-9dd3-3177e8c3425c"
+  },
+  {
+    "ref": "D5",
+    "key": "Device_LED",
+    "value": "WI-FI (WHITE)",
+    "foot": "PICOTRON:LED_D3.0mm",
+    "x": 330.2,
+    "y": 274.32,
+    "nets": {
+      "1": "GND",
+      "2": "LED_WIFI_A"
+    },
+    "angle": 0,
+    "uuid": "70e98d8b-0aa0-54d4-8cbc-9d84aa18eaa0"
+  },
+  {
+    "ref": "R11",
+    "key": "Device_R",
+    "value": "2.2k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 368.3,
+    "y": 248.92,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "LED_RX_A"
+    },
+    "angle": 0,
+    "uuid": "da842324-0b8f-544a-b580-2f132fbade51"
+  },
+  {
+    "ref": "D4",
+    "key": "Device_LED",
+    "value": "DB9 RX",
+    "foot": "PICOTRON:LED_D3.0mm",
+    "x": 368.3,
+    "y": 274.32,
+    "nets": {
+      "1": "PICO_RX",
+      "2": "LED_RX_A"
+    },
+    "angle": 0,
+    "uuid": "4bae2588-3d0e-595d-85ce-868aed8500f6"
+  },
+  {
+    "ref": "R10",
+    "key": "Device_R",
+    "value": "2.2k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 406.4,
+    "y": 248.92,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "LED_TX_A"
+    },
+    "angle": 0,
+    "uuid": "69041577-1ae2-51b3-a371-50759b9c0d55"
+  },
+  {
+    "ref": "D3",
+    "key": "Device_LED",
+    "value": "DB9 TX",
+    "foot": "PICOTRON:LED_D3.0mm",
+    "x": 406.4,
+    "y": 274.32,
+    "nets": {
+      "1": "PICO_TX",
+      "2": "LED_TX_A"
+    },
+    "angle": 0,
+    "uuid": "2f1c7d28-2d38-5dfb-bcec-fe10c8e47809"
+  },
+  {
+    "ref": "R9",
+    "key": "Device_R",
+    "value": "2.2k",
+    "foot": "PICOTRON:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+    "x": 444.5,
+    "y": 248.92,
+    "nets": {
+      "1": "+3V3_IO",
+      "2": "LED_PWR_A"
+    },
+    "angle": 0,
+    "uuid": "24b7293a-fb50-530e-bfd6-1d556b3761a9"
+  },
+  {
+    "ref": "D2",
+    "key": "Device_LED",
+    "value": "3V3 POWER",
+    "foot": "PICOTRON:LED_D3.0mm",
+    "x": 444.5,
+    "y": 274.32,
+    "nets": {
+      "1": "GND",
+      "2": "LED_PWR_A"
+    },
+    "angle": 0,
+    "uuid": "4f03257b-08e8-5623-adf3-4d63e13899cc"
+  },
+  {
+    "ref": "TP1",
+    "key": "TP1_Header",
+    "value": "GND",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 359.41,
+    "y": 110.49,
+    "nets": {
+      "1": "GND"
+    },
+    "angle": 0,
+    "uuid": "911eafdf-20c8-5c96-8474-bad000453715"
+  },
+  {
+    "ref": "TP2",
+    "key": "TP2_Header",
+    "value": "PHI2",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 405.13,
+    "y": 110.49,
+    "nets": {
+      "1": "PHI2"
+    },
+    "angle": 0,
+    "uuid": "6133a525-a2b0-5be1-8530-5f61416ac9d2"
+  },
+  {
+    "ref": "TP3",
+    "key": "TP3_Header",
+    "value": "IORD_n",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 359.41,
+    "y": 134.62,
+    "nets": {
+      "1": "IORD_n"
+    },
+    "angle": 0,
+    "uuid": "919fdbff-9bf4-5532-801f-75838dc0f56a"
+  },
+  {
+    "ref": "TP4",
+    "key": "TP4_Header",
+    "value": "IOWR_n",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 405.13,
+    "y": 134.62,
+    "nets": {
+      "1": "IOWR_n"
+    },
+    "angle": 0,
+    "uuid": "0769104c-7701-5c12-9e00-d71fc1303438"
+  },
+  {
+    "ref": "TP5",
+    "key": "TP5_Header",
+    "value": "BUS_DIR",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 359.41,
+    "y": 160.02,
+    "nets": {
+      "1": "BUS_DIR"
+    },
+    "angle": 0,
+    "uuid": "0c05064c-f257-56b4-835b-6655d58e542b"
+  },
+  {
+    "ref": "TP6",
+    "key": "TP6_Header",
+    "value": "SPARE26",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 405.13,
+    "y": 160.02,
+    "nets": {
+      "1": "SPARE26"
+    },
+    "angle": 0,
+    "uuid": "a0309360-a0c4-5846-829c-b6a3695ddf0f"
+  },
+  {
+    "ref": "TP7",
+    "key": "TP7_Header",
+    "value": "SPARE27",
+    "foot": "PICOTRON:TestPoint_THTPad_D2.0mm_Drill1.0mm",
+    "x": 359.41,
+    "y": 185.42,
+    "nets": {
+      "1": "SPARE27"
+    },
+    "angle": 0,
+    "uuid": "2de38cd3-e6e7-52b9-8b19-ae097a726033"
+  },
+  {
+    "ref": "#FLG01",
+    "key": "power_PWR_FLAG",
+    "value": "PWR_FLAG",
+    "foot": "",
+    "x": 50.8,
+    "y": 381.0,
+    "nets": {
+      "1": "SLOT_5V"
+    },
+    "angle": 0,
+    "uuid": "06c21623-cff0-5237-9230-ea78c164122b"
+  },
+  {
+    "ref": "#FLG02",
+    "key": "power_PWR_FLAG",
+    "value": "PWR_FLAG",
+    "foot": "",
+    "x": 81.28,
+    "y": 381.0,
+    "nets": {
+      "1": "PICO_VSYS"
+    },
+    "angle": 0,
+    "uuid": "2fe04c55-405c-50a1-8cce-3591cace4389"
+  },
+  {
+    "ref": "#FLG03",
+    "key": "power_PWR_FLAG",
+    "value": "PWR_FLAG",
+    "foot": "",
+    "x": 111.75999999999999,
+    "y": 381.0,
+    "nets": {
+      "1": "GND"
+    },
+    "angle": 0,
+    "uuid": "eb49397a-8a6b-50f4-a692-5a1a0fc27168"
+  }
+]

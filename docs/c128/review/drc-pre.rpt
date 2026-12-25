@@ -1,0 +1,22 @@
+** Drc report for PICOTRON-232-W-C128.kicad_pcb **
+** Created on 2026-12-25T00:15:57 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 1 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 4 spokes connected to isolated island)
+    Local override; error
+    @(71.1000 mm, 154.4450 mm): Zone [/GND] on B.Cu, priority 0
+    @(117.0200 mm, 106.8200 mm): PTH pad 38 [/GND] of A1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

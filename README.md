@@ -7,8 +7,8 @@
 An **RS232 and Wi-Fi interface for the Amstrad CPC**, built around a Raspberry
 Pi Pico W / WH. A plain Pico / Pico H runs the RS232-only firmware on the same
 board. The 110 × 100 mm through-hole carrier has a MAX3232 DB9 port and
-alternative CPC edge and MX4 connectors. An [MSX cartridge version](#msx-cartridge)
-is in design.
+alternative CPC edge and MX4 connectors. [MSX](#msx-cartridge) and
+[Commodore 128](#commodore-128-cartridge) cartridge versions are in design.
 
 **Status:** built and working. NETTEST and DIAG pass, and PICO4EWN has reached
 a remote Telnet server over Wi-Fi and a Sun SPARCstation 20 over the DB9. Bus
@@ -82,6 +82,45 @@ has not run on an MSX.
 [KiCad project](hardware/msx/PICOTRON-232-W-MSX.kicad_pro) ·
 [Gerber/drill ZIP 0.1 (unreviewed)](fabrication/PICOTRON-232-W-MSX-0.1.zip) ·
 [firmware](firmware/msx/README.md) · [MSX PICOTERM](software/picoterm-msx/README.md)
+
+## Commodore 128 cartridge
+
+| Component side | Back | Top |
+| --- | --- | --- |
+| [![C128 cartridge, component side](docs/c128/c128-3d.png)](docs/c128/c128-3d.png) | [![C128 cartridge, back](docs/c128/c128-back-3d.png)](docs/c128/c128-back-3d.png) | [![C128 cartridge, top view](docs/c128/c128-top.png)](docs/c128/c128-top.png) |
+
+> [!WARNING]
+> **The cartridge is untested on real hardware.** The C128 cartridge, its
+> firmware and PICOTERM-128 have never been built or run on a real C128.
+> PICOTERM-128 has run only in the [1986](https://github.com/salvogendut/1986)
+> emulator, whose PICOTRON/232/W card models the cartridge. All of it is
+> provided as is, without warranty of any kind. We decline any responsibility
+> for malfunctions, data loss, or damage to your C128, the cartridge, the Pico
+> or anything connected to them. Build and use them at your own risk.
+
+**PICOTRON/232/W C128 0.1** puts the Pico W and the DB9 on a Commodore 128
+expansion-port cartridge:
+
+- **A SwiftLink/Turbo232-compatible 6551** at `$DE00` (or `$DF00`), so
+  SwiftLink terminal programs see an ordinary serial chip. Under CP/M, the Z80
+  reaches it at the same addresses.
+- **DB9 or Wi-Fi:** a link register switches the 6551's line between the DB9
+  and a Hayes-style Wi-Fi modem inside the Pico.
+- **PICOTERM-128:** an 80-column Telnet and RS232 terminal for CP/M 3 on the
+  VDC display.
+
+**Status: unbuilt design study.** ERC and DRC are clean and the board is
+routed, but no board has been made or reviewed. Check the edge contact
+orientation against a real C128 before you power a card. The
+[firmware](firmware/c128/README.md) builds for Pico W, Pico 2 W and, RS232
+only, Pico and Pico 2. It passes its host tests and PIO bus model but has not
+run on a C128.
+
+[Design notes](docs/c128/README.md) · [schematic PDF](docs/c128/schematic.pdf) ·
+[BOM](docs/c128/BOM.csv) · [accessories](docs/c128/assembly-accessories.csv) ·
+[KiCad project](hardware/c128/PICOTRON-232-W-C128.kicad_pro) ·
+[Gerber/drill ZIP 0.1 (unreviewed)](fabrication/PICOTRON-232-W-C128-0.1.zip) ·
+[firmware](firmware/c128/README.md) · [PICOTERM-128](software/picoterm-c128/README.md)
 
 ## Photos from the CPC bench
 

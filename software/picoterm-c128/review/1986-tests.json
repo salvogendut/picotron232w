@@ -1,0 +1,62 @@
+{
+  "program": "PICOTERM.COM",
+  "bytes": 13391,
+  "emulator": "1986, C128DCR PAL, 64 KB VDC, PICOTRON/232/W card at DE00h",
+  "cases": [
+    {
+      "case": "baseline",
+      "pass": true,
+      "detail": "CP/M lists PICOTERM.COM on drive B",
+      "seconds": 16.0
+    },
+    {
+      "case": "menu_nocard",
+      "pass": true,
+      "detail": "menu up, no card reported at DE00h",
+      "seconds": 18.0
+    },
+    {
+      "case": "quit_restores",
+      "pass": true,
+      "detail": "CP/M screen, attributes, font and VDC registers restored",
+      "seconds": 17.6
+    },
+    {
+      "case": "options",
+      "pass": true,
+      "detail": "theme stepped, saved to B:PICOTERM.CFG, read back on the next start",
+      "seconds": 36.7
+    },
+    {
+      "case": "telnet",
+      "pass": true,
+      "detail": "negotiation (TTYPE ANSI, NAWS 80x24), ANSI page, CPR, keys",
+      "seconds": 23.4
+    },
+    {
+      "case": "closed",
+      "pass": true,
+      "detail": "host closing reported",
+      "seconds": 20.8
+    },
+    {
+      "case": "refused",
+      "pass": true,
+      "detail": "refused connection reported",
+      "seconds": 18.5
+    },
+    {
+      "case": "flood",
+      "pass": true,
+      "detail": "3000 lines of 76 bytes, tail intact; 6,714 bytes/s rendered (modem line 230400 bps)",
+      "seconds": 101.7
+    },
+    {
+      "case": "rs232",
+      "pass": true,
+      "detail": "DB9 at 115200 baud, no flow control: keys, CR, 300 lines, tail intact",
+      "seconds": 25.9
+    }
+  ],
+  "flood_bytes_per_second": 6714
+}

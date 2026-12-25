@@ -1,0 +1,67 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; PICOTRON/232/W C128 I/O bus. Three state machines on one PIO block:
+;
+;   c128_read     answers reads in our I/O page. The address goes out through
+;                 the RX FIFO, two chained DMA channels fetch the matching
+;                 32-bit register-table entry (bits 0-7 data, bit 8 "drive")
+;                 and put it in the TX FIFO. No CPU is involved. The card
+;                 drives D0-D7 until PHI2 falls, then lets go at once: during
+;                 PHI1 the bus belongs to the VIC. An entry that arrives after
+;                 IORD has gone high is dropped, so a slow fetch can never be
+;                 driven into another device's cycle.
+;   c128_rnotify  reports each read address to core 1, but only once the read
+;                 cycle has ended, so core 1 never changes an entry while the
+;                 same read is still being served.
+;   c128_write    captures address and data of each write. The 6502 holds
+;                 write data only about 10 ns after PHI2 falls, less than the
+;                 74HCT138's delay on IOWR, so the state machine keeps
+;                 sampling while PHI2 is high and keeps the sample taken one
+;                 pass before it saw PHI2 low: that one is always from inside
+;                 PHI2.
+;
+; GPIO: D0-D7 GP4-11, A0-A4 GP12-16, PHI2 GP17, IOWR GP18, IORD GP19,
+; BUS_DIR GP21. The GPIO numbers in 'wait' are absolute and must match pins.h.
+
+.program c128_read
+.side_set 1 opt                 ; side-set pin BUS_DIR; unchanged when omitted
+.wrap_target
+top:
+    wait 1 gpio 19 side 0       ; previous read over; U1 faces the Pico
+    wait 0 gpio 19              ; IORD low: a read in our page, PHI2 high
+    mov isr, null
+    in x, 25                    ; X = register table address >> 7 (set at start-up)
+    in pins, 5                  ; A0-A4
+    in null, 2                  ; ISR = table + 4 * register
+    push block                  ; DMA channel A turns this into a fetch
+    pull block                  ; DMA channel B returns the table entry
+    out pins, 8                 ; latch the data on GP4-11 (still inputs)
+    out y, 1                    ; drive flag
+    jmp !y top                  ; not one of our registers
+    jmp pin top                 ; jmp pin = IORD: high means the read is over
+    mov osr, ~null side 1       ; U1 turns toward the C128 first
+    out pindirs, 8              ; then the Pico drives D0-D7 (U1's A side)
+    wait 0 gpio 17              ; hold until PHI2 falls: the CPU has the data
+    mov osr, null
+    out pindirs, 8              ; the Pico lets go first; 'top' turns U1 back
+.wrap
+
+.program c128_rnotify
+.wrap_target
+    wait 1 gpio 19
+    wait 0 gpio 19
+    in pins, 5                  ; A0-A4
+    wait 1 gpio 19              ; report only after the cycle ended
+    push block
+.wrap
+
+.program c128_write
+.wrap_target
+    wait 1 gpio 18
+    wait 0 gpio 18              ; IOWR low: a write in our page, PHI2 high
+sample:
+    mov y, x                    ; Y = the sample from the pass before
+    mov x, pins                 ; GP4..: bits 0-7 data, bits 8-12 A0-A4
+    jmp pin sample              ; jmp pin = PHI2: keep sampling while high
+    mov isr, y                  ; Y was taken while PHI2 was still high
+    push block
+.wrap

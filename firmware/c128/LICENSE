@@ -1,0 +1,26 @@
+PICOTRON/232/W C128 cartridge firmware
+
+This firmware is licensed under the GNU General Public License, version 3 or
+(at your option) any later version. The complete license is in
+licenses/GPL-3.0.txt.
+
+src/acia.c models the MOS 6551 ACIA as the SwiftLink and Turbo232 cartridges
+use it. It was written for this firmware from the 6551 data sheet and the
+cartridges' documented register behaviour; VICE was consulted for behaviour
+only and none of its code is included. The Hayes command set in src/modem.c
+follows the common Hayes conventions; it contains no code from other modem
+firmware.
+
+Additional permission under GNU GPL version 3 section 7:
+For this firmware, permission is granted to combine and link it with the
+Raspberry Pi Pico SDK, CYW43 host driver and CYW43 radio firmware resources,
+including their versions pinned by build.py, and to convey the resulting
+firmware under the GNU GPL together with the respective notices and terms of
+those components. This permission does not relicense those components or
+remove their applicable conditions.
+
+The UF2 files link the Pico SDK, TinyUSB and the Arm GNU runtime; the Pico W
+and Pico 2 W images also link lwIP and the CYW43 driver and radio firmware.
+Their notices are in the licenses directory; keep them with redistributed
+binaries. The CYW43 terms allow its use on Raspberry Pi semiconductor devices
+only; these images are for Pico W and Pico 2 W modules.
